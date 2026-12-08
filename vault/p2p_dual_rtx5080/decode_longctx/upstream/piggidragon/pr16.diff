@@ -1,0 +1,460 @@
+diff --git a/docs/multi-gpu.md b/docs/multi-gpu.md
+index 0d9eea7c2fb8..de7491fcc0e4 100644
+--- a/docs/multi-gpu.md
++++ b/docs/multi-gpu.md
+@@ -36,6 +36,7 @@ Set with `--split-mode` / `-sm`.
+ |---|---|---|---|---|
+ | `-sm` | `--split-mode` | `none` \| `layer` \| `tensor` | `layer` | See modes above. |
+ | `-ts` | `--tensor-split` | comma-separated proportions, e.g. `3,1` | mode-dependent | How much of the model goes to each GPU. If omitted, `layer`/`row` use automatic splitting proportional to memory, while `tensor` splits tensor segments evenly. With `3,1` on two GPUs, GPU 0 gets 75 %, GPU 1 gets 25 %. The values follow the order in `--device`. |
++| `-as` | `--attn-split` | comma-separated proportions, e.g. `1,3` | follows `-ts` | With `--split-mode tensor`: the share of the attention heads per GPU. The heads take their weights and their KV cache along, the rest of the model follows `--tensor-split`. With GPUs of different speed, give the faster one more of `--tensor-split` and move KV heads to the other one to keep both in memory. The model load logs the KV heads each GPU got. |
+ | `-mg` | `--main-gpu` | integer device index | `0` | The single GPU used in `--split-mode none`. |
+ | `-ngl` | `--n-gpu-layers` / `--gpu-layers` | integer \| `auto` \| `all` | `auto` | Maximum number of layers to keep in VRAM. Use `999` or `all` to push everything possible to the GPUs. |
+ | `-dev` | `--device` | comma-separated device names, or `none` | auto | Restrict which devices llama.cpp may use. See `--list-devices` for names. |
+@@ -111,6 +112,29 @@ GGML_CUDA_P2P=1 llama-cli -m model.gguf -sm tensor
+ 
+ P2P requires driver support (usually restricted to workstation/datacenter GPUs) and **may cause crashes or corrupted outputs on some motherboards or BIOS configurations** (e.g. when IOMMU is enabled). If you see instability after enabling it, unset the variable.
+ 
++### 7. Two GPUs without peer access
++
++With `--split-mode tensor`, two GPUs that cannot access each other's memory (the usual case for consumer cards) exchange their partial results through host memory. With NCCL compiled in, each reduction takes one of three paths:
++
++| Reduction size | Path | Why |
++|---|---|---|
++| below 512 KiB (decode, small batches) | internal pipeline, a single kernel with a handshake through pinned memory | lower latency than NCCL |
++| from 512 KiB (prompt processing) | copy engines: each GPU copies its part to pinned memory in chunks and the other one copies them back as they arrive | no SM is busy, both directions of a link are used at once |
++| anything the two above do not handle | NCCL | |
++
++With peer access, NCCL handles every reduction.
++
++Environment variables:
++
++| Variable | Effect |
++|---|---|
++| `GGML_CUDA_ALLREDUCE=nccl` | NCCL for every reduction |
++| `GGML_CUDA_AR_NCCL_MIN_BYTES=N` | size from which the internal pipeline is no longer used, and the default of `GGML_CUDA_AR_CE_MIN_BYTES` (0: NCCL for every reduction). Setting it also enables the internal pipeline with peer access; the copy engines stay off there |
++| `GGML_CUDA_AR_CE=0` | NCCL instead of the copy engines for large reductions |
++| `GGML_CUDA_AR_CE_MIN_BYTES=N` | size from which the copy engines are used |
++
++The copy engines need 16 MiB of VRAM and 8 MiB of pinned memory per GPU and per context that has large reductions. They are allocated with the first large reduction. An MTP draft context processes the prompt batches as well, so it has its own buffers: 32 MiB of VRAM per GPU in total.
++
+ ---
+ 
+ ## Troubleshooting
+diff --git a/ggml/src/ggml-cuda/allreduce-ce.cu b/ggml/src/ggml-cuda/allreduce-ce.cu
+new file mode 100644
+index 000000000000..0106b2c16e2e
+--- /dev/null
++++ b/ggml/src/ggml-cuda/allreduce-ce.cu
+@@ -0,0 +1,269 @@
++#include "allreduce-ce.cuh"
++
++#if !defined(GGML_USE_MUSA)
++
++#include "convert.cuh"
++
++#include <algorithm>
++
++// A reduction is processed in pieces of one slot. Two slots alternate, so that the next piece can be converted
++// while the previous one is still on its way. A slot is sent in chunks: the peer copies a chunk back as soon as it
++// is in host memory, so the slower link sets the pace and the faster one follows a chunk behind.
++static constexpr int    GGML_CUDA_CE_AR_N_SLOTS     = 2;
++static constexpr size_t GGML_CUDA_CE_AR_SLOT_BYTES  = 4u << 20; // BF16 bytes per slot and buffer
++static constexpr size_t GGML_CUDA_CE_AR_CHUNK_BYTES = 512u << 10;
++static constexpr int    GGML_CUDA_CE_AR_MAX_CHUNKS  = GGML_CUDA_CE_AR_SLOT_BYTES / GGML_CUDA_CE_AR_CHUNK_BYTES;
++
++static constexpr int64_t GGML_CUDA_CE_AR_SLOT_ELEMS  = GGML_CUDA_CE_AR_SLOT_BYTES  / sizeof(nv_bfloat16);
++static constexpr int64_t GGML_CUDA_CE_AR_CHUNK_ELEMS = GGML_CUDA_CE_AR_CHUNK_BYTES / sizeof(nv_bfloat16);
++
++struct ggml_cuda_ce_ar {
++    int devices[2] = { -1, -1 };
++
++    // the buffers are set up with the first large reduction, a context that never has one allocates nothing (an
++    // MTP draft does: it processes the prompt batches as well); if that fails, every call is left to the caller
++    bool allocated = false;
++    bool failed    = false;
++
++    cudaStream_t d2h[2] = {}; // copies the own contribution to host memory
++    cudaStream_t h2d[2] = {}; // copies the contribution of the peer from host memory
++
++    nv_bfloat16 * host[2] = {}; // pinned, written by device i: [slot][elems]
++    nv_bfloat16 * own [2] = {}; // device i: the own contribution in BF16
++    nv_bfloat16 * peer[2] = {}; // device i: the contribution of the peer
++
++    // [device][slot]: the conversion into own, the copies of own to host (per chunk and all), the copy of the
++    // peer's contribution into peer, and the sum that reads own and peer
++    cudaEvent_t ev_conv    [2][GGML_CUDA_CE_AR_N_SLOTS]                            = {};
++    cudaEvent_t ev_d2h     [2][GGML_CUDA_CE_AR_N_SLOTS][GGML_CUDA_CE_AR_MAX_CHUNKS] = {};
++    cudaEvent_t ev_d2h_done[2][GGML_CUDA_CE_AR_N_SLOTS]                            = {};
++    cudaEvent_t ev_h2d     [2][GGML_CUDA_CE_AR_N_SLOTS]                            = {};
++    cudaEvent_t ev_add     [2][GGML_CUDA_CE_AR_N_SLOTS]                            = {};
++
++    int slot = 0;
++};
++
++// both devices add the same two BF16 values (in swapped order, which IEEE addition does not see), so both get the
++// same result
++static __global__ void ggml_cuda_ce_ar_add(float * dst, const nv_bfloat16 * a, const nv_bfloat16 * b, const int64_t n) {
++    const int64_t i = (int64_t) blockIdx.x*blockDim.x + threadIdx.x;
++    if (i < n) {
++        dst[i] = __bfloat162float(a[i]) + __bfloat162float(b[i]);
++    }
++}
++
++// frees what is allocated and resets the pointers
++static void ggml_cuda_ce_ar_release(ggml_cuda_ce_ar * ar) {
++    auto destroy_event = [](cudaEvent_t & ev) {
++        if (ev) {
++            CUDA_CHECK(cudaEventDestroy(ev));
++            ev = nullptr;
++        }
++    };
++    for (int i = 0; i < 2; ++i) {
++        if (ar->devices[i] < 0) {
++            continue;
++        }
++        ggml_cuda_set_device(ar->devices[i]);
++        for (int s = 0; s < GGML_CUDA_CE_AR_N_SLOTS; ++s) {
++            destroy_event(ar->ev_conv[i][s]);
++            destroy_event(ar->ev_d2h_done[i][s]);
++            destroy_event(ar->ev_h2d[i][s]);
++            destroy_event(ar->ev_add[i][s]);
++            for (int c = 0; c < GGML_CUDA_CE_AR_MAX_CHUNKS; ++c) {
++                destroy_event(ar->ev_d2h[i][s][c]);
++            }
++        }
++        if (ar->d2h[i]) {
++            CUDA_CHECK(cudaStreamDestroy(ar->d2h[i]));
++            ar->d2h[i] = nullptr;
++        }
++        if (ar->h2d[i]) {
++            CUDA_CHECK(cudaStreamDestroy(ar->h2d[i]));
++            ar->h2d[i] = nullptr;
++        }
++        if (ar->own[i]) {
++            CUDA_CHECK(cudaFree(ar->own[i]));
++            ar->own[i] = nullptr;
++        }
++        if (ar->peer[i]) {
++            CUDA_CHECK(cudaFree(ar->peer[i]));
++            ar->peer[i] = nullptr;
++        }
++        if (ar->host[i]) {
++            CUDA_CHECK(cudaFreeHost(ar->host[i]));
++            ar->host[i] = nullptr;
++        }
++    }
++}
++
++void ggml_cuda_ce_ar_free(ggml_cuda_ce_ar * ar) {
++    if (ar == nullptr) {
++        return;
++    }
++    ggml_cuda_ce_ar_release(ar);
++    delete ar;
++}
++
++ggml_cuda_ce_ar * ggml_cuda_ce_ar_init(const int * devices, size_t n_devices) {
++    if (n_devices != 2) {
++        return nullptr;
++    }
++
++    auto * ar = new ggml_cuda_ce_ar;
++    ar->devices[0] = devices[0];
++    ar->devices[1] = devices[1];
++    return ar;
++}
++
++static bool ggml_cuda_ce_ar_alloc(ggml_cuda_ce_ar * ar) {
++    const size_t bytes = GGML_CUDA_CE_AR_N_SLOTS * GGML_CUDA_CE_AR_SLOT_BYTES;
++
++    bool ok = true;
++    for (int i = 0; i < 2 && ok; ++i) {
++        ggml_cuda_set_device(ar->devices[i]);
++
++        ok = ok && cudaStreamCreateWithFlags(&ar->d2h[i], cudaStreamNonBlocking) == cudaSuccess;
++        ok = ok && cudaStreamCreateWithFlags(&ar->h2d[i], cudaStreamNonBlocking) == cudaSuccess;
++        ok = ok && cudaMalloc((void **) &ar->own[i],  bytes) == cudaSuccess;
++        ok = ok && cudaMalloc((void **) &ar->peer[i], bytes) == cudaSuccess;
++        ok = ok && cudaHostAlloc((void **) &ar->host[i], bytes, cudaHostAllocPortable) == cudaSuccess;
++
++        for (int s = 0; s < GGML_CUDA_CE_AR_N_SLOTS && ok; ++s) {
++            for (cudaEvent_t * ev : { &ar->ev_conv[i][s], &ar->ev_d2h_done[i][s], &ar->ev_h2d[i][s], &ar->ev_add[i][s] }) {
++                ok = ok && cudaEventCreateWithFlags(ev, cudaEventDisableTiming) == cudaSuccess;
++            }
++            for (int c = 0; c < GGML_CUDA_CE_AR_MAX_CHUNKS && ok; ++c) {
++                ok = ok && cudaEventCreateWithFlags(&ar->ev_d2h[i][s][c], cudaEventDisableTiming) == cudaSuccess;
++            }
++        }
++    }
++
++    if (!ok) {
++        (void) cudaGetLastError();
++        GGML_LOG_WARN("%s: cannot allocate the copy-engine AllReduce buffers, using the other AllReduce\n", __func__);
++        ggml_cuda_ce_ar_release(ar);
++        return false;
++    }
++
++    GGML_LOG_INFO("%s: copy-engine AllReduce: %d slots of %zu KiB per GPU (%zu MiB VRAM and %zu MiB pinned memory per GPU)\n", __func__,
++            GGML_CUDA_CE_AR_N_SLOTS, GGML_CUDA_CE_AR_SLOT_BYTES >> 10, (2*bytes) >> 20, bytes >> 20);
++
++    return true;
++}
++
++bool ggml_cuda_ce_ar_allreduce(ggml_cuda_ce_ar * ar, ggml_backend_t * backends, ggml_tensor ** tensors) {
++    const int64_t ne = ggml_nelements(tensors[0]);
++    for (int i = 0; i < 2; ++i) {
++        if (tensors[i]->type != GGML_TYPE_F32 || ggml_nelements(tensors[i]) != ne || !ggml_is_contiguously_allocated(tensors[i])) {
++            return false;
++        }
++    }
++    if (ne == 0) {
++        return true;
++    }
++
++    if (!ar->allocated) {
++        if (ar->failed) {
++            return false;
++        }
++        ar->allocated = ggml_cuda_ce_ar_alloc(ar);
++        ar->failed    = !ar->allocated;
++        if (!ar->allocated) {
++            return false;
++        }
++    }
++
++    ggml_backend_cuda_context * cuda_ctx[2];
++    bool compute[2];
++    for (int i = 0; i < 2; ++i) {
++        cuda_ctx[i] = (ggml_backend_cuda_context *) backends[i]->context;
++        GGML_ASSERT(cuda_ctx[i]->device == ar->devices[i]);
++        compute[i] = (tensors[i]->flags & GGML_TENSOR_FLAG_COMPUTE) != 0;
++    }
++
++    const to_bf16_cuda_t to_bf16 = ggml_get_to_bf16_cuda(GGML_TYPE_F32);
++
++    for (int64_t off = 0; off < ne; off += GGML_CUDA_CE_AR_SLOT_ELEMS) {
++        const int64_t n        = std::min<int64_t>(GGML_CUDA_CE_AR_SLOT_ELEMS, ne - off);
++        const int     n_chunks = (int) ((n + GGML_CUDA_CE_AR_CHUNK_ELEMS - 1) / GGML_CUDA_CE_AR_CHUNK_ELEMS);
++
++        const int s = ar->slot;
++        ar->slot = (ar->slot + 1) % GGML_CUDA_CE_AR_N_SLOTS;
++
++        const int64_t s_off = s*GGML_CUDA_CE_AR_SLOT_ELEMS;
++
++        // the own contribution to host memory
++        for (int i = 0; i < 2; ++i) {
++            ggml_cuda_set_device(ar->devices[i]);
++            cudaStream_t stream = cuda_ctx[i]->stream();
++
++            nv_bfloat16 * own = ar->own[i] + s_off;
++
++            // own is read by the copy to host of the previous use of the slot
++            CUDA_CHECK(cudaStreamWaitEvent(stream, ar->ev_d2h_done[i][s]));
++            if (compute[i]) {
++                to_bf16((const float *) tensors[i]->data + off, own, n, stream);
++            } else {
++                // a device with an empty slice adds nothing
++                CUDA_CHECK(cudaMemsetAsync(own, 0, n*sizeof(nv_bfloat16), stream));
++            }
++            CUDA_CHECK(cudaEventRecord(ar->ev_conv[i][s], stream));
++
++            // the host buffer is read by the peer's copy of the previous use of the slot
++            CUDA_CHECK(cudaStreamWaitEvent(ar->d2h[i], ar->ev_conv[i][s]));
++            CUDA_CHECK(cudaStreamWaitEvent(ar->d2h[i], ar->ev_h2d[1 - i][s]));
++            for (int c = 0; c < n_chunks; ++c) {
++                const int64_t c_off = c*GGML_CUDA_CE_AR_CHUNK_ELEMS;
++                const int64_t c_n   = std::min<int64_t>(GGML_CUDA_CE_AR_CHUNK_ELEMS, n - c_off);
++                CUDA_CHECK(cudaMemcpyAsync(ar->host[i] + s_off + c_off, own + c_off, c_n*sizeof(nv_bfloat16),
++                        cudaMemcpyDeviceToHost, ar->d2h[i]));
++                CUDA_CHECK(cudaEventRecord(ar->ev_d2h[i][s][c], ar->d2h[i]));
++            }
++            CUDA_CHECK(cudaEventRecord(ar->ev_d2h_done[i][s], ar->d2h[i]));
++        }
++
++        // the peer's contribution, chunk by chunk as it arrives, then the sum
++        for (int i = 0; i < 2; ++i) {
++            const int p = 1 - i;
++            ggml_cuda_set_device(ar->devices[i]);
++            cudaStream_t stream = cuda_ctx[i]->stream();
++
++            nv_bfloat16 * peer = ar->peer[i] + s_off;
++
++            // peer is read by the sum of the previous use of the slot
++            CUDA_CHECK(cudaStreamWaitEvent(ar->h2d[i], ar->ev_add[i][s]));
++            for (int c = 0; c < n_chunks; ++c) {
++                const int64_t c_off = c*GGML_CUDA_CE_AR_CHUNK_ELEMS;
++                const int64_t c_n   = std::min<int64_t>(GGML_CUDA_CE_AR_CHUNK_ELEMS, n - c_off);
++                CUDA_CHECK(cudaStreamWaitEvent(ar->h2d[i], ar->ev_d2h[p][s][c]));
++                CUDA_CHECK(cudaMemcpyAsync(peer + c_off, ar->host[p] + s_off + c_off, c_n*sizeof(nv_bfloat16),
++                        cudaMemcpyHostToDevice, ar->h2d[i]));
++            }
++            CUDA_CHECK(cudaEventRecord(ar->ev_h2d[i][s], ar->h2d[i]));
++
++            CUDA_CHECK(cudaStreamWaitEvent(stream, ar->ev_h2d[i][s]));
++            const int block_size = 256;
++            const int64_t n_blocks = (n + block_size - 1) / block_size;
++            ggml_cuda_ce_ar_add<<<n_blocks, block_size, 0, stream>>>((float *) tensors[i]->data + off, ar->own[i] + s_off, peer, n);
++            CUDA_CHECK(cudaGetLastError());
++            CUDA_CHECK(cudaEventRecord(ar->ev_add[i][s], stream));
++        }
++    }
++
++    return true;
++}
++
++#else // defined(GGML_USE_MUSA)
++
++// MUSA lacks cudaHostAlloc / cudaHostAllocPortable (see allreduce.cu): the caller keeps its other AllReduce
++ggml_cuda_ce_ar * ggml_cuda_ce_ar_init(const int *, size_t) {
++    return nullptr;
++}
++void ggml_cuda_ce_ar_free(ggml_cuda_ce_ar *) {
++}
++bool ggml_cuda_ce_ar_allreduce(ggml_cuda_ce_ar *, ggml_backend_t *, ggml_tensor **) {
++    return false;
++}
++
++#endif // !defined(GGML_USE_MUSA)
+diff --git a/ggml/src/ggml-cuda/allreduce-ce.cuh b/ggml/src/ggml-cuda/allreduce-ce.cuh
+new file mode 100644
+index 000000000000..38302dcd25e9
+--- /dev/null
++++ b/ggml/src/ggml-cuda/allreduce-ce.cuh
+@@ -0,0 +1,24 @@
++#pragma once
++
++#include "common.cuh"
++#include "ggml-backend-impl.h"
++
++#include <cstddef>
++
++// AllReduce of two GPUs without peer access, through pinned host memory with the copy engines.
++//
++// Each GPU converts its F32 contribution to BF16, copies it to host memory in chunks and copies the chunks of the
++// other GPU back as they arrive, so both directions of the PCIe links are in use at the same time. No SM is busy
++// during the transfer, unlike NCCL, whose kernels hold an SM each and push a kernel that has one block per SM into a
++// second wave. The GPUs are ordered with events only, the host never waits.
++struct ggml_cuda_ce_ar;
++
++// the buffers (16 MiB VRAM and 8 MiB pinned memory per GPU) are allocated with the first reduction
++// returns nullptr on MUSA, which lacks the pinned-memory API used here
++ggml_cuda_ce_ar * ggml_cuda_ce_ar_init(const int * devices, size_t n_devices);
++
++void ggml_cuda_ce_ar_free(ggml_cuda_ce_ar * ar);
++
++// in-place sum of tensors[0] and tensors[1], contiguous F32 of the same size on the devices of backends[0] and [1]
++// returns false without enqueuing anything if the tensors are not supported or the buffers cannot be allocated
++bool ggml_cuda_ce_ar_allreduce(ggml_cuda_ce_ar * ar, ggml_backend_t * backends, ggml_tensor ** tensors);
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index ac6800eed913..e9d25ec5fe15 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -3,6 +3,7 @@
+ #include "ggml-backend-impl.h"
+ 
+ #include "ggml-cuda/allreduce.cuh"
++#include "ggml-cuda/allreduce-ce.cuh"
+ #include "ggml-cuda/common.cuh"
+ #include "ggml-cuda/acc.cuh"
+ #include "ggml-cuda/add-id.cuh"
+@@ -1026,6 +1027,10 @@ struct ggml_backend_cuda_comm_context {
+     // with NCCL: reductions smaller than this many bytes go through the internal pipeline when it is set up
+     size_t                      nccl_min_bytes = 0;
+ 
++    // with NCCL: reductions of at least this many bytes go through the copy engines when it is set up
++    ggml_cuda_ce_ar *           ce_ar        = nullptr;
++    size_t                      ce_min_bytes = 0;
++
+ #ifdef GGML_USE_NCCL
+     std::vector<ncclComm_t>     comms;
+ #endif // GGML_USE_NCCL
+@@ -1037,6 +1042,7 @@ struct ggml_backend_cuda_comm_context {
+         }
+ #endif // GGML_USE_NCCL
+         ggml_cuda_ar_pipeline_free(ar_pipeline);
++        ggml_cuda_ce_ar_free(ce_ar);
+     }
+ };
+ 
+@@ -1180,7 +1186,11 @@ static bool ggml_backend_cuda_comm_allreduce_internal(
+ #ifdef GGML_USE_NCCL
+ static bool ggml_backend_cuda_comm_try_allreduce_nccl(
+         ggml_backend_cuda_comm_context * comm_ctx, struct ggml_tensor ** tensors) {
+-    // the internal pipeline returns false before it enqueues anything, NCCL then takes the call
++    // both return false before they enqueue anything, NCCL then takes the call
++    if (comm_ctx->ce_ar != nullptr && ggml_nbytes(tensors[0]) >= comm_ctx->ce_min_bytes &&
++            ggml_cuda_ce_ar_allreduce(comm_ctx->ce_ar, comm_ctx->backends.data(), tensors)) {
++        return true;
++    }
+     if (comm_ctx->ar_pipeline != nullptr && ggml_nbytes(tensors[0]) < comm_ctx->nccl_min_bytes &&
+             ggml_backend_cuda_comm_allreduce_internal(comm_ctx, tensors)) {
+         return true;
+@@ -1234,21 +1244,25 @@ static void ggml_backend_cuda_comm_init_internal(ggml_backend_cuda_comm_context
+ // PCIe 4.0 x16 and an RTX 3060 on PCIe 3.0 x4, a Qwen3.8-27B decode step of 1-4 tokens runs 9-12% faster through it.
+ // From 32 tokens (640 KiB per reduction) on NCCL is faster.  GGML_CUDA_AR_NCCL_MIN_BYTES sets the size from which
+ // NCCL is used, 0 uses NCCL for everything.
++//
++// Larger reductions go through the copy engines instead of NCCL (see allreduce-ce.cuh): NCCL keeps an SM busy on each
++// GPU during the transfer, which pushes a kernel with one block per SM into a second wave, and does not use both
++// directions of a link at the same time. On the same GPUs prompt processing gets 16% faster. GGML_CUDA_AR_CE=0 keeps
++// NCCL for them, GGML_CUDA_AR_CE_MIN_BYTES sets the size from which the copy engines are used.
+ static void ggml_backend_cuda_comm_init_hybrid(ggml_backend_cuda_comm_context * ret) {
+     if (ret->dev_ids.size() != 2) {
+         return;
+     }
+ 
++    int can_access = 0;
++    CUDA_CHECK(cudaDeviceCanAccessPeer(&can_access, ret->dev_ids[0], ret->dev_ids[1]));
++
+     size_t min_bytes = 512*1024;
+     if (const char * env = getenv("GGML_CUDA_AR_NCCL_MIN_BYTES")) {
+         min_bytes = std::strtoull(env, nullptr, 10);
+-    } else {
+-        int can_access = 0;
+-        CUDA_CHECK(cudaDeviceCanAccessPeer(&can_access, ret->dev_ids[0], ret->dev_ids[1]));
+-        if (can_access) {
+-            // NCCL takes the peer path, which has not been measured against the internal pipeline
+-            return;
+-        }
++    } else if (can_access) {
++        // NCCL takes the peer path, which has not been measured against the internal pipeline
++        return;
+     }
+ 
+     if (min_bytes == 0) {
+@@ -1256,14 +1270,32 @@ static void ggml_backend_cuda_comm_init_hybrid(ggml_backend_cuda_comm_context *
+     }
+ 
+     // the reductions it gets stay below the copy-engine threshold, its 32 MiB staging per GPU is not needed
++    // it needs Volta or newer, the copy engines do not
+     ret->ar_pipeline = ggml_cuda_ar_pipeline_init(ret->dev_ids.data(), ret->dev_ids.size(), /*small_only =*/ true);
+     if (ret->ar_pipeline == nullptr) {
+         (void) cudaGetLastError();
+-        return;
++    } else {
++        ret->nccl_min_bytes = min_bytes;
+     }
+ 
+-    ret->nccl_min_bytes = min_bytes;
+-    GGML_LOG_INFO("%s: AllReduce below %zu bytes through the internal pipeline, NCCL above\n", __func__, min_bytes);
++    // with peer access NCCL copies from GPU to GPU, the copy engines would go through host memory
++    const char * env_ce = getenv("GGML_CUDA_AR_CE");
++    if (!can_access && (env_ce == nullptr || atoi(env_ce) != 0)) {
++        ret->ce_ar = ggml_cuda_ce_ar_init(ret->dev_ids.data(), ret->dev_ids.size());
++        ret->ce_min_bytes = min_bytes;
++        if (const char * env = getenv("GGML_CUDA_AR_CE_MIN_BYTES")) {
++            ret->ce_min_bytes = std::strtoull(env, nullptr, 10);
++        }
++    }
++
++    if (ret->ar_pipeline != nullptr && ret->ce_ar != nullptr) {
++        GGML_LOG_INFO("%s: AllReduce below %zu bytes through the internal pipeline, from %zu bytes through the copy engines\n",
++                __func__, min_bytes, ret->ce_min_bytes);
++    } else if (ret->ar_pipeline != nullptr) {
++        GGML_LOG_INFO("%s: AllReduce below %zu bytes through the internal pipeline, NCCL above\n", __func__, min_bytes);
++    } else if (ret->ce_ar != nullptr) {
++        GGML_LOG_INFO("%s: AllReduce from %zu bytes through the copy engines, NCCL below\n", __func__, ret->ce_min_bytes);
++    }
+ }
+ #endif // GGML_USE_NCCL
+ 

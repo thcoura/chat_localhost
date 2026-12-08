@@ -1,0 +1,17 @@
+[21:42:40] bench L
+  exit=0 
+[21:43:18] bench T_nccl
+  exit=0 via SHM/direct 
+[21:44:06] bench T_int
+  exit=0 
+[21:44:52] bench L_again
+  exit=0 
+[21:45:34] completion L exit=0 bytes=541
+[21:45:38] completion T_nccl exit=0 bytes=603
+[21:45:42] completion T_int exit=0 bytes=608
+output T_nccl vs L: DIFFERENT
+output T_int vs L: DIFFERENT
+[21:45:42] BLOCK DONE
+[21:46:00] ppl L exit=0 0.03.089.918 I perplexity: 1.00 seconds per pass - ETA 0.17.822.023 I Final estimate: PPL = 3.4927 +/- 0.05154
+[21:46:29] ppl T_nccl exit=0 0.04.209.678 I perplexity: 1.43 seconds per pass - ETA 0.28.143.000 I Final estimate: PPL = 3.4869 +/- 0.05141
+[21:46:59] ppl T_int exit=0 0.03.985.685 I perplexity: 1.51 seconds per pass - ETA 0.29.600.302 I Final estimate: PPL = 3.4864 +/- 0.05137

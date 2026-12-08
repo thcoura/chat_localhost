@@ -1,0 +1,15 @@
+# Source of the Qwen4 server. Read by install.sh (sources stage) and tools/verify_sources.sh.
+KIND=vendored
+SRC_DIR=llama.cpp
+BASE_REPO=https://github.com/ggml-org/llama.cpp
+BASE_TAG=v1.1.1
+BASE_COMMIT=1579b02545274244eb159d204218d8dfab37baf0
+FORK_COMMIT=7c6bb9d11d62c5d352c177d5485f3e0c4a04d626
+FORK_TREE=9471af33817b05b14553c108fdf067b0a2397442
+# fork files left out of this repository: the GGUF vocabularies of the tokenizer tests (19 files, 77 MB)
+OMIT_REGEX=^models/ggml-vocab-[^/]*\.gguf$
+# sha256 of the "mode blob path" listing of every fork file except the omitted ones, sorted by path (LC_ALL=C)
+LISTING_SHA256=a53b66dc88bbba7ec690e67b854a88f3394cdc492a8ece9e8573340ef9443f3a
+LISTING_FILES=4895
+# build number and commit compiled into the version string (git rev-list --count of the fork HEAD)
+BUILD_NUMBER=13081

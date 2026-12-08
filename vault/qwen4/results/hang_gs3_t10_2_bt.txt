@@ -1,0 +1,40 @@
+#13 0x000073a9a3ea6f28 in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) from bin_wip_t27_ur/libllama.so.1
+#14 0x000073a9a3eb0cc5 in llama_context::decode(llama_batch_ext const&) from bin_wip_t27_ur/libllama.so.1
+#15 0x000073a9a55f740c in std::_Function_handler<void from bin_wip_t27_ur/libllama-server-impl.so
+#16 0x000073a9a5596389 in server_queue::yield_to_queue(std::function<void from bin_wip_t27_ur/libllama-server-impl.so
+#17 0x000073a9a560c3d6 in server_context_impl::decode(int&, int) from bin_wip_t27_ur/libllama-server-impl.so
+#18 0x000073a9a560f63e in server_context_impl::update_slots() from bin_wip_t27_ur/libllama-server-impl.so
+#19 0x000073a9a5596f48 in server_queue::start_loop(long) from bin_wip_t27_ur/libllama-server-impl.so
+#20 0x000073a9a551cfea in server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&) from bin_wip_t27_ur/libllama-server-impl.so
+#21 0x000073a9a5524803 in server_run(common_params&, int, char**, server_role&, server_run_opts const&) from bin_wip_t27_ur/libllama-server-impl.so
+#22 0x000073a9a5528d6e in llama_server(int, char**) from bin_wip_t27_ur/libllama-server-impl.so
+#23 0x000073a9a4c2a601 in __libc_start_call_main at ../sysdeps/nptl/libc_start_call_main.h:59
+#24 0x000073a9a4c2a718 in __libc_start_main_impl at ../csu/libc-start.c:360
+#25 0x00005b4f10e47365 in _start ()
+* 1    Thread 0x73a9a41fd000 from /usr/lib/x86_64-linux-gnu/libcuda.so.1
+  2    Thread 0x73a6e0a88000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  3    Thread 0x73a6e7443000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  4    Thread 0x73a6e7c44000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  5    Thread 0x73a6e8445000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  6    Thread 0x73a6e8c46000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  7    Thread 0x73a6e9447000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  8    Thread 0x73a6e9c48000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  9    Thread 0x73a6ea449000 from /usr/lib/x86_64-linux-gnu/libgomp.so.1
+  10   Thread 0x73a701c4b000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  11   Thread 0x73a72cdda000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  12   Thread 0x73a72d5db000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  13   Thread 0x73a72dddc000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  14   Thread 0x73a72f7fe000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  15   Thread 0x73a72ffff000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  16   Thread 0x73a7357e0000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  17   Thread 0x73a735fe1000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  18   Thread 0x73a7367e2000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  19   Thread 0x73a736fe3000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  20   Thread 0x73a7377e4000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  21   Thread 0x73a737fe5000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  22   Thread 0x73a7387e6000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  23   Thread 0x73a738fe7000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  24   Thread 0x73a7397e8000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  25   Thread 0x73a739fe9000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  26   Thread 0x73a73a7ea000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+  27   Thread 0x73a73afeb000 at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56

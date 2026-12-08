@@ -1,0 +1,14 @@
+[2026-12-04 16:29:14] qa load ok=1
+[2026-12-04 16:44:50] qa exit=0
+{"id_slot":0,"filename":"p637k.bin","n_saved":639720,"n_written":12543639824,"timings":{"save_ms":3547.636}}
+[2026-12-04 16:44:55] qa server stopped
+[2026-12-04 16:45:00] nsys load ok=1
+restore 639720 9.8s
+gen 26 512 74.5 310 601
+[2026-12-04 16:45:21] nsys server stopped
+[2026-12-04 16:45:21] V14 637K DONE
+[2026-12-04 16:48:38] nsys load ok=1
+restore 639720 9.8s
+gen 26 512 74.6 310 601
+[2026-12-04 16:49:05] nsys server stopped, report written
+[2026-12-04 16:49:10] V14 637K DONE

@@ -1,0 +1,26 @@
+*.gguf
+*.bin
+*.so
+*.so.*
+*.sqlite
+*.nsys-rep
+*.ncu-repz
+*.qdstrm
+*.log
+*.out
+*.part
+bin_v*/
+build/
+slots/
+prompts/
+corpus/
+ctx[0-9]*k.txt
+.tmp/
+__pycache__/
+# made by install.sh and the server scripts
+/servers/qwen4/bin/
+/servers/qwen4/build_mmq_ur/
+/servers/qwen38/bin/
+/servers/qwen38/llama.cpp/
+/run/
+/models/*/

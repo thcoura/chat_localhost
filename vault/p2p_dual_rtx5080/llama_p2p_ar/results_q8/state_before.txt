@@ -1,0 +1,32 @@
+### date: 2026-12-02T23:03:35-03:00  uptime: up 1 day, 3 hours, 10 minutes
+### kernel: 7.0.0-44-generic
+### driver: NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  620.70.10  Release Build  (dvs-builder@U22-A24-27-2)  Sat Nov 14 01:30:56 UTC 2026
+### nvidia RegistryDwords: RegistryDwords: "RMDisableFeatureDisablement=1;EnableResizableBar=1;RMForceP2PType=1;RMPcieP2PType=1;ForceP2P=0x11"
+### nvidia_uvm uvm_perf_thrashing_enable: 0
+### /etc/modprobe.d/nvidia-p2p.conf present: yes
+### p2p topo (read):
+ GPU0	X	OK	
+ GPU1	OK	X	
+### GPU state:
+index, pstate, temperature.gpu, power.draw [W], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz], clocks.max.sm [MHz], clocks.max.memory [MHz], utilization.gpu [%], memory.used [MiB], fan.speed [%], pcie.link.gen.current, pcie.link.width.current
+0, P8, 30.10, 11.92 W, 250.00 W, 180 MHz, 405 MHz, 3105 MHz, 15001 MHz, 0 %, 1 MiB, 0 %, 1, 16
+1, P8, 31.73, 13.65 W, 250.00 W, 180 MHz, 405 MHz, 3105 MHz, 15001 MHz, 0 %, 1 MiB, 0 %, 1, 4
+### clock offsets / locks (power.py gpu --status, filtered):
+  has_lock_gpu_clocks: True
+  has_lock_memory_clocks: True
+  has_power_limit: True
+      "power_limit_w": 250.0,
+      "power_limit_min_w": 250.0,
+      "power_limit_max_w": 400.0,
+      "gpu_clock_mhz": 180,
+      "mem_clock_mhz": 405,
+      "sm_clock_locked": false,
+      "gpc_offset_mhz": 0,
+      "mem_offset_mhz": 0
+      "power_limit_w": 250.0,
+### GPU compute processes:
+### CPU governor: performance  loadavg: 0.34 0.27 0.19 1/1752 399819
+### cooling guard pid: 276379
+### llama.cpp: 6d8a888 Fri Nov 27 17:20:19 2026 +0100 dirty=0
+### NCCL lib: libnccl.so.2 libnccl.so.2.32.7 /usr/lib/x86_64-linux-gnu/libnccl.so.2.32.7 
+### CUDA: Build cuda_13.5.r13.5/compiler.39125733_0

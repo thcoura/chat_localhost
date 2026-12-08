@@ -1,0 +1,26 @@
+[2026-12-04 17:13:25] B load ok=1
+[2026-12-04 17:13:26] Traceback (most recent call last):
+[2026-12-04 17:13:26]   File "<stdin>", line 11, in <module>
+[2026-12-04 17:13:26] KeyError: 'timings'
+[2026-12-04 17:13:30] A load ok=1
+[2026-12-04 17:16:04] QWEN4 INCR DONE
+[2026-12-04 17:17:04] B load ok=1
+[2026-12-04 17:17:38] Traceback (most recent call last):
+[2026-12-04 17:17:38]   File "<stdin>", line 23, in <module>
+[2026-12-04 17:17:38] NameError: name 'da' is not defined. Did you mean: 'd'?
+[2026-12-04 17:17:42] A load ok=1
+[2026-12-04 17:17:46] QWEN4 INCR DONE
+[2026-12-04 17:18:03] B load ok=1
+[2026-12-04 17:23:18] B p128k cold prompt_n=121531 pp=4089.1 prompt_s=29.7
+[2026-12-04 17:23:18] B p128k turn1 cache_n=121527 prompt_n=4999 pp=3275.7 gen_n=256 tg=115.7 acc=151/308 md5=61614cee
+[2026-12-04 17:23:18] B p128k turn2 cache_n=126522 prompt_n=5458 pp=3294.8 gen_n=256 tg=106.5 acc=144/329 md5=0e513245
+[2026-12-04 17:23:18] B p128k turn3 cache_n=132235 prompt_n=4937 pp=3261.1 gen_n=256 tg=125.5 acc=163/273 md5=3a10ea0a
+[2026-12-04 17:23:18] B p300k cold prompt_n=185851 pp=2992.7 prompt_s=62.1
+[2026-12-04 17:23:18] B p300k turn1 cache_n=307118 prompt_n=4999 pp=2368.1 gen_n=256 tg=80.5 acc=161/281 md5=c7496210
+[2026-12-04 17:23:18] B p300k turn2 cache_n=312372 prompt_n=5202 pp=2369.6 gen_n=256 tg=78.0 acc=159/284 md5=2399f568
+[2026-12-04 17:23:18] B p300k turn3 cache_n=317829 prompt_n=4936 pp=2342.3 gen_n=256 tg=78.0 acc=160/281 md5=6112bd82
+[2026-12-04 17:23:18] B p637k cold prompt_n=330833 pp=1992.0 prompt_s=166.1
+[2026-12-04 17:23:18] B p637k turn1 cache_n=637691 prompt_n=4999 pp=1509.0 gen_n=256 tg=40.0 acc=144/329 md5=3d593c8c
+[2026-12-04 17:23:18] B p637k turn2 cache_n=642945 prompt_n=5202 pp=1511.3 gen_n=256 tg=42.8 acc=152/305 md5=3d11d473
+[2026-12-04 17:23:18] B p637k turn3 cache_n=648402 prompt_n=4937 pp=1493.4 gen_n=256 tg=42.5 acc=152/305 md5=3d11d473
+[2026-12-04 17:23:22] A load ok=1

@@ -1,0 +1,83 @@
+[2026-12-04 21:49:16] v3 load ok=1 mem 14650 MiB 15634 MiB  env=X=1
+[2026-12-04 21:49:25] v3   code_python        pred= 192 draft= 108 acc=  83 rate=0.768 tok/s=202.2
+[2026-12-04 21:49:25] v3   code_cpp           pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=195.6
+[2026-12-04 21:49:25] v3   explain_concept    pred= 192 draft= 109 acc=  82 rate=0.752 tok/s=207.9
+[2026-12-04 21:49:25] v3   summarize          pred=  70 draft=  37 acc=  33 rate=0.892 tok/s=221.3
+[2026-12-04 21:49:25] v3   qa_factual         pred= 192 draft= 105 acc=  85 rate=0.809 tok/s=213.5
+[2026-12-04 21:49:25] v3   translation        pred= 192 draft= 103 acc=  87 rate=0.845 tok/s=218.3
+[2026-12-04 21:49:25] v3   creative_short     pred= 192 draft= 117 acc=  73 rate=0.624 tok/s=192.2
+[2026-12-04 21:49:25] v3   stepwise_math      pred= 192 draft= 100 acc=  91 rate=0.910 tok/s=226.9
+[2026-12-04 21:49:25] v3   long_code_review   pred= 192 draft= 103 acc=  87 rate=0.845 tok/s=213.9
+[2026-12-04 21:49:25] v3 
+[2026-12-04 21:49:25] v3 Aggregate: {
+[2026-12-04 21:49:25] v3   "n_requests": 9,
+[2026-12-04 21:49:25] v3   "total_predicted": 1606,
+[2026-12-04 21:49:25] v3   "total_draft": 897,
+[2026-12-04 21:49:25] v3   "total_draft_accepted": 696,
+[2026-12-04 21:49:25] v3   "aggregate_accept_rate": 0.7759,
+[2026-12-04 21:49:25] v3   "wall_s_total": 8.95
+[2026-12-04 21:49:25] v3 }
+[2026-12-04 21:49:25] v3 Wrote $MODELS_DIR/qwen4/results/frv_bench_v3.json
+[2026-12-04 21:49:30] frv16k load ok=1 mem 14650 MiB 15666 MiB  env=LLAMA_MTP_DRAFT_VOCAB=$MODELS_DIR/qwen4/opt/fr_vocab/draft_vocab_16384.txt
+[2026-12-04 21:49:39] frv16k   code_python        pred= 192 draft= 113 acc=  78 rate=0.690 tok/s=208.2
+[2026-12-04 21:49:39] frv16k   code_cpp           pred= 192 draft= 119 acc=  71 rate=0.597 tok/s=201.4
+[2026-12-04 21:49:39] frv16k   explain_concept    pred= 192 draft= 111 acc=  80 rate=0.721 tok/s=218.3
+[2026-12-04 21:49:39] frv16k   summarize          pred=  70 draft=  37 acc=  33 rate=0.892 tok/s=235.4
+[2026-12-04 21:49:39] frv16k   qa_factual         pred= 192 draft= 114 acc=  77 rate=0.675 tok/s=213.1
+[2026-12-04 21:49:39] frv16k   translation        pred= 192 draft= 119 acc=  72 rate=0.605 tok/s=204.3
+[2026-12-04 21:49:39] frv16k   creative_short     pred= 192 draft= 120 acc=  70 rate=0.583 tok/s=200.2
+[2026-12-04 21:49:39] frv16k   stepwise_math      pred= 192 draft= 103 acc=  88 rate=0.854 tok/s=233.6
+[2026-12-04 21:49:39] frv16k   long_code_review   pred= 192 draft= 109 acc=  81 rate=0.743 tok/s=216.8
+[2026-12-04 21:49:39] frv16k 
+[2026-12-04 21:49:39] frv16k Aggregate: {
+[2026-12-04 21:49:39] frv16k   "n_requests": 9,
+[2026-12-04 21:49:39] frv16k   "total_predicted": 1606,
+[2026-12-04 21:49:39] frv16k   "total_draft": 945,
+[2026-12-04 21:49:39] frv16k   "total_draft_accepted": 650,
+[2026-12-04 21:49:39] frv16k   "aggregate_accept_rate": 0.6878,
+[2026-12-04 21:49:39] frv16k   "wall_s_total": 8.8
+[2026-12-04 21:49:39] frv16k }
+[2026-12-04 21:49:39] frv16k Wrote $MODELS_DIR/qwen4/results/frv_bench_frv16k.json
+[2026-12-04 21:49:40] FRV BENCH DONE
+--- head on GPU0 21:50:05
+[2026-12-04 21:50:09] frv32kg0 load ok=1 mem 14706 MiB 15638 MiB  env=LLAMA_MTP_DRAFT_VOCAB=$MODELS_DIR/qwen4/opt/fr_vocab/draft_vocab_32768.txt LLAMA_MTP_DRAFT_VOCAB_DEV=0
+[2026-12-04 21:50:18] frv32kg0   code_python        pred= 192 draft= 110 acc=  81 rate=0.736 tok/s=204.4
+[2026-12-04 21:50:18] frv32kg0   code_cpp           pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=199.0
+[2026-12-04 21:50:18] frv32kg0   explain_concept    pred= 192 draft= 110 acc=  81 rate=0.736 tok/s=212.2
+[2026-12-04 21:50:18] frv32kg0   summarize          pred=  70 draft=  37 acc=  33 rate=0.892 tok/s=226.0
+[2026-12-04 21:50:18] frv32kg0   qa_factual         pred= 192 draft= 110 acc=  81 rate=0.736 tok/s=211.4
+[2026-12-04 21:50:18] frv32kg0   translation        pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=199.8
+[2026-12-04 21:50:18] frv32kg0   creative_short     pred= 192 draft= 118 acc=  72 rate=0.610 tok/s=196.1
+[2026-12-04 21:50:18] frv32kg0   stepwise_math      pred= 192 draft= 101 acc=  90 rate=0.891 tok/s=230.2
+[2026-12-04 21:50:18] frv32kg0   long_code_review   pred= 192 draft= 106 acc=  84 rate=0.792 tok/s=214.8
+[2026-12-04 21:50:18] frv32kg0 
+[2026-12-04 21:50:18] frv32kg0 Aggregate: {
+[2026-12-04 21:50:18] frv32kg0   "n_requests": 9,
+[2026-12-04 21:50:18] frv32kg0   "total_predicted": 1606,
+[2026-12-04 21:50:18] frv32kg0   "total_draft": 923,
+[2026-12-04 21:50:18] frv32kg0   "total_draft_accepted": 671,
+[2026-12-04 21:50:18] frv32kg0   "aggregate_accept_rate": 0.727,
+[2026-12-04 21:50:18] frv32kg0   "wall_s_total": 8.98
+[2026-12-04 21:50:18] frv32kg0 }
+[2026-12-04 21:50:18] frv32kg0 Wrote $MODELS_DIR/qwen4/results/frv_bench_frv32kg0.json
+[2026-12-04 21:50:24] frv49kg0 load ok=1 mem 14734 MiB 15638 MiB  env=LLAMA_MTP_DRAFT_VOCAB=$MODELS_DIR/qwen4/opt/fr_vocab/draft_vocab_49152.txt LLAMA_MTP_DRAFT_VOCAB_DEV=0
+[2026-12-04 21:50:33] frv49kg0   code_python        pred= 192 draft= 110 acc=  81 rate=0.736 tok/s=203.2
+[2026-12-04 21:50:33] frv49kg0   code_cpp           pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=199.7
+[2026-12-04 21:50:33] frv49kg0   explain_concept    pred= 192 draft= 109 acc=  82 rate=0.752 tok/s=213.0
+[2026-12-04 21:50:33] frv49kg0   summarize          pred=  70 draft=  37 acc=  33 rate=0.892 tok/s=225.6
+[2026-12-04 21:50:33] frv49kg0   qa_factual         pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=213.0
+[2026-12-04 21:50:33] frv49kg0   translation        pred= 192 draft= 111 acc=  79 rate=0.712 tok/s=207.8
+[2026-12-04 21:50:33] frv49kg0   creative_short     pred= 192 draft= 117 acc=  73 rate=0.624 tok/s=197.0
+[2026-12-04 21:50:33] frv49kg0   stepwise_math      pred= 192 draft= 101 acc=  90 rate=0.891 tok/s=229.1
+[2026-12-04 21:50:33] frv49kg0   long_code_review   pred= 192 draft= 105 acc=  85 rate=0.809 tok/s=215.5
+[2026-12-04 21:50:33] frv49kg0 
+[2026-12-04 21:50:33] frv49kg0 Aggregate: {
+[2026-12-04 21:50:33] frv49kg0   "n_requests": 9,
+[2026-12-04 21:50:33] frv49kg0   "total_predicted": 1606,
+[2026-12-04 21:50:33] frv49kg0   "total_draft": 913,
+[2026-12-04 21:50:33] frv49kg0   "total_draft_accepted": 680,
+[2026-12-04 21:50:33] frv49kg0   "aggregate_accept_rate": 0.7448,
+[2026-12-04 21:50:33] frv49kg0   "wall_s_total": 8.91
+[2026-12-04 21:50:33] frv49kg0 }
+[2026-12-04 21:50:33] frv49kg0 Wrote $MODELS_DIR/qwen4/results/frv_bench_frv49kg0.json
+[2026-12-04 21:50:34] FRV BENCH DONE

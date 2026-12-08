@@ -1,0 +1,329 @@
+0.00.138.088 I srv  llama_server: initializing ...
+0.00.138.102 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.139.214 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.142.642 I srv    load_model: loading model '$MODELS_DIR/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.02.998.561 I cmn          init: llama threadpool init, n_threads = 8
+SCHEDCOPY model.input_embed (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=36
+SCHEDCOPY ple_embd flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=24
+SCHEDCOPY node_3986 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY l_last-22 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY uniform_0 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+0.03.101.613 I common_speculative_init_result: creating MTP draft context against the target model '$MODELS_DIR/Qwen4-35B-A3B-GGUF/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf'
+0.03.120.523 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 65536, kv_unified = 'true'
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16384
+SCHEDCOPY mtp_h_input (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=65536
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_18 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+0.03.157.095 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.157.120 I srv  server_run_i: model loaded
+0.03.157.242 I srv  server_on_li: listening on http://127.0.0.1:8099
+0.04.003.314 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.04.003.362 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+SCHEDCOPY model.input_embed (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32768
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=36
+SCHEDCOPY ple_embd flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32768
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY leaf_110 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=64
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=512
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=256
+SCHEDCOPY leaf_10 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=48
+SCHEDCOPY node_3986 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=131072
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY leaf_110 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=64
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=512
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=256
+SCHEDCOPY leaf_10 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=48
+SCHEDCOPY l_last-22 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=131072
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY leaf_1124 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32768
+SCHEDCOPY mtp_h_rows flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY leaf_20 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY leaf_21 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=64
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=512
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=256
+SCHEDCOPY leaf_3 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=48
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8192
+SCHEDCOPY mtp_h_input (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32768
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_18 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY model.input_embed (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=36
+SCHEDCOPY ple_embd flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=24
+SCHEDCOPY node_3986 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY l_last-22 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1123 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16384
+SCHEDCOPY mtp_h_rows flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_20 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8192
+SCHEDCOPY mtp_h_input (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32768
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_18 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY model.input_embed (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=36
+SCHEDCOPY ple_embd flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=24
+SCHEDCOPY node_3986 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY l_last-22 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1123 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16384
+SCHEDCOPY mtp_h_rows flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_20 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8192
+SCHEDCOPY mtp_h_input (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32768
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_18 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY model.input_embed (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=36
+SCHEDCOPY ple_embd flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16384
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=24
+SCHEDCOPY node_3986 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY l_last-22 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=65536
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1123 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16384
+SCHEDCOPY mtp_h_rows flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_20 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=32
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=24
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY model.input_embed (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8192
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_cols flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=36
+SCHEDCOPY ple_embd flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8192
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=8
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA0 buf_host=1 bytes=12
+SCHEDCOPY node_3986 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=32768
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_108 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_109 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_8 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_9 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY l_last-22 flags=16 in_be=CUDA0 split_be=CUDA1 buf_host=0 bytes=32768
+SCHEDCOPY rs_s_copy (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+SCHEDCOPY rs_rep_cols (view) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY rs_s_copy flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY rs_rep_n flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY leaf_1123 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY mtp_tok_embd-40 flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8192
+SCHEDCOPY mtp_h_rows flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=4
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY  (reshaped) flags=16 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_19 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY leaf_20 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY inp_pos flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=16
+SCHEDCOPY attn_inp_k_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY attn_inp_v_idxs flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_1 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=8
+SCHEDCOPY leaf_2 flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=12
+SCHEDCOPY out_ids flags=3 in_be=CPU split_be=CUDA1 buf_host=1 bytes=0
+0.04.156.979 I slot print_timing: id  0 | task 0 | prompt eval time =      99.47 ms /     4 tokens (   24.87 ms per token,    40.21 tokens per second)
+0.04.156.981 I slot print_timing: id  0 | task 0 |        eval time =      54.13 ms /     8 tokens (    7.73 ms per token,   129.31 tokens per second)
+0.04.156.981 I slot print_timing: id  0 | task 0 |       total time =     153.60 ms /    12 tokens
+0.04.156.984 I slot print_timing: id  0 | task 0 |    graphs reused =          2
+0.04.156.984 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.04.156.985 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (    3 accepted /     3 generated), mean len =  2.00
+0.04.157.012 I slot      release: id  0 | task 0 | stop processing: n_tokens = 11, truncated = 0
+0.04.169.349 I srv    operator(): operator(): cleaning up before exit...

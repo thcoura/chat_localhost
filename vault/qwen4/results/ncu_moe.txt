@@ -1,0 +1,130 @@
+== iq3_s  (J scale 200)
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+ void mul_mat_q<21, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 51.63
+ DRAM Throughput % 43.31
+ Duration us 298.02
+ L1/TEX Cache Throughput % 55.21
+ L2 Cache Throughput % 21.04
+ SM Active Cycles cycle 728,356.33
+ Compute (SM) Throughput % 39.17
+ Memory Throughput Gbyte/s 444.42
+ Mem Busy % 51.63
+ Max Bandwidth % 43.31
+ Mem Pipes Busy % 39.17
+ void mul_mat_q<21, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 51.58
+ DRAM Throughput % 43.18
+ Duration us 298.50
+ L1/TEX Cache Throughput % 55.30
+ L2 Cache Throughput % 21.03
+ SM Active Cycles cycle 727,058.83
+ Compute (SM) Throughput % 39.14
+ Memory Throughput Gbyte/s 443.16
+ Mem Busy % 51.58
+ Max Bandwidth % 43.18
+ Mem Pipes Busy % 39.14
+ void mul_mat_q<21, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 51.46
+ DRAM Throughput % 43.20
+ Duration us 298.24
+ L1/TEX Cache Throughput % 55.13
+ L2 Cache Throughput % 21.02
+ SM Active Cycles cycle 729,204.19
+ Compute (SM) Throughput % 39.05
+ Memory Throughput Gbyte/s 443.30
+ Mem Busy % 51.46
+ Max Bandwidth % 43.20
+ Mem Pipes Busy % 39.05
+== q4_K  (J scale 200)
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+ void mul_mat_q<12, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 65.16
+ DRAM Throughput % 65.16
+ Duration us 252.38
+ L1/TEX Cache Throughput % 46.27
+ L2 Cache Throughput % 26.51
+ SM Active Cycles cycle 615,492.99
+ Compute (SM) Throughput % 40.16
+ Memory Throughput Gbyte/s 668.69
+ Mem Busy % 43.24
+ Max Bandwidth % 65.16
+ Mem Pipes Busy % 40.16
+ void mul_mat_q<12, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 65.36
+ DRAM Throughput % 65.36
+ Duration us 251.58
+ L1/TEX Cache Throughput % 46.49
+ L2 Cache Throughput % 26.57
+ SM Active Cycles cycle 612,516.76
+ Compute (SM) Throughput % 40.20
+ Memory Throughput Gbyte/s 670.65
+ Mem Busy % 43.28
+ Max Bandwidth % 65.36
+ Mem Pipes Busy % 40.20
+ void mul_mat_q<12, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 64.77
+ DRAM Throughput % 64.77
+ Duration us 253.41
+ L1/TEX Cache Throughput % 46.08
+ L2 Cache Throughput % 26.39
+ SM Active Cycles cycle 618,018.12
+ Compute (SM) Throughput % 40.25
+ Memory Throughput Gbyte/s 664.65
+ Mem Busy % 43.34
+ Max Bandwidth % 64.77
+ Mem Pipes Busy % 40.25
+== iq4_xs  (J scale 200)
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+==PROF== Profiling "mul_mat_q": 0%....50%....100% - 10 passes
+ void mul_mat_q<23, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 69.08
+ DRAM Throughput % 69.08
+ Duration us 225.47
+ L1/TEX Cache Throughput % 51.14
+ L2 Cache Throughput % 28.15
+ SM Active Cycles cycle 547,736.37
+ Compute (SM) Throughput % 47.87
+ Memory Throughput Gbyte/s 708.79
+ Mem Busy % 42.99
+ Max Bandwidth % 69.08
+ Mem Pipes Busy % 47.87
+ void mul_mat_q<23, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 69.15
+ DRAM Throughput % 69.15
+ Duration us 225.31
+ L1/TEX Cache Throughput % 51.03
+ L2 Cache Throughput % 28.14
+ SM Active Cycles cycle 548,901.10
+ Compute (SM) Throughput % 47.98
+ Memory Throughput Gbyte/s 709.55
+ Mem Busy % 43.09
+ Max Bandwidth % 69.15
+ Mem Pipes Busy % 47.98
+ void mul_mat_q<23, 32, 0, 30, 0, 0>(const char *, const char *, const int *, const int *, const ggml_cuda_mm_id_tile_spec *, float *, float *, const float *, ggml_glu_op
+ Section: GPU Speed Of Light Throughput
+ Memory Throughput % 68.87
+ DRAM Throughput % 68.87
+ Duration us 226.46
+ L1/TEX Cache Throughput % 51.11
+ L2 Cache Throughput % 28.04
+ SM Active Cycles cycle 547,996.17
+ Compute (SM) Throughput % 47.81
+ Memory Throughput Gbyte/s 706.70
+ Mem Busy % 42.94
+ Max Bandwidth % 68.87
+ Mem Pipes Busy % 47.81
+NCU MOE DONE

@@ -1,0 +1,114 @@
+dev 0  72c4e0000000 - 72c72c258380     9410.34 MiB  buffer
+dev 1  72c280000000 - 72c4cc258380     9410.34 MiB  buffer
+dev 0  72c4cdc00000 - 72c4cec00000       16.00 MiB  all-reduce copy scratch
+dev 1  72c4cfc00000 - 72c4d0c00000       16.00 MiB  all-reduce copy scratch
+dev 0  72c4d0c00000 - 72c4d0e00000        2.00 MiB  all-reduce receive pool
+dev 0  72c4d0e00000 - 72c4d0e00800        0.00 MiB  all-reduce arrival flags
+dev 1  72c4d1000000 - 72c4d1200000        2.00 MiB  all-reduce receive pool
+dev 1  72c4d1200000 - 72c4d1200800        0.00 MiB  all-reduce arrival flags
+dev 0  72c4d1400000 - 72c4d1c00000        8.00 MiB  all-reduce bf16 half
+dev 0  72c4d1c00000 - 72c4d2400000        8.00 MiB  all-reduce bf16 half
+dev 1  72c4d2400000 - 72c4d2c00000        8.00 MiB  all-reduce bf16 half
+dev 1  72c4d2c00000 - 72c4d3400000        8.00 MiB  all-reduce bf16 half
+dev 0  72c4d4800000 - 72c4d5800000       16.00 MiB  all-reduce copy scratch
+dev 1  72c4d6800000 - 72c4d7800000       16.00 MiB  all-reduce copy scratch
+dev 0  72c4d7800000 - 72c4d7a00000        2.00 MiB  all-reduce receive pool
+dev 0  72c4d0e00800 - 72c4d0e01000        0.00 MiB  all-reduce arrival flags
+dev 1  72c4d7a00000 - 72c4d7c00000        2.00 MiB  all-reduce receive pool
+dev 1  72c4d1200800 - 72c4d1201000        0.00 MiB  all-reduce arrival flags
+dev 0  72c4d8000000 - 72c4d8800000        8.00 MiB  all-reduce bf16 half
+dev 0  72c4d8800000 - 72c4d9000000        8.00 MiB  all-reduce bf16 half
+dev 1  72c4d9000000 - 72c4d9800000        8.00 MiB  all-reduce bf16 half
+dev 1  72c4d9800000 - 72c4da000000        8.00 MiB  all-reduce bf16 half
+dev 0  72cda0000000 - 72ce54001400     2880.00 MiB  buffer
+dev 1  72cce0000000 - 72cd94001400     2880.00 MiB  buffer
+dev 0  72cd94200000 - 72cd944a8000        2.66 MiB  buffer
+dev 1  72cd94600000 - 72cd948a8000        2.66 MiB  buffer
+dev 0  72cd94a00000 - 72cd9cf97800      133.59 MiB  buffer
+dev 1  72ce54200000 - 72ce5c797800      133.59 MiB  buffer
+dev 0  72cc80000000 - 72ccda000a00     1440.00 MiB  buffer
+dev 1  72cc20000000 - 72cc7a000a00     1440.00 MiB  buffer
+dev 0  72cc7a200000 - 72cc7a480000        2.50 MiB  buffer
+dev 1  72cc7a600000 - 72cc7a880000        2.50 MiB  buffer
+dev 0  72c72c600000 - 72c73e9c4300      291.77 MiB  buffer
+dev 1  72ce8c600000 - 72ce9e9c4300      291.77 MiB  buffer
+dev 0  72cb40000000 - 72cb523c4300      291.77 MiB  buffer
+dev 1  72cb20000000 - 72cb323c4300      291.77 MiB  buffer
+dev 0  72c4d0e01000 - 72c4d0e21000        0.12 MiB  buffer
+dev 1  72c4d1201000 - 72c4d1221000        0.12 MiB  buffer
+dev 0  72cb34600000 - 72cb34a00000        4.00 MiB  q8 arena
+dev 1  72cb34c00000 - 72cb35000000        4.00 MiB  q8 arena
+dev 0  000420000000 - 000c20000000    32768.00 MiB  pool reservation
+dev 0  000420000000 - 000420200000        2.00 MiB  pool mapped
+dev 1  000c20000000 - 001420000000    32768.00 MiB  pool reservation
+dev 1  000c20000000 - 000c20200000        2.00 MiB  pool mapped
+dev 0  72c4d0e21000 - 72c4d0e21200        0.00 MiB  buffer
+dev 1  72c4d1221000 - 72c4d1221200        0.00 MiB  buffer
+dev 0  72cabe200000 - 72cabf200000       16.00 MiB  all-reduce copy scratch
+dev 1  72cb36000000 - 72cb37000000       16.00 MiB  all-reduce copy scratch
+dev 0  72cabf200000 - 72cabf400000        2.00 MiB  all-reduce receive pool
+dev 0  72c4d0e21200 - 72c4d0e21a00        0.00 MiB  all-reduce arrival flags
+dev 1  72cabf400000 - 72cabf600000        2.00 MiB  all-reduce receive pool
+dev 1  72c4d1221200 - 72c4d1221a00        0.00 MiB  all-reduce arrival flags
+dev 0  72cb37000000 - 72cb37800000        8.00 MiB  all-reduce bf16 half
+dev 0  72cb37800000 - 72cb38000000        8.00 MiB  all-reduce bf16 half
+dev 1  72cb38000000 - 72cb38800000        8.00 MiB  all-reduce bf16 half
+dev 1  72cb38800000 - 72cb39000000        8.00 MiB  all-reduce bf16 half
+dev 0  72cb39000000 - 72cb3a200200       18.00 MiB  buffer
+dev 1  72cb3a400000 - 72cb3b600200       18.00 MiB  buffer
+dev 0  72c4d0e21a00 - 72c4d0e65a00        0.27 MiB  buffer
+dev 1  72c4d1221a00 - 72c4d1265a00        0.27 MiB  buffer
+dev 0  72cb3b800000 - 72cb3c100100        9.00 MiB  buffer
+dev 1  72cb3c200000 - 72cb3cb00100        9.00 MiB  buffer
+dev 0  72c4d0e65a00 - 72c4d0ea5a00        0.25 MiB  buffer
+dev 1  72c4d1265a00 - 72c4d12a5a00        0.25 MiB  buffer
+dev 0  72cb52400000 - 72cb5957aa00      113.48 MiB  buffer
+dev 1  72ce80000000 - 72ce8717aa00      113.48 MiB  buffer
+dev 0  72cb59600000 - 72cb5d620000       64.12 MiB  buffer
+dev 1  72ccda200000 - 72ccde220000       64.12 MiB  buffer
+dev 0  72c4d0ea5a00 - 72c4d0fb4b80        1.06 MiB  buffer
+dev 1  72c4d12a5a00 - 72c4d13b4b80        1.06 MiB  buffer
+dev 0  72c4d0fb4c00 - 72c4d0fd4c00        0.12 MiB  buffer
+dev 1  72c4d13b4c00 - 72c4d13d4c00        0.12 MiB  buffer
+dev 0  001420000000 - 001c20000000    32768.00 MiB  pool reservation
+dev 0  001420000000 - 001420200000        2.00 MiB  pool mapped
+dev 0  72cb3e200000 - 72cb3e600000        4.00 MiB  q8 arena
+dev 1  001c20000000 - 002420000000    32768.00 MiB  pool reservation
+dev 1  001c20000000 - 001c20200000        2.00 MiB  pool mapped
+dev 1  72cb3e600000 - 72cb3ea00000        4.00 MiB  q8 arena
+dev 0  72c4d0fd4c00 - 72c4d0fd4e00        0.00 MiB  buffer
+dev 1  72c4d13d4c00 - 72c4d13d4e00        0.00 MiB  buffer
+dev 0  72c72c600000 - 72c73e9c5300      291.77 MiB  buffer
+dev 1  72ce87200000 - 72ce995c5300      291.77 MiB  buffer
+dev 0  72cb20000000 - 72cb323c5300      291.77 MiB  buffer
+dev 1  72cb40000000 - 72cb523c5300      291.77 MiB  buffer
+dev 0  72cd9d000000 - 72cd9f000000       32.00 MiB  buffer
+dev 1  72ce5c800000 - 72ce5e800000       32.00 MiB  buffer
+dev 0  002420000000 - 002c20000000    32768.00 MiB  pool reservation
+dev 0  002420000000 - 002420600000        6.00 MiB  pool mapped
+dev 0  002420600000 - 002420a00000        4.00 MiB  pool mapped
+dev 1  002c20000000 - 003420000000    32768.00 MiB  pool reservation
+dev 1  002c20000000 - 002c20600000        6.00 MiB  pool mapped
+dev 1  002c20600000 - 002c20a00000        4.00 MiB  pool mapped
+dev 0  002420a00000 - 002422000000       22.00 MiB  pool mapped
+dev 0  002422000000 - 002422800000        8.00 MiB  pool mapped
+dev 1  002c20a00000 - 002c22000000       22.00 MiB  pool mapped
+dev 1  002c22000000 - 002c22800000        8.00 MiB  pool mapped
+dev 0  01001ce00000 - 01001ee00000       32.00 MiB  buffer
+dev 1  010008400000 - 01000a400000       32.00 MiB  buffer
+dev 0  000420200000 - 000420600000        4.00 MiB  pool mapped
+dev 0  000420600000 - 000420a00000        4.00 MiB  pool mapped
+dev 1  000c20200000 - 000c20600000        4.00 MiB  pool mapped
+dev 1  000c20600000 - 000c20a00000        4.00 MiB  pool mapped
+dev 0  000420a00000 - 000422000000       22.00 MiB  pool mapped
+dev 0  000422000000 - 000422800000        8.00 MiB  pool mapped
+dev 1  000c20a00000 - 000c22000000       22.00 MiB  pool mapped
+dev 1  000c22000000 - 000c22800000        8.00 MiB  pool mapped
+dev 0  72c109400000 - 72c10b400000       32.00 MiB  buffer
+dev 1  72c10b400000 - 72c10d400000       32.00 MiB  buffer
+dev 0  001420200000 - 001421200000       16.00 MiB  pool mapped
+dev 1  001c20200000 - 001c21200000       16.00 MiB  pool mapped
+dev 0  72c4d0ff5a00 - 72c4d0ffb9a0        0.02 MiB  buffer
+dev 0  72c4d0ff5a00 - 72c4d0ffb9a0        0.02 MiB  buffer
+dev 0  72c4d0ff5a00 - 72c4d0ff5e00        0.00 MiB  buffer
+dev 1  72c4d13f5a00 - 72c4d13f5e00        0.00 MiB  buffer

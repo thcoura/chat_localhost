@@ -1,0 +1,5 @@
+826937714 $MODELS_DIR/qwen4/results/dump_chunk.bin
+824768434 $MODELS_DIR/qwen4/results/dump_single.bin
+names single: 22 chunked: 33
+top_k rows compared 73238, different sets 58880 [('indexer_top_k-11', 1, 256, 912), ('indexer_top_k-11', 1, 257, 858), ('indexer_top_k-11', 1, 258, 888), ('indexer_top_k-11', 1, 259, 900), ('indexer_top_k-11', 1, 260, 682), ('indexer_top_k-11', 1, 261, 802), ('indexer_top_k-11', 1, 262, 672), ('indexer_top_k-11', 1, 263, 890)]
+sel_rows groups compared 9174, different 5568 [('indexer_sel_rows-19', 1, 0, 'set', 216), ('indexer_sel_rows-19', 1, 1, 'set', 212), ('indexer_sel_rows-19', 1, 2, 'set', 296), ('indexer_sel_rows-19', 1, 3, 'set', 444), ('indexer_sel_rows-19', 1, 4, 'set', 272), ('indexer_sel_rows-19', 1, 5, 'set', 252), ('indexer_sel_rows-19', 1, 6, 'set', 240), ('indexer_sel_rows-19', 1, 7, 'set', 228)]

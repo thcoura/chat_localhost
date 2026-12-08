@@ -1,0 +1,950 @@
+[21:04:31] up
+gen 256 207.8 126 128
+[21:05:40] NSYS PROD DONE
+[00:43:50] up
+gen 256 219.9 125 129
+[00:44:38] NSYS PROD DONE
+[01:11:19] up
+gen 256 212.2 125 129
+[01:12:24] NSYS PROD DONE
+--- 300K run 01:15:44
+[01:15:49] up
+gen 256 164.6 114 141
+[01:18:54] NSYS PROD DONE
+--- v9 300K 01:47:14
+[01:47:19] up
+gen 256 180.6 114 141
+[01:50:23] NSYS PROD DONE
+--- v10 977K 02:24:27
+[02:24:32] up
+gen 256 156.7 120 134
+[02:34:13] NSYS PROD DONE
+--- v16 300K 04:33:56
+[04:34:01] up
+gen 256 193.6 114 141
+[04:37:03] NSYS PROD DONE
+--- v20 32K 05:55:42
+[05:55:47] up
+gen 256 226.0 125 129
+[05:56:52] NSYS PROD DONE
+[06:04:01] up
+gen 256 226.1 125 129
+[06:05:06] NSYS PROD DONE
+--- v21 977K 06:23:52
+[06:23:57] up
+gen 256 194.4 120 134
+[06:33:07] NSYS PROD DONE
+--- v22 977K 06:49:28
+[06:49:33] up
+gen 256 206.9 120 134
+[06:58:49] NSYS PROD DONE
+--- v22 prefill window ~900K 06:59:52
+[06:59:57] up
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$MODELS_DIR/p2p_dual_rtx5080/live/live.py", line 19, in complete
+    with urllib.request.urlopen(req, timeout=7200) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[07:05:28] NSYS PROD DONE
+--- v23 prefill window ~900K 07:52:31
+[07:52:36] up
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$MODELS_DIR/p2p_dual_rtx5080/live/live.py", line 19, in complete
+    with urllib.request.urlopen(req, timeout=7200) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[07:57:28] NSYS PROD DONE
+--- TENSOR decode 32K 08:18:07
+[08:18:20] up
+gen 256 172.7 126 129
+[08:19:16] NSYS PROD DONE
+--- TENSOR nowait decode 32K 08:22:26
+[08:22:40] up
+gen 256 187.9 126 129
+[08:23:55] NSYS PROD DONE
+--- TENSOR lanes decode 32K 08:43:47
+[08:44:00] up
+gen 256 205.7 126 129
+[08:45:18] NSYS PROD DONE
+--- TENSOR pp window rm 09:11:15
+[09:11:28] up
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$MODELS_DIR/p2p_dual_rtx5080/live/live.py", line 19, in complete
+    with urllib.request.urlopen(req, timeout=7200) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[09:12:53] NSYS PROD DONE
+--- TENSOR pp window tns2 09:12:53
+[09:13:05] up
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$MODELS_DIR/p2p_dual_rtx5080/live/live.py", line 19, in complete
+    with urllib.request.urlopen(req, timeout=7200) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[09:14:30] NSYS PROD DONE
+--- TENSOR seq 121K->300K direct 09:18:17
+[09:18:29] seq up
+seq code_121k.txt 3849.833871655316 32.3
+seq P1 done 09:19:01
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "<stdin>", line 5, in req
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 495, in open
+    response = meth(req, response)
+  File "python3", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "python3", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
+[09:21:02] NSYS SEQ DONE
+--- TENSOR full decode 300K 09:40:06
+[09:40:19] up
+gen 256 154.2 111 143
+[09:43:49] NSYS PROD DONE
+--- TENSOR gpu-metrics 32K 10:36:53
+[10:37:07] up
+gen 256 208.7 126 129
+[10:38:13] NSYS PROD DONE
+--- TENSOR pp window ~600K tns7 11:21:57
+[11:22:10] up
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$MODELS_DIR/p2p_dual_rtx5080/live/live.py", line 19, in complete
+    with urllib.request.urlopen(req, timeout=7200) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[11:25:21] NSYS PROD DONE
+[11:38:07] up
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "$MODELS_DIR/p2p_dual_rtx5080/live/live.py", line 19, in complete
+    with urllib.request.urlopen(req, timeout=7200) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[11:41:16] NSYS PROD DONE
+--- TENSOR producers decode 32K 13:45:16
+[13:45:30] up
+gen 256 99.0 125 129
+[13:47:34] NSYS PROD DONE
+--- TENSOR topk64+prod decode 32K 15:46:31 load=45.70
+[15:46:52] up
+gen 256 198.2 125 129
+[15:48:27] NSYS PROD DONE
+--- TENSOR full prefill 121K profile 16:40:53
+[16:41:15] pp121 up load=34.91
+pp121 1361.3638977667592 87.3
+[16:46:03] NSYS PP121 DONE
+--- TENSOR full decode 32K CLEAN (latency) 17:11:56 load=0.61
+[17:12:11] up
+gen 256 240.5 125 129
+[17:13:30] NSYS PROD DONE
+--- TENSOR t3+scsilu decode 32K CLEAN 17:35:10 load=1.13
+[17:35:23] up
+gen 256 255.4 125 129
+[17:36:20] NSYS PROD DONE
+--- TENSOR t3 prefill 121K CLEAN 18:03:48 load=1.15
+[18:04:02] pp121 up load=1.18
+pp121 3173.134928076936 37.4
+[18:06:34] NSYS PP121 DONE
+[19:28:43] pp977 up load=1.84
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-4bb4.qdstrm'
+
+[1/1] [0%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [0%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [1%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [2%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [5%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [6%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [7%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [8%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [9%                          ] tpp977_t5_w150000.nsys-rep
+[1/1] [10%                         ] tpp977_t5_w150000.nsys-rep
+[1/1] [11%                         ] tpp977_t5_w150000.nsys-rep
+[1/1] [12%                         ] tpp977_t5_w150000.nsys-rep
+[1/1] [13%                         ] tpp977_t5_w150000.nsys-rep
+[1/1] [14%                         ] tpp977_t5_w150000.nsys-rep
+[1/1] [=15%                        ] tpp977_t5_w150000.nsys-rep
+[1/1] [=16%                        ] tpp977_t5_w150000.nsys-rep
+[1/1] [=17%                        ] tpp977_t5_w150000.nsys-rep
+[1/1] [==18%                       ] tpp977_t5_w150000.nsys-rep
+[1/1] [==19%                       ] tpp977_t5_w150000.nsys-rep
+[1/1] [==20%                       ] tpp977_t5_w150000.nsys-rep
+[1/1] [=====================86%    ] tpp977_t5_w150000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t5_w150000.nsys-rep
+[1/1] [========================98% ] tpp977_t5_w150000.nsys-rep
+[1/1] [========================100%] tpp977_t5_w150000.nsys-rep
+[1/1] [========================100%] tpp977_t5_w150000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t5_w150000.nsys-rep
+[19:29:24] window 150000 collected (n_tokens at start 151552)
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-7d18.qdstrm'
+
+[1/1] [0%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t5_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t5_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t5_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t5_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t5_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t5_w900000.nsys-rep
+[1/1] [=15%                        ] tpp977_t5_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t5_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t5_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t5_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t5_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t5_w900000.nsys-rep
+[1/1] [====================84%     ] tpp977_t5_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t5_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t5_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t5_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t5_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t5_w900000.nsys-rep
+[19:31:56] window 900000 collected (n_tokens at start 901120)
+pp977 977307 4895.677236628452 199.9
+There are no active sessions.
+[19:32:10] NSYS PP977 DONE
+[19:50:33] pp977 up load=2.31
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-c4c2.qdstrm'
+
+[1/1] [0%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [0%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [1%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [2%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [5%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [6%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [7%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [8%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [9%                          ] tpp977_t6_w600000.nsys-rep
+[1/1] [10%                         ] tpp977_t6_w600000.nsys-rep
+[1/1] [11%                         ] tpp977_t6_w600000.nsys-rep
+[1/1] [12%                         ] tpp977_t6_w600000.nsys-rep
+[1/1] [13%                         ] tpp977_t6_w600000.nsys-rep
+[1/1] [14%                         ] tpp977_t6_w600000.nsys-rep
+[1/1] [=15%                        ] tpp977_t6_w600000.nsys-rep
+[1/1] [=16%                        ] tpp977_t6_w600000.nsys-rep
+[1/1] [=17%                        ] tpp977_t6_w600000.nsys-rep
+[1/1] [==18%                       ] tpp977_t6_w600000.nsys-rep
+[1/1] [==19%                       ] tpp977_t6_w600000.nsys-rep
+[1/1] [==20%                       ] tpp977_t6_w600000.nsys-rep
+[1/1] [====================85%     ] tpp977_t6_w600000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t6_w600000.nsys-rep
+[1/1] [========================98% ] tpp977_t6_w600000.nsys-rep
+[1/1] [========================100%] tpp977_t6_w600000.nsys-rep
+[1/1] [========================100%] tpp977_t6_w600000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t6_w600000.nsys-rep
+[19:52:34] window 600000 collected (n_tokens at start 600064)
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-9a56.qdstrm'
+
+[1/1] [0%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t6_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t6_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t6_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t6_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t6_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t6_w900000.nsys-rep
+[1/1] [=15%                        ] tpp977_t6_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t6_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t6_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t6_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t6_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t6_w900000.nsys-rep
+[1/1] [====================85%     ] tpp977_t6_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t6_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t6_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t6_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t6_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t6_w900000.nsys-rep
+[19:53:31] window 900000 collected (n_tokens at start 901120)
+pp977 977307 5382.1541646522055 181.9
+There are no active sessions.
+[19:53:42] NSYS PP977 DONE
+[21:11:10] pp977 up load=2.75
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-af0e.qdstrm'
+
+[1/1] [0%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [0%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [1%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [2%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [5%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [6%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [7%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [8%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [9%                          ] tpp977_t7_w600000.nsys-rep
+[1/1] [10%                         ] tpp977_t7_w600000.nsys-rep
+[1/1] [11%                         ] tpp977_t7_w600000.nsys-rep
+[1/1] [12%                         ] tpp977_t7_w600000.nsys-rep
+[1/1] [13%                         ] tpp977_t7_w600000.nsys-rep
+[1/1] [14%                         ] tpp977_t7_w600000.nsys-rep
+[1/1] [=15%                        ] tpp977_t7_w600000.nsys-rep
+[1/1] [=16%                        ] tpp977_t7_w600000.nsys-rep
+[1/1] [=17%                        ] tpp977_t7_w600000.nsys-rep
+[1/1] [==18%                       ] tpp977_t7_w600000.nsys-rep
+[1/1] [==19%                       ] tpp977_t7_w600000.nsys-rep
+[1/1] [==20%                       ] tpp977_t7_w600000.nsys-rep
+[1/1] [=====================89%    ] tpp977_t7_w600000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t7_w600000.nsys-rep
+[1/1] [========================98% ] tpp977_t7_w600000.nsys-rep
+[1/1] [========================100%] tpp977_t7_w600000.nsys-rep
+[1/1] [========================100%] tpp977_t7_w600000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t7_w600000.nsys-rep
+[21:12:54] window 600000 collected (n_tokens at start 600064)
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-88f4.qdstrm'
+
+[1/1] [0%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t7_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t7_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t7_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t7_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t7_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t7_w900000.nsys-rep
+[1/1] [=15%                        ] tpp977_t7_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t7_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t7_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t7_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t7_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t7_w900000.nsys-rep
+[1/1] [=====================88%    ] tpp977_t7_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t7_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t7_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t7_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t7_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t7_w900000.nsys-rep
+[21:13:41] window 900000 collected (n_tokens at start 901120)
+pp977 977307 6407.136721654012 152.8
+There are no active sessions.
+[21:13:50] NSYS PP977 DONE
+[22:28:24] pp977 up load=2.90
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-9970.qdstrm'
+
+[1/1] [0%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [0%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [1%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [2%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [5%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [6%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [7%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [8%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [9%                          ] tpp977_t8_w600000.nsys-rep
+[1/1] [10%                         ] tpp977_t8_w600000.nsys-rep
+[1/1] [11%                         ] tpp977_t8_w600000.nsys-rep
+[1/1] [12%                         ] tpp977_t8_w600000.nsys-rep
+[1/1] [13%                         ] tpp977_t8_w600000.nsys-rep
+[1/1] [14%                         ] tpp977_t8_w600000.nsys-rep
+[1/1] [=15%                        ] tpp977_t8_w600000.nsys-rep
+[1/1] [=16%                        ] tpp977_t8_w600000.nsys-rep
+[1/1] [=17%                        ] tpp977_t8_w600000.nsys-rep
+[1/1] [==18%                       ] tpp977_t8_w600000.nsys-rep
+[1/1] [==19%                       ] tpp977_t8_w600000.nsys-rep
+[1/1] [==20%                       ] tpp977_t8_w600000.nsys-rep
+[1/1] [===================80%      ] tpp977_t8_w600000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t8_w600000.nsys-rep
+[1/1] [========================98% ] tpp977_t8_w600000.nsys-rep
+[1/1] [========================100%] tpp977_t8_w600000.nsys-rep
+[1/1] [========================100%] tpp977_t8_w600000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t8_w600000.nsys-rep
+[22:29:59] window 600000 collected (n_tokens at start 600064)
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-2fc2.qdstrm'
+
+[1/1] [0%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t8_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t8_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t8_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t8_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t8_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t8_w900000.nsys-rep
+[1/1] [=15%                        ] tpp977_t8_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t8_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t8_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t8_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t8_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t8_w900000.nsys-rep
+[1/1] [===================81%      ] tpp977_t8_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t8_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t8_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t8_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t8_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t8_w900000.nsys-rep
+[22:30:44] window 900000 collected (n_tokens at start 903168)
+pp977 977307 6959.699710585243 140.7
+There are no active sessions.
+[22:30:52] NSYS PP977 DONE
+[03:21:59] gen977 gen977_t9ur up load=1.64
+[03:24:17] gen977 gen977_t9ur window: 92,248.07 94,208.27 
+[03:24:18] gen977 gen977_t9ur window: 90,239.57 91,200.75 
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-bdcb.qdstrm'
+
+[1/1] [0%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [0%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [1%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [2%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [5%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [6%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [7%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [8%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [9%                          ] gen977_t9ur_gen.nsys-rep
+[1/1] [10%                         ] gen977_t9ur_gen.nsys-rep
+[1/1] [11%                         ] gen977_t9ur_gen.nsys-rep
+[1/1] [12%                         ] gen977_t9ur_gen.nsys-rep
+[1/1] [13%                         ] gen977_t9ur_gen.nsys-rep
+[1/1] [14%                         ] gen977_t9ur_gen.nsys-rep
+[1/1] [=15%                        ] gen977_t9ur_gen.nsys-rep
+[1/1] [=16%                        ] gen977_t9ur_gen.nsys-rep
+[1/1] [=17%                        ] gen977_t9ur_gen.nsys-rep
+[1/1] [==18%                       ] gen977_t9ur_gen.nsys-rep
+[1/1] [==19%                       ] gen977_t9ur_gen.nsys-rep
+[1/1] [==20%                       ] gen977_t9ur_gen.nsys-rep
+[1/1] [===================82%      ] gen977_t9ur_gen.nsys-rep
+[1/1] [=======================96%  ] gen977_t9ur_gen.nsys-rep
+[1/1] [========================98% ] gen977_t9ur_gen.nsys-rep
+[1/1] [========================100%] gen977_t9ur_gen.nsys-rep
+[1/1] [========================100%] gen977_t9ur_gen.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/gen977_t9ur_gen.nsys-rep
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1323, in do_open
+    r = h.getresponse()
+  File "python3", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "python3", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "python3", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "python3", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+[04:23:08] NSYS GEN977 gen977_t9ur DONE
+[10:41:18] pp977 up load=1.17
+pp977 977307 8346.095988058772 117.4
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-92f7.qdstrm'
+
+[1/1] [0%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t12_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t12_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t12_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t12_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t12_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t12_w900000.nsys-rep
+[1/1] [=15%                        ] tpp977_t12_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t12_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t12_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t12_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t12_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t12_w900000.nsys-rep
+[1/1] [===================81%      ] tpp977_t12_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t12_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t12_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t12_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t12_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t12_w900000.nsys-rep
+[10:43:24] window 900000 collected (n_tokens at start 901120)
+There are no active sessions.
+[10:43:30] NSYS PP977 DONE
+[11:24:00] pp977 up load=0.83
+pp977 977307 8379.335323267605 139.7
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-8970.qdstrm'
+
+[1/1] [0%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [0%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [1%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [2%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [5%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [6%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [7%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [8%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [9%                          ] tgen977_t12_w972000.nsys-rep
+[1/1] [10%                         ] tgen977_t12_w972000.nsys-rep
+[1/1] [11%                         ] tgen977_t12_w972000.nsys-rep
+[1/1] [12%                         ] tgen977_t12_w972000.nsys-rep
+[1/1] [13%                         ] tgen977_t12_w972000.nsys-rep
+[1/1] [14%                         ] tgen977_t12_w972000.nsys-rep
+[1/1] [=15%                        ] tgen977_t12_w972000.nsys-rep
+[1/1] [=16%                        ] tgen977_t12_w972000.nsys-rep
+[1/1] [=17%                        ] tgen977_t12_w972000.nsys-rep
+[1/1] [==18%                       ] tgen977_t12_w972000.nsys-rep
+[1/1] [==19%                       ] tgen977_t12_w972000.nsys-rep
+[1/1] [==20%                       ] tgen977_t12_w972000.nsys-rep
+[1/1] [===================80%      ] tgen977_t12_w972000.nsys-rep
+[1/1] [=======================96%  ] tgen977_t12_w972000.nsys-rep
+[1/1] [========================98% ] tgen977_t12_w972000.nsys-rep
+[1/1] [========================100%] tgen977_t12_w972000.nsys-rep
+[1/1] [========================100%] tgen977_t12_w972000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tgen977_t12_w972000.nsys-rep
+[11:26:26] window 972000 collected (n_tokens at start 972800)
+There are no active sessions.
+[11:26:36] NSYS PP977 DONE
+[12:05:16] pp977 up load=0.32
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-61a8.qdstrm'
+
+[1/1] [0%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [0%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [1%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [2%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [5%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [6%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [7%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [8%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [9%                          ] tgen977_t13g_w972000.nsys-rep
+[1/1] [10%                         ] tgen977_t13g_w972000.nsys-rep
+[1/1] [11%                         ] tgen977_t13g_w972000.nsys-rep
+[1/1] [12%                         ] tgen977_t13g_w972000.nsys-rep
+[1/1] [13%                         ] tgen977_t13g_w972000.nsys-rep
+[1/1] [14%                         ] tgen977_t13g_w972000.nsys-rep
+[1/1] [=15%                        ] tgen977_t13g_w972000.nsys-rep
+[1/1] [=16%                        ] tgen977_t13g_w972000.nsys-rep
+[1/1] [=17%                        ] tgen977_t13g_w972000.nsys-rep
+[1/1] [==18%                       ] tgen977_t13g_w972000.nsys-rep
+[1/1] [==19%                       ] tgen977_t13g_w972000.nsys-rep
+[1/1] [==20%                       ] tgen977_t13g_w972000.nsys-rep
+[1/1] [======================92%   ] tgen977_t13g_w972000.nsys-rep
+[1/1] [=======================96%  ] tgen977_t13g_w972000.nsys-rep
+[1/1] [========================98% ] tgen977_t13g_w972000.nsys-rep
+[1/1] [========================100%] tgen977_t13g_w972000.nsys-rep
+[1/1] [========================100%] tgen977_t13g_w972000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tgen977_t13g_w972000.nsys-rep
+[12:07:41] window 972000 collected (n_tokens at start 972800)
+pp977 977307 7444.3395260252755 152.1
+There are no active sessions.
+[12:07:50] NSYS PP977 DONE
+[13:08:51] pp977 up load=1.18
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-ac51.qdstrm'
+
+[1/1] [0%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t15g_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t15g_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t15g_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t15g_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t15g_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t15g_w900000.nsys-rep
+[1/1] [=15%                        ] tpp977_t15g_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t15g_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t15g_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t15g_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t15g_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t15g_w900000.nsys-rep
+[1/1] [======================91%   ] tpp977_t15g_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t15g_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t15g_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t15g_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t15g_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t15g_w900000.nsys-rep
+[13:10:48] window 900000 collected (n_tokens at start 901120)
+pp977 977307 8322.298185203588 117.7
+There are no active sessions.
+[13:10:51] NSYS PP977 DONE
+[13:57:51] pp977 up load=1.41
+Generating '$MODELS_DIR/qwen4/nsys/.tmp/nsys-user/nsys-report-c23e.qdstrm'
+
+[1/1] [0%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [0%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [1%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [2%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [5%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [6%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [7%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [8%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [9%                          ] tpp977_t16g_w900000.nsys-rep
+[1/1] [10%                         ] tpp977_t16g_w900000.nsys-rep
+[1/1] [11%                         ] tpp977_t16g_w900000.nsys-rep
+[1/1] [12%                         ] tpp977_t16g_w900000.nsys-rep
+[1/1] [13%                         ] tpp977_t16g_w900000.nsys-rep
+[1/1] [14%                         ] tpp977_t16g_w900000.nsys-reppp977 977307 8473.210752783765 115.7
+
+[1/1] [=15%                        ] tpp977_t16g_w900000.nsys-rep
+[1/1] [=16%                        ] tpp977_t16g_w900000.nsys-rep
+[1/1] [=17%                        ] tpp977_t16g_w900000.nsys-rep
+[1/1] [==18%                       ] tpp977_t16g_w900000.nsys-rep
+[1/1] [==19%                       ] tpp977_t16g_w900000.nsys-rep
+[1/1] [==20%                       ] tpp977_t16g_w900000.nsys-rep
+[1/1] [======================90%   ] tpp977_t16g_w900000.nsys-rep
+[1/1] [=======================96%  ] tpp977_t16g_w900000.nsys-rep
+[1/1] [========================98% ] tpp977_t16g_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t16g_w900000.nsys-rep
+[1/1] [========================100%] tpp977_t16g_w900000.nsys-rep
+Generated:
+	$MODELS_DIR/qwen4/nsys/tpp977_t16g_w900000.nsys-rep
+[13:59:47] window 900000 collected (n_tokens at start 903168)
+There are no active sessions.
+[13:59:49] NSYS PP977 DONE

@@ -1,0 +1,1948 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 27  of event 'cpu_atom/cycles/P'
+# Event count (approx.): 35000939
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+# ........  .......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    26.62%  [.] nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::get()
+            |          
+            |--20.92%--__GI___clone3
+            |          start_thread
+            |          0x71aa33ef5ef8
+            |          httplib::ThreadPool::worker(bool)
+            |          httplib::Server::process_and_close_socket(int)
+            |          httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+            |          httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+            |          server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+            |          std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+            |          ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+            |          std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+            |          server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+            |          common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+            |          nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+            |          bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+            |          nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+            |          nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::get()
+            |          
+             --5.70%--0xffe5f524ffe5f533
+                       0x71a700000087
+                       nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::get()
+
+    14.74%  [k] 0xffffffffb543574a
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               |          
+               |--11.85%--server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+               |          std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               |          ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+               |          std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               |          server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+               |          |          
+               |          |--5.95%--server_routes::handle_completions_impl(server_http_req const&, server_task_type, common_json const&, std::vector<std::vector<unsigned char, std::allocator<unsigned char> >, std::allocator<std::vector<unsigned char, std::allocator<unsigned char> > > > const&, task_response_type, common_chat_session const&)
+               |          |          tokenize_input_prompts(llama_vocab const*, mtmd_context*, common_json const&, bool, bool, mtmd_helper_init_opt const&)
+               |          |          tokenize_input_subprompt(llama_vocab const*, mtmd_context*, common_json const&, bool, bool, mtmd_helper_init_opt const&)
+               |          |          tokenize_mixed(llama_vocab const*, common_json const&, bool, bool)
+               |          |          common_tokenize(llama_vocab const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, bool)
+               |          |          __memset_avx2_unaligned_erms
+               |          |          0xffffffffb4c00bb7
+               |          |          0xffffffffb633f4c3
+               |          |          0xffffffffb501936e
+               |          |          0xffffffffb540738e
+               |          |          0xffffffffb5407003
+               |          |          0xffffffffb5406b3b
+               |          |          0xffffffffb54057ca
+               |          |          0xffffffffb54053b2
+               |          |          0xffffffffb5487bdb
+               |          |          0xffffffffb54848d8
+               |          |          0xffffffffb54426b7
+               |          |          0xffffffffb54411f9
+               |          |          0xffffffffb543b948
+               |          |          0xffffffffb543574c
+               |          |          
+               |           --5.89%--common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+               |                     nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+               |                     bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+               |                     void std::vector<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> >, std::allocator<std::pair<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> > > >::_M_realloc_append<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, nlohmann::j
+               |                     nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>::basic_json(nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> const&)
+               |                     void std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_construct<true>(char const*, unsigned long)
+               |                     __memmove_avx_unaligned_erms
+               |                     0xffffffffb4c00bb7
+               |                     0xffffffffb633f4c3
+               |                     0xffffffffb501936e
+               |                     0xffffffffb540738e
+               |                     0xffffffffb5407003
+               |                     0xffffffffb5406b3b
+               |                     0xffffffffb54057ca
+               |                     0xffffffffb54053b2
+               |                     0xffffffffb5487bdb
+               |                     0xffffffffb54848d8
+               |                     0xffffffffb54426b7
+               |                     0xffffffffb54411f9
+               |                     0xffffffffb543b948
+               |                     0xffffffffb543574c
+               |          
+                --2.89%--httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)
+                          httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const
+                          bool httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)
+                          httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}::operator()(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&) const
+                          httplib::detail::read_content_with_length(httplib::Stream&, unsigned long, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, unsigned long)
+                          std::_Function_handler<bool (char const*, unsigned long, unsigned long, unsigned long), httplib::detail::prepare_content_receiver<httplib::Request, httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}>(httplib::Request&, int&, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool, unsigned long, bool&, httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1})::{lambda(char const*, unsigned long, unsigned long, un
+                          std::_Function_handler<bool (char const*, unsigned long, unsigned long, unsigned long), httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const::{lambda(char const*, unsigned long, unsigned long, unsigned long)#2}>::_M_invoke(std::_Any_data const&, char const*&&, unsigned long&&, unsigned long&&, unsigned long&&)
+                          std::_Function_handler<bool (char const*, unsigned long), httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)::{lambda(char const*, unsigned long)#1}>::_M_invoke(std::_Any_data const&, char const*&&, unsigned long&&)
+                          std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+                          std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+                          __memmove_avx_unaligned_erms
+                          0xffffffffb4c00bb7
+                          0xffffffffb633f4c3
+                          0xffffffffb501936e
+                          0xffffffffb540738e
+                          0xffffffffb5407003
+                          0xffffffffb5406b3b
+                          0xffffffffb54057ca
+                          0xffffffffb54053b2
+                          0xffffffffb5487bdb
+                          0xffffffffb54848d8
+                          0xffffffffb54426b7
+                          0xffffffffb54411f9
+                          0xffffffffb543b948
+                          0xffffffffb543574c
+
+    10.28%  [.] nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+            |          
+            |--5.65%--nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+            |          
+             --4.64%--__GI___clone3
+                       start_thread
+                       0x71aa33ef5ef8
+                       httplib::ThreadPool::worker(bool)
+                       httplib::Server::process_and_close_socket(int)
+                       httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+                       httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+                       server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+                       std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+                       ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+                       std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+                       server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+                       common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+                       nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+                       bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+                       nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+
+    10.20%  [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+            |          
+            |--5.23%--0xffe5f524ffe5f533
+            |          0x71a7000003fb
+            |          std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+            |          
+             --4.97%--__GI___clone3
+                       start_thread
+                       0x71aa33ef5ef8
+                       httplib::ThreadPool::worker(bool)
+                       httplib::Server::process_and_close_socket(int)
+                       httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+                       httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+                       server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+                       std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+                       ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+                       std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+                       server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+                       common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+                       nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+                       bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+                       nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+                       std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+
+     5.92%  [k] 0xffffffffb541a9c6
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+               server_routes::handle_completions_impl(server_http_req const&, server_task_type, common_json const&, std::vector<std::vector<unsigned char, std::allocator<unsigned char> >, std::allocator<std::vector<unsigned char, std::allocator<unsigned char> > > > const&, task_response_type, common_chat_session const&)
+               tokenize_input_prompts(llama_vocab const*, mtmd_context*, common_json const&, bool, bool, mtmd_helper_init_opt const&)
+               tokenize_input_subprompt(llama_vocab const*, mtmd_context*, common_json const&, bool, bool, mtmd_helper_init_opt const&)
+               tokenize_mixed(llama_vocab const*, common_json const&, bool, bool)
+               common_tokenize(llama_vocab const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool, bool)
+               __memset_avx2_unaligned_erms
+               0xffffffffb4c00bb7
+               0xffffffffb633f4c3
+               0xffffffffb501936e
+               0xffffffffb540738e
+               0xffffffffb5407003
+               0xffffffffb54069be
+               0xffffffffb541abc0
+               0xffffffffb541a9c9
+
+     5.51%  [k] 0xffffffffb4c01268
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+               common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+               nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+               bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+               nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+               std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+
+     5.43%  [k] 0xffffffffb6351e23
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+               common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+               nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+               bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+               nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+               std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+               std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+               __memmove_avx_unaligned_erms
+               0xffffffffb4c00bb7
+               0xffffffffb633f4c3
+               0xffffffffb501936e
+               0xffffffffb540738e
+               0xffffffffb5407003
+               0xffffffffb5406b3b
+               0xffffffffb5405852
+               0xffffffffb6351e27
+
+     4.43%  [k] 0xffffffffb5405a22
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               server_http_context::post(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)> const&) const::{lambda(httplib::Request const&, httplib::Response&)#1}::operator()(httplib::Request const&, httplib::Response&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               ex_wrapper(std::function<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&)>)::{lambda(server_http_req const&)#1}::operator()(server_http_req const&) const
+               std::_Function_handler<std::unique_ptr<server_http_res, std::default_delete<server_http_res> > (server_http_req const&), server_routes::init_routes()::{lambda(server_http_req const&)#8}>::_M_invoke(std::_Any_data const&, server_http_req const&)
+               server_routes::init_routes()::{lambda(server_http_req const&)#8}::operator()(server_http_req const&) const
+               common_json::parse(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+               nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::parse(bool, nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>&)
+               bool nlohmann::json_abi_v3_12_0::detail::parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::sax_parse_internal<nlohmann::json_abi_v3_12_0::detail::json_sax_dom_parser<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iter
+               nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::scan_string()
+               std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)
+               std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_mutate(unsigned long, unsigned long, char const*, unsigned long)
+               __memmove_avx_unaligned_erms
+               0xffffffffb4c00bb7
+               0xffffffffb633f4c3
+               0xffffffffb501936e
+               0xffffffffb540738e
+               0xffffffffb5407003
+               0xffffffffb5406b3b
+               0xffffffffb5405a28
+
+     4.34%  [k] 0xffffffffb4c011b2
+     3.28%  [k] 0xffffffffb6142530
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)
+               httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const
+               bool httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)
+               httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}::operator()(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&) const
+               httplib::detail::read_content_with_length(httplib::Stream&, unsigned long, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, unsigned long)
+               httplib::detail::BodyReader::read(char*, unsigned long)
+               httplib::detail::SocketStream::read(char*, unsigned long)
+               httplib::detail::read_socket(int, void*, unsigned long, int)
+               recv
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336b85
+               0xffffffffb4f49472
+               0xffffffffb5fea924
+               0xffffffffb5fea843
+               0xffffffffb5fe7006
+               0xffffffffb6179f51
+               0xffffffffb6129b61
+               0xffffffffb61280ef
+               0xffffffffb6127113
+               0xffffffffb6127043
+               0xffffffffb614826e
+               0xffffffffb6144143
+               0xffffffffb6142533
+
+     2.45%  [k] 0xffffffffb5406bb6
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)
+               httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const
+               bool httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)
+               httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}::operator()(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&) const
+               httplib::detail::read_content_with_length(httplib::Stream&, unsigned long, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, unsigned long)
+               std::_Function_handler<bool (char const*, unsigned long, unsigned long, unsigned long), httplib::detail::prepare_content_receiver<httplib::Request, httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}>(httplib::Request&, int&, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool, unsigned long, bool&, httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1})::{lambda(char const*, unsigned long, unsigned long, un
+               std::_Function_handler<bool (char const*, unsigned long, unsigned long, unsigned long), httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const::{lambda(char const*, unsigned long, unsigned long, unsigned long)#2}>::_M_invoke(std::_Any_data const&, char const*&&, unsigned long&&, unsigned long&&, unsigned long&&)
+               std::_Function_handler<bool (char const*, unsigned long), httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)::{lambda(char const*, unsigned long)#1}>::_M_invoke(std::_Any_data const&, char const*&&, unsigned long&&)
+               std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+               __memmove_avx_unaligned_erms
+               0xffffffffb4c00bb7
+               0xffffffffb633f4c3
+               0xffffffffb501936e
+               0xffffffffb540738e
+               0xffffffffb5406bb9
+
+     1.90%  [k] 0xffffffffb6148060
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)
+               httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const
+               bool httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)
+               httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}::operator()(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&) const
+               httplib::detail::read_content_with_length(httplib::Stream&, unsigned long, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, unsigned long)
+               httplib::detail::BodyReader::read(char*, unsigned long)
+               httplib::detail::SocketStream::read(char*, unsigned long)
+               httplib::detail::read_socket(int, void*, unsigned long, int)
+               recv
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336b85
+               0xffffffffb4f49472
+               0xffffffffb5fea924
+               0xffffffffb5fea843
+               0xffffffffb5fe7006
+               0xffffffffb6179f51
+               0xffffffffb6129b6c
+               0xffffffffb5ff1aa0
+               0xffffffffb5ff19d3
+               0xffffffffb61508aa
+               0xffffffffb613aebf
+               0xffffffffb612f90b
+               0xffffffffb6148065
+
+     1.32%  [k] 0xffffffffb613adfe
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::Server::dispatch_request(httplib::Request&, httplib::Response&, std::vector<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> >, std::allocator<std::pair<std::unique_ptr<httplib::detail::MatcherBase, std::default_delete<httplib::detail::MatcherBase> >, std::function<void (httplib::Request const&, httplib::Response&)> > > > const&, httplib::Stream&)
+               httplib::Server::read_content(httplib::Stream&, httplib::Request&, httplib::Response&)
+               httplib::Server::read_content_core(httplib::Stream&, httplib::Request&, httplib::Response&, std::function<bool (char const*, unsigned long)>, std::function<bool (httplib::FormData const&)>, std::function<bool (char const*, unsigned long)>) const
+               bool httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)
+               httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)::{lambda(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&)#1}::operator()(std::function<bool (char const*, unsigned long, unsigned long, unsigned long)> const&) const
+               httplib::detail::read_content_with_length(httplib::Stream&, unsigned long, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, unsigned long)
+               httplib::detail::BodyReader::read(char*, unsigned long)
+               httplib::detail::SocketStream::read(char*, unsigned long)
+               httplib::detail::read_socket(int, void*, unsigned long, int)
+               recv
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336b85
+               0xffffffffb4f49472
+               0xffffffffb5fea924
+               0xffffffffb5fea843
+               0xffffffffb5fe7006
+               0xffffffffb6179f51
+               0xffffffffb6129b6c
+               0xffffffffb5ff1aa0
+               0xffffffffb5ff19d3
+               0xffffffffb61508aa
+               0xffffffffb613ae06
+
+     0.71%  [k] 0xffffffffb51e5c32
+            |
+            ---start_thread
+               0x71a9f89c1e02
+               0x71a9f8ab3613
+               0x71a9f89baec6
+               __poll
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336fb7
+               0xffffffffb51e5c34
+
+     0.71%  [k] 0xffffffffb55210f5
+            |
+            ---start_thread
+               0x71a9f89c1e02
+               0x71a9f8ab3613
+               0x71a9f89baec6
+               __poll
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336b85
+               0xffffffffb4f48708
+               0xffffffffb551300b
+               0xffffffffb55127a5
+               0xffffffffb5512317
+               0xffffffffb55210f7
+
+     0.71%  [k] 0xffffffffb601c478
+            |
+            ---start_thread
+               0x71aa33ef5ef8
+               httplib::ThreadPool::worker(bool)
+               httplib::Server::process_and_close_socket(int)
+               httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+               httplib::detail::stream_line_reader::getline()
+               httplib::detail::SocketStream::read(char*, unsigned long)
+               httplib::detail::read_socket(int, void*, unsigned long, int)
+               recv
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336b85
+               0xffffffffb4f49472
+               0xffffffffb5fea924
+               0xffffffffb5fea843
+               0xffffffffb5fe7006
+               0xffffffffb6179f51
+               0xffffffffb6129b61
+               0xffffffffb61280ef
+               0xffffffffb6127113
+               0xffffffffb6127043
+               0xffffffffb614826e
+               0xffffffffb6144143
+               0xffffffffb61430bb
+               0xffffffffb6113fa5
+               0xffffffffb6113c68
+               0xffffffffb6113ac1
+               0xffffffffb6113781
+               0xffffffffb61135e6
+               0xffffffffb61134a1
+               0xffffffffb6113118
+               0xffffffffb61100cf
+               0xffffffffb60271af
+               0xffffffffb505066a
+               0xffffffffb504fb6f
+               0xffffffffb63533e0
+               0xffffffffb5050241
+               0xffffffffb602a4e1
+               0xffffffffb601c47b
+
+     0.71%  [k] 0xffffffffb634f413
+            |
+            ---start_thread
+               0x71a9f89c1e02
+               0x71a9f8ab3613
+               0x71a9f89baec6
+               __poll
+               __syscall_cancel
+               __internal_syscall_cancel (inlined)
+               __syscall_cancel_arch_end
+               0xffffffffb4c0012b
+               0xffffffffb6336b85
+               0xffffffffb4f48708
+               0xffffffffb551300b
+               0xffffffffb55127a5
+               0xffffffffb5512490
+               0xffffffffb634f414
+
+     0.71%  [.] 0x000000000029d43b
+            |
+            ---start_thread
+               0x71a9f89c1e02
+               0x71a9f8ab37d8
+               0x71a9f889d43b
+
+
+
+# Samples: 4K of event 'cpu_core/cycles/P'
+# Event count (approx.): 11082570046
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+# ........  ..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    15.83%  [.] 0x00000000002dfe80
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+               |--14.46%--server_context_impl::decode(int&, int)
+               |          server_queue::yield_to_queue(std::function<void ()>&&)
+               |          |          
+               |           --14.03%--llama_context::synchronize()
+               |                     ggml_backend_sched_synchronize
+               |                     ggml_backend_meta_synchronize(ggml_backend*)
+               |                     ggml_backend_cuda_synchronize(ggml_backend*)
+               |                     cudaStreamSynchronize
+               |                     0x71aa29413b22
+               |                     cuStreamSynchronize
+               |                     0x71a9f8a58231
+               |                     0x71a9f88769ff
+               |                     0x71a9f9e6ba57
+               |                     0x71a9f899cdb5
+               |                     0x71a9f88dfe80
+               |          
+                --1.37%--server_context_impl::pre_decode()
+                          |          
+                           --1.14%--server_queue::yield_to_queue(std::function<void ()>&&)
+                                     common_speculative_draft(common_speculative*)
+                                     common_speculative_impl_draft_mtp::draft(std::vector<common_speculative_draft_params, std::allocator<common_speculative_draft_params> >&)
+                                     |          
+                                      --0.92%--common_sampler_sample(common_sampler*, llama_context*, int, bool)
+                                                llama_context::synchronize()
+                                                ggml_backend_sched_synchronize
+                                                ggml_backend_meta_synchronize(ggml_backend*)
+                                                ggml_backend_cuda_synchronize(ggml_backend*)
+                                                cudaStreamSynchronize
+                                                0x71aa29413b22
+                                                cuStreamSynchronize
+                                                0x71a9f8a58231
+                                                0x71a9f88769ff
+                                                0x71a9f9e6ba57
+                                                0x71a9f899cdb5
+                                                0x71a9f88dfe80
+
+     4.39%  [.] 0x0000000000000a06
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+               |--3.67%--server_context_impl::decode(int&, int)
+               |          server_queue::yield_to_queue(std::function<void ()>&&)
+               |          |          
+               |           --3.57%--llama_context::synchronize()
+               |                     ggml_backend_sched_synchronize
+               |                     ggml_backend_meta_synchronize(ggml_backend*)
+               |                     ggml_backend_cuda_synchronize(ggml_backend*)
+               |                     cudaStreamSynchronize
+               |                     0x71aa29413b22
+               |                     cuStreamSynchronize
+               |                     0x71a9f8a58231
+               |                     0x71a9f88769ff
+               |                     0x71a9f9e6ba57
+               |                     0x71a9f899cdb5
+               |                     0x71a9f88dfecd
+               |                     0x71a9f89b5923
+               |                     clock_gettime@@GLIBC_2.17
+               |                     0x71aa34a48a06
+               |          
+                --0.72%--server_context_impl::pre_decode()
+
+     4.18%  [.] 0x00000000002a7a4f
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --3.78%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --3.63%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a4f
+
+     3.04%  [.] common_sampler_sample(common_sampler*, llama_context*, int, bool)
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+               |--1.85%--server_context_impl::iterate(std::vector<server_slot, std::allocator<server_slot> >&, std::function<void (server_slot&)>)
+               |          server_context_impl::post_decode(int, int)::{lambda(server_slot&)#5}::operator()(server_slot&) const
+               |          common_sampler_sample_and_accept_n(common_sampler*, llama_context*, std::vector<int, std::allocator<int> > const&, std::vector<int, std::allocator<int> > const&, bool)
+               |          common_sampler_sample(common_sampler*, llama_context*, int, bool)
+               |          
+                --1.19%--server_context_impl::pre_decode()
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          common_speculative_draft(common_speculative*)
+                          common_speculative_impl_draft_mtp::draft(std::vector<common_speculative_draft_params, std::allocator<common_speculative_draft_params> >&)
+                          common_sampler_sample(common_sampler*, llama_context*, int, bool)
+
+     2.45%  [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+            |          
+             --2.43%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       llama_server(int, char**)
+                       server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+                       server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+                       server_queue::start_loop(long)
+                       server_context_impl::update_slots()
+                       server_context_impl::pre_decode()
+                       |          
+                        --2.41%--server_queue::yield_to_queue(std::function<void ()>&&)
+                                  common_speculative_draft(common_speculative*)
+                                  common_speculative_impl_draft_mtp::draft(std::vector<common_speculative_draft_params, std::allocator<common_speculative_draft_params> >&)
+                                  llama_context::decode(llama_batch_ext const&)
+                                  llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)
+                                  llama_memory_hybrid_idx_context::apply()
+                                  llama_memory_hybrid_idx::kpool_layout_update()
+                                  std::_Rb_tree_increment(std::_Rb_tree_node_base*)
+
+     2.22%  [.] llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+               |--1.32%--server_context_impl::iterate(std::vector<server_slot, std::allocator<server_slot> >&, std::function<void (server_slot&)>)
+               |          server_context_impl::post_decode(int, int)::{lambda(server_slot&)#5}::operator()(server_slot&) const
+               |          common_sampler_sample_and_accept_n(common_sampler*, llama_context*, std::vector<int, std::allocator<int> > const&, std::vector<int, std::allocator<int> > const&, bool)
+               |          common_sampler_sample(common_sampler*, llama_context*, int, bool)
+               |          llama_sampler_chain_apply(llama_sampler*, llama_token_data_array*)
+               |          llama_sampler_top_k_apply(llama_sampler*, llama_token_data_array*)
+               |          llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)
+               |          
+                --0.90%--server_context_impl::pre_decode()
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          common_speculative_draft(common_speculative*)
+                          common_speculative_impl_draft_mtp::draft(std::vector<common_speculative_draft_params, std::allocator<common_speculative_draft_params> >&)
+                          common_sampler_sample(common_sampler*, llama_context*, int, bool)
+                          llama_sampler_chain_apply(llama_sampler*, llama_token_data_array*)
+                          llama_sampler_top_k_apply(llama_sampler*, llama_token_data_array*)
+                          llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)
+
+     2.10%  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+            |          
+            |--1.37%--llama_server(int, char**)
+            |          server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+            |          server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+            |          server_queue::start_loop(long)
+            |          server_context_impl::update_slots()
+            |          |          
+            |           --0.90%--server_context_impl::decode(int&, int)
+            |                     server_queue::yield_to_queue(std::function<void ()>&&)
+            |                     |          
+            |                      --0.58%--std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&)
+            |                                llama_context::decode(llama_batch_ext const&)
+            |                                llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)
+            |          
+             --0.65%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+                       ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+
+     1.85%  [.] 0x00000000002a7b76
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.72%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --1.67%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7b76
+
+     1.60%  [.] 0x00000000002a7b7d
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.45%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --1.35%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7b7d
+
+     1.47%  [.] 0x00000000002a79f2
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.42%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          llama_context::synchronize()
+                          ggml_backend_sched_synchronize
+                          ggml_backend_meta_synchronize(ggml_backend*)
+                          ggml_backend_cuda_synchronize(ggml_backend*)
+                          cudaStreamSynchronize
+                          0x71aa29413b22
+                          cuStreamSynchronize
+                          0x71a9f8a58231
+                          0x71a9f88769ff
+                          0x71a9f9e6ba57
+                          0x71a9f899cdb5
+                          0x71a9f88dfe8c
+                          0x71a9f9e79eea
+                          0x71a9f9e79ad7
+                          0x71a9f88fb2ff
+                          0x71a9f88a7d88
+                          0x71a9f88a79f2
+
+     1.40%  [.] 0x00000000002a7a03
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.25%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          llama_context::synchronize()
+                          ggml_backend_sched_synchronize
+                          ggml_backend_meta_synchronize(ggml_backend*)
+                          ggml_backend_cuda_synchronize(ggml_backend*)
+                          cudaStreamSynchronize
+                          0x71aa29413b22
+                          cuStreamSynchronize
+                          0x71a9f8a58231
+                          0x71a9f88769ff
+                          0x71a9f9e6ba57
+                          0x71a9f899cdb5
+                          0x71a9f88dfe8c
+                          0x71a9f9e79eea
+                          0x71a9f9e79ad7
+                          0x71a9f88fb2ff
+                          0x71a9f88a7d88
+                          0x71a9f88a7a03
+
+     1.39%  [.] 0x00000000002a7a3b
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.22%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          llama_context::synchronize()
+                          ggml_backend_sched_synchronize
+                          ggml_backend_meta_synchronize(ggml_backend*)
+                          ggml_backend_cuda_synchronize(ggml_backend*)
+                          cudaStreamSynchronize
+                          0x71aa29413b22
+                          cuStreamSynchronize
+                          0x71a9f8a58231
+                          0x71a9f88769ff
+                          0x71a9f9e6ba57
+                          0x71a9f899cdb5
+                          0x71a9f88dfe8c
+                          0x71a9f9e79eea
+                          0x71a9f9e79ad7
+                          0x71a9f88fb2ff
+                          0x71a9f88a7d88
+                          0x71a9f88a7a3b
+
+     1.37%  [.] 0x00000000002a7a77
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.27%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --1.22%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a77
+
+     1.37%  [.] __memmove_avx_unaligned_erms
+            |          
+             --1.18%--_start
+                       __libc_start_main@@GLIBC_2.34
+                       __libc_start_call_main
+                       llama_server(int, char**)
+                       server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+                       server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+                       server_queue::start_loop(long)
+                       server_context_impl::update_slots()
+                       |          
+                        --1.00%--server_context_impl::iterate(std::vector<server_slot, std::allocator<server_slot> >&, std::function<void (server_slot&)>)
+                                  server_context_impl::post_decode(int, int)::{lambda(server_slot&)#5}::operator()(server_slot&) const
+                                  common_sampler_clone(common_sampler*)
+                                  __memmove_avx_unaligned_erms
+
+     1.22%  [.] 0x0000000001879bb4
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.12%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --1.10%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79bb4
+
+     1.17%  [.] 0x00000000002a7a1f
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.12%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --1.05%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a1f
+
+     1.10%  [.] 0x00000000003b5949
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.95%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --0.90%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfecd
+                                     0x71a9f89b5949
+
+     1.05%  [.] 0x00000000002a7a87
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.95%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --0.90%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a87
+
+     1.05%  [.] 0x00000000002dfe88
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --1.02%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --1.00%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe88
+
+     1.02%  [.] pthread_mutex_unlock@@GLIBC_2.2.5
+     0.97%  [.] 0x00000000002a7a68
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.92%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --0.87%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a68
+
+     0.85%  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+            |          
+             --0.80%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+                       ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+
+     0.82%  [.] 0x00000000002a7a5a
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.70%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --0.65%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a5a
+
+     0.80%  [.] 0x00000000002a7a51
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.67%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          llama_context::synchronize()
+                          ggml_backend_sched_synchronize
+                          ggml_backend_meta_synchronize(ggml_backend*)
+                          ggml_backend_cuda_synchronize(ggml_backend*)
+                          cudaStreamSynchronize
+                          0x71aa29413b22
+                          cuStreamSynchronize
+                          0x71a9f8a58231
+                          0x71a9f88769ff
+                          0x71a9f9e6ba57
+                          0x71a9f899cdb5
+                          0x71a9f88dfe8c
+                          0x71a9f9e79eea
+                          0x71a9f9e79ad7
+                          0x71a9f88fb2ff
+                          0x71a9f88a7d88
+                          0x71a9f88a7a51
+
+     0.77%  [.] ggml_backend_meta_buffer_simple_tensor(ggml_tensor const*, unsigned long)
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.53%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+
+     0.60%  [.] 0x00000000002a7a44
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.57%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+                          |          
+                           --0.55%--llama_context::synchronize()
+                                     ggml_backend_sched_synchronize
+                                     ggml_backend_meta_synchronize(ggml_backend*)
+                                     ggml_backend_cuda_synchronize(ggml_backend*)
+                                     cudaStreamSynchronize
+                                     0x71aa29413b22
+                                     cuStreamSynchronize
+                                     0x71a9f8a58231
+                                     0x71a9f88769ff
+                                     0x71a9f9e6ba57
+                                     0x71a9f899cdb5
+                                     0x71a9f88dfe8c
+                                     0x71a9f9e79eea
+                                     0x71a9f9e79ad7
+                                     0x71a9f88fb2ff
+                                     0x71a9f88a7d88
+                                     0x71a9f88a7a44
+
+     0.58%  [.] __memcmp_avx2_movbe
+     0.53%  [.] 0x00000000003b5951
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               llama_server(int, char**)
+               server_run(common_params&, int, char**, server_role&, server_run_opts const&)
+               server_run_instance(common_params&, server_role&, common_models_handler&, server_run_opts const&)
+               server_queue::start_loop(long)
+               server_context_impl::update_slots()
+               |          
+                --0.50%--server_context_impl::decode(int&, int)
+                          server_queue::yield_to_queue(std::function<void ()>&&)
+
+     0.52%  [.] pthread_mutex_lock@@GLIBC_2.2.5
+     0.52%  [.] _int_malloc
+     0.50%  [.] ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+     0.50%  [.] 0x00000000002a7a21
+     0.45%  [.] 0x00000000002a7a7b
+     0.45%  [.] llama_vocab::text_to_token(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+     0.40%  [.] 0x0000000000472e5d
+     0.37%  [.] 0x00000000002a7a80
+     0.37%  [.] llm_tokenizer_bpe_session::tokenize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<int, std::allocator<int> >&)
+     0.35%  [.] llama_memory_hybrid_idx::kpool_layout_update()
+     0.33%  [.] 0x0000000001879bab
+     0.32%  [.] 0x00000000002aef3f
+     0.32%  [.] __memset_avx2_unaligned_erms
+     0.32%  [.] pthread_rwlock_rdlock@GLIBC_2.2.5
+     0.30%  [.] 0x00000000002a7a6c
+     0.27%  [.] 0x0000000001879c2e
+     0.25%  [.] 0x0000000001879ba7
+     0.25%  [.] 0x00000000004a27ad
+     0.25%  [.] llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llama_ubatch const*, ggml_tensor*) const
+     0.25%  [.] 0x0000000001879acf
+     0.25%  [.] 0x0000000001879cff
+     0.23%  [.] clock_gettime@@GLIBC_2.17
+     0.22%  [.] 0x00000000004a27eb
+     0.22%  [.] 0x00000000002a7a64
+     0.22%  [.] 0x00000000002a7a57
+     0.22%  [.] std::_Hashtable<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > >, std::pair<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const, int>, std::allocator<std::pair<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const, int> >, std::__detail::_Select1st, std::equal_to<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > >, llama_vocab::impl::pair_hash, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node(unsigned long, std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const&, unsigned long) const [clone .isra.0]
+     0.22%  [.] 0x00000000000009b7
+     0.20%  [.] 0x0000000000000a3f
+     0.20%  [.] 0x00000000002fb311
+     0.20%  [.] 0x00000000002a79d8
+     0.20%  [.] ggml_can_fuse_subgraph_ext
+     0.20%  [.] 0x00000000002a799f
+     0.20%  [.] 0x000000000031a4f3
+     0.18%  [k] 0xffffffffb6351e23
+     0.18%  [.] std::vector<ggml_cuda_graph::node_properties, std::allocator<ggml_cuda_graph::node_properties> >::_M_default_append(unsigned long)
+     0.18%  [.] 0x00000000004a0aaa
+     0.18%  [.] 0x00000000002a7b46
+     0.18%  [.] cfree@GLIBC_2.2.5
+     0.18%  [.] 0x00000000004a27bc
+     0.17%  [.] 0x00000000000009e3
+     0.17%  [.] 0x0000000001879ada
+     0.17%  [.] 0x00000000002dfec2
+     0.17%  [.] 0x0000000000000a12
+     0.17%  [.] 0x00000000003b593e
+     0.17%  [.] ggml_cuda_graph_get_key(ggml_cgraph*)
+     0.17%  [.] ggml_cuda_graph_update_required(ggml_backend_cuda_context*, ggml_cgraph*)
+     0.17%  [.] 0x00000000002a7a5d
+     0.17%  [.] 0x00000000003b5959
+     0.17%  [.] ggml_backend_cuda_context::cuda_graph(void const*, long)
+     0.17%  [.] 0x00000000004a2c7a
+     0.17%  [.] 0x0000000001879ac6
+     0.17%  [.] 0x0000000000000a57
+     0.17%  [.] 0x00000000004a2827
+     0.17%  [.] 0x00000000005636a7
+     0.17%  [.] 0x0000000000000a42
+     0.17%  [.] unicode_regex_split(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool)
+     0.15%  [.] 0x0000000000000a3b
+     0.15%  [k] 0xffffffffb543574a
+     0.15%  [.] 0x00000000002a79d2
+     0.15%  [.] 0x00000000003b5916
+     0.15%  [.] ggml_backend_meta_buffer_init_tensor_impl(ggml_backend_meta_simple_tensor_container&, ggml_tensor*) [clone .isra.0]
+     0.15%  [.] 0x0000000000000a2d
+     0.15%  [.] 0x00000000002a79e3
+     0.15%  [.] 0x00000000000009f9
+     0.15%  [.] 0x00000000004a282c
+     0.15%  [k] 0xffffffffb633aa8e
+     0.15%  [.] 0x00000000004a0b0a
+     0.15%  [.] dequantize_row_iq4_nl
+     0.15%  [.] 0x00000000002dfed5
+     0.15%  [.] 0x00000000000009c2
+     0.15%  [.] _int_free_chunk
+     0.15%  [.] 0x00000000002dfec9
+     0.15%  [.] 0x00000000004a2c42
+     0.15%  [.] ggml_cuda_can_fuse(ggml_cgraph const*, int, std::initializer_list<ggml_op>, std::initializer_list<ggml_unary_op>)
+     0.15%  [.] 0x00000000004a2bee
+     0.15%  [.] 0x00000000002fb357
+     0.15%  [.] ggml_gallocr_reserve_n_impl
+     0.15%  [.] 0x0000000001879c62
+     0.15%  [.] 0x000000000032abcf
+     0.15%  [.] 0x00000000002a79b6
+     0.15%  [.] 0x00000000002a7a73
+     0.15%  [.] 0x0000000001879ecf
+     0.15%  [.] 0x00000000002a7b96
+     0.15%  [.] 0x0000000001879ad3
+     0.13%  [.] std::_Hash_bytes(void const*, unsigned long, unsigned long)
+     0.13%  [.] 0x00000000004a2a6f
+     0.13%  [.] 0x00000000000009d9
+     0.13%  [.] 0x0000000000000a87
+     0.13%  [.] 0x0000000001879c10
+     0.13%  [.] 0x00000000004a27ee
+     0.13%  [.] 0x0000000000000a93
+     0.13%  [.] 0x0000000001879b1a
+     0.13%  [.] 0x00000000002a7a2e
+     0.12%  [.] 0x00000000004a2c47
+     0.12%  [.] 0x00000000002fb35a
+     0.12%  [.] 0x0000000000000af2
+     0.12%  [.] 0x00000000002fb3db
+     0.12%  [.] 0x00000000002fb2f5
+     0.12%  [.] malloc
+     0.12%  [.] 0x00000000003b595a
+     0.12%  [.] 0x00000000002a7b8d
+     0.12%  [.] unicode_cpt_flags_from_cpt(unsigned int)
+     0.12%  [.] 0x00000000002dfea7
+     0.12%  [k] 0xffffffffc18e970b
+     0.12%  [.] 0x0000000001879be3
+     0.12%  [.] 0x00000000003b3f15
+     0.12%  [.] 0x0000000001879bfc
+     0.12%  [.] 0x00000000002a7a15
+     0.12%  [.] 0x0000000001879c2b
+     0.12%  [.] 0x0000000000000a7f
+     0.12%  [.] 0x00000000002fb2ae
+     0.12%  [.] 0x00000000004a0aa2
+     0.12%  [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+     0.12%  [.] ggml_cuda_kernel_can_use_pdl(void const*)
+     0.12%  [.] ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*)
+     0.11%  [.] unicode_regex_split_custom_qwen35(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned long, std::allocator<unsigned long> > const&)
+     0.10%  [.] 0x00000000002c9b08
+     0.10%  [.] 0x0000000000000a09
+     0.10%  [.] llama_vocab::find_bpe_rank(std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> >) const
+     0.10%  [.] 0x00000000002fb3e8
+     0.10%  [.] 0x0000000000000a0f
+     0.10%  [.] 0x0000000001879ee6
+     0.10%  [.] pthread_rwlock_unlock@@GLIBC_2.34
+     0.10%  [.] 0x0000000001879c54
+     0.10%  [.] __vdso_clock_gettime
+     0.10%  [.] 0x00000000004a0b1f
+     0.10%  [.] 0x0000000000000bd8
+     0.10%  [.] 0x00000000004a2d3e
+     0.10%  [.] 0x00000000002c9af8
+     0.10%  [.] pthread_getspecific@@GLIBC_2.34
+     0.10%  [.] sha256_transform
+     0.10%  [.] 0x0000000001879baf
+     0.10%  [.] pthread_rwlock_wrlock@@GLIBC_2.34
+     0.10%  [.] 0x00000000002a7d84
+     0.10%  [.] 0x0000000001879eed
+     0.10%  [.] 0x00000000004a281e
+     0.10%  [.] 0x00000000004a0ac4
+     0.10%  [.] 0x00000000002d225c
+     0.10%  [.] 0x00000000002a79f9
+     0.10%  [.] _int_free_merge_chunk
+     0.10%  [.] 0x00000000004a27cc
+     0.10%  [.] 0x00000000003b5908
+     0.10%  [.] 0x00000000004a0ab5
+     0.10%  [.] unlink_chunk.isra.0
+     0.10%  [.] 0x0000000000000a1e
+     0.10%  [.] __memchr_avx2
+     0.08%  [.] 0x0000000001879a35
+     0.08%  [.] ggml_time_us
+     0.08%  [.] 0x00000000002a7b45
+     0.08%  [.] 0x0000000001879b21
+     0.08%  [.] 0x00000000002fb2d3
+     0.08%  [.] 0x0000000000000a79
+     0.08%  [.] 0x00000000004a27e0
+     0.08%  [.] 0x00000000002a7da1
+     0.08%  [.] 0x0000000001879b9d
+     0.08%  [k] 0xffffffffb4c01268
+     0.07%  [.] std::_Rb_tree_iterator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > > std::_Rb_tree<std::pair<ggml_tensor const*, bool>, std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> >, std::_Select1st<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >, std::less<std::pair<ggml_tensor const*, bool> >, std::allocator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<std::pair<ggml_tensor const*, bool> const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >, std::piecewise_construct_t const&, std::tuple<std::pair<ggml_tensor const*, bool> const&>&&, std::tuple<>&&) [clone .isra.0]
+     0.07%  [.] clock_gettime@plt
+     0.07%  [.] ggml_gallocr_alloc_graph
+     0.07%  [.] ggml_is_empty
+     0.07%  [.] 0x00000000002a7da0
+     0.07%  [k] 0xffffffffb53f5cec
+     0.07%  [.] 0x00000000002a7b3d
+     0.07%  [.] 0x000000000032cace
+     0.07%  [.] 0x00000000003b592e
+     0.07%  [.] __strncmp_avx2
+     0.07%  [.] ggml_visit_parents_graph
+     0.07%  [.] 0x0000000001879cf8
+     0.07%  [.] 0x00000000002fb2d6
+     0.07%  [.] llama_memory_hybrid_idx_context::kpool_build_state(llama_ubatch const&)
+     0.07%  [.] 0x0000000000333c38
+     0.07%  [.] ggml_cuda_try_fuse(ggml_backend_cuda_context*, ggml_cgraph*, int)
+     0.07%  [.] 0x00000000002a7d98
+     0.07%  [.] 0x00000000004a0b47
+     0.07%  [.] 0x00000000002fb2a6
+     0.07%  [.] ggml_backend_sched_split_graph
+     0.07%  [.] 0x00000000002fb2fb
+     0.07%  [.] 0x00000000002a7cfd
+     0.07%  [.] llama_batch_allocr::clear()
+     0.07%  [.] 0x00000000002c9c18
+     0.07%  [.] 0x00000000002a7988
+     0.07%  [.] 0x00000000004a2bf1
+     0.07%  [.] 0x000000000032ac26
+     0.07%  [.] 0x0000000001879d02
+     0.07%  [.] unicode_cpts_from_utf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)
+     0.05%  [k] 0xffffffffb5104757
+     0.05%  [.] llama_sampler_accept
+     0.05%  [.] 0x00000000000009fd
+     0.05%  [.] can_reuse_attn_mask(llm_attn_mask const&, llama_kv_cache_context const*, llama_ubatch const&, llama_cparams const&)
+     0.05%  [.] 0x00000000004a0b90
+     0.05%  [.] llama_sampler_accept@plt
+     0.05%  [.] unicode_byte_to_utf8[abi:cxx11](unsigned char)
+     0.05%  [.] ggml_set_name
+     0.05%  [.] 0x000000000187b306
+     0.05%  [.] llama_sampler_chain_accept(llama_sampler*, int)
+     0.05%  [.] 0x0000000000045b1d
+     0.05%  [k] 0xffffffffb535ec43
+     0.05%  [.] 0x00000000002a7a54
+     0.05%  [.] 0x00000000004a2a79
+     0.05%  [.] 0x0000000001879bbc
+     0.05%  [k] 0xffffffffb633aa91
+     0.05%  [.] 0x00000000004a27a6
+     0.05%  [.] ggml_new_tensor
+     0.05%  [.] pthread_once@plt
+     0.05%  [.] 0x000000000002aab8
+     0.05%  [.] __memmove_sse2_unaligned_erms
+     0.05%  [.] ggml_nbytes
+     0.05%  [.] ggml_row_size
+     0.05%  [k] 0xffffffffb53f4318
+     0.05%  [.] 0x00000000004a0adc
+     0.05%  [.] ggml_graph_plan
+     0.05%  [k] 0xffffffffb543d9bd
+     0.05%  [.] 0x0000000000290be9
+     0.05%  [k] 0xffffffffb5147b4d
+     0.05%  [.] llama_kv_cache::apply_ubatch(llama_kv_cache::slot_info const&, llama_ubatch const&) [clone .part.0]
+     0.05%  [k] 0xffffffffb5862bc0
+     0.05%  [.] 0x00000000002c9b14
+     0.05%  [.] 0x00000000004a09ae
+     0.05%  [k] 0xffffffffc2010621
+     0.05%  [.] ggml_backend_meta_buffer_context::get_simple_tensor_container(ggml_tensor const*) [clone .part.0]
+     0.05%  [.] std::_Rb_tree<std::pair<ggml_tensor const*, bool>, std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> >, std::_Select1st<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >, std::less<std::pair<ggml_tensor const*, bool> >, std::allocator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > > >::_M_erase(std::_Rb_tree_node<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >*) [clone .isra.0]
+     0.05%  [.] 0x00000000002fb2c3
+     0.05%  [.] 0x00000000002a7ce6
+     0.05%  [.] 0x00000000003f5d80
+     0.05%  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&, bool)#1}::operator()(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&, bool) const [clone .isra.0]
+     0.05%  [k] 0xffffffffb5862bc5
+     0.05%  [.] ggml_new_tensor_impl.constprop.2
+     0.05%  [.] ggml_type_size
+     0.05%  [.] 0x000000000047b246
+     0.05%  [.] 0x000000000047ae29
+     0.05%  [.] 0x00000000004a09aa
+     0.05%  [.] 0x00000000002a7a48
+     0.05%  [.] 0x00000000003b591f
+     0.05%  [.] 0x00000000004a0e98
+     0.05%  [.] llama_kv_cache::seq_rm(int, int, int) [clone .part.0]
+     0.05%  [.] 0x0000000000322b74
+     0.05%  [.] ggml_cuda_mul_mat_vec_q(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor const*, ggml_tensor*, ggml_cuda_mm_fusion_args_host const*)
+     0.05%  [.] 0x000000000032cbd2
+     0.05%  [.] 0x00000000002c9b23
+     0.05%  [.] void std::vector<ggml_backend_meta_get_piece, std::allocator<ggml_backend_meta_get_piece> >::_M_realloc_append<ggml_backend_meta_get_piece>(ggml_backend_meta_get_piece&&)
+     0.05%  [k] 0xffffffffc18e970d
+     0.05%  [.] 0x00000000002a7990
+     0.05%  [.] memcpy@GLIBC_2.2.5
+     0.05%  [.] 0x0000000001879b98
+     0.05%  [.] 0x000000000033d099
+     0.05%  [.] ggml_cuda_op_rms_norm_mul_rope_fused(ggml_backend_cuda_context&, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*)
+     0.05%  [.] 0x000000000029e97a
+     0.05%  [.] 0x000000000056369f
+     0.05%  [.] 0x00000000002a7a60
+     0.05%  [.] 0x0000000000330732
+     0.05%  [.] 0x00000000002a7cef
+     0.05%  [.] getenv
+     0.05%  [.] 0x00000000004a0f7b
+     0.05%  [.] 0x000000000029e8a7
+     0.05%  [.] 0x00000000002a7a70
+     0.05%  [.] llama_context::extract_layer_inputs(llm_graph_result const*, unsigned long, unsigned long)
+     0.05%  [.] 0x000000000032ad73
+     0.05%  [k] 0xffffffffb53a2b7d
+     0.04%  [k] 0xffffffffb541a98e
+     0.04%  [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+     0.03%  [.] __libc_malloc2
+     0.03%  [.] 0x000000000187602d
+     0.03%  [.] common_log_get_verbosity_thold()
+     0.03%  [.] 0x0000000000246762
+     0.03%  [.] 0x0000000000097064
+     0.03%  [k] 0xffffffffb50a6556
+     0.03%  [.] std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&) [clone .isra.0]
+     0.03%  [.] 0x000000000045886d
+     0.03%  [.] clock_gettime@plt
+     0.03%  [.] common_sampler_accept(common_sampler*, int, bool)
+     0.03%  [.] llama_batch_ext::clear()
+     0.03%  [.] 0x0000000000246ee0
+     0.03%  [.] common_sampler_free(common_sampler*)
+     0.03%  [.] llama_context::graph_params(llm_graph_result*, llama_ubatch const&, llama_memory_context_i const*, llm_graph_type) const
+     0.03%  [.] 0x00000000002c9afc
+     0.03%  [k] 0xffffffffb50b2374
+     0.03%  [k] 0xffffffffb54c553d
+     0.03%  [k] 0xffffffffb50b29e8
+     0.03%  [.] 0x000000000035f66a
+     0.03%  [.] 0x00000000003b3f19
+     0.03%  [.] llama_context::set_h_nextn_rows(long, long, float const*)
+     0.03%  [k] 0xffffffffb53a05da
+     0.03%  [k] 0xffffffffb541ac55
+     0.03%  [.] 0x00000000002c9a60
+     0.03%  [.] 0x000000000004fe73
+     0.03%  [.] 0x00000000002c9c6c
+     0.03%  [.] 0x0000000000479023
+     0.03%  [.] 0x00000000002a4df6
+     0.03%  [.] 0x000000000002cbaf
+     0.03%  [k] 0xffffffffb54058dc
+     0.03%  [k] 0xffffffffb546d7b4
+     0.03%  [.] 0x0000000000335705
+     0.03%  [.] 0x000000000039ce35
+     0.03%  [.] ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+     0.03%  [.] 0x00000000004a9302
+     0.03%  [.] 0x00000000018a937b
+     0.03%  [k] 0xffffffffb54c048b
+     0.03%  [.] 0x00000000004a0afc
+     0.03%  [.] ggml_backend_buffer_get_base
+     0.03%  [k] 0xffffffffb541dff9
+     0.03%  [k] 0xffffffffb5862c33
+     0.03%  [.] 0x000000000004fe6f
+     0.03%  [.] 0x000000000028ded8
+     0.03%  [.] 0x00000000005636f3
+     0.03%  [.] 0x0000000000290ba9
+     0.03%  [.] 0x0000000001875379
+     0.03%  [k] 0xffffffffc2010624
+     0.03%  [.] 0x000000000046e746
+     0.03%  [.] 0x0000000000387d6f
+     0.03%  [.] 0x0000000000295393
+     0.03%  [.] 0x0000000001879b94
+     0.03%  [k] 0xffffffffb54c04dc
+     0.03%  [k] 0xffffffffb541ac67
+     0.03%  [.] 0x00000000004e922c
+     0.03%  [k] 0xffffffffb54c0524
+     0.03%  [.] 0x00000000003bb27f
+     0.03%  [k] 0xffffffffb54c0aa3
+     0.03%  [k] 0xffffffffb54c4c5f
+     0.03%  [.] cudaGraphNodeGetType
+     0.03%  [k] 0xffffffffb543e17c
+     0.03%  [.] ggml_backend_dev_backend_reg
+     0.03%  [.] common_time_meas::common_time_meas(long&, bool)@plt
+     0.03%  [k] 0xffffffffb53f55da
+     0.03%  [.] 0x00000000003bb3dc
+     0.03%  [.] 0x00000000002adce9
+     0.03%  [k] 0xffffffffb543cdbd
+     0.03%  [k] 0xffffffffb543d9a9
+     0.03%  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&)#5}::operator()(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&) const
+     0.03%  [.] 0x00000000002a79cd
+     0.03%  [.] 0x00000000002fb321
+     0.03%  [.] 0x000000000001532b
+     0.03%  [k] 0xffffffffb5147b64
+     0.03%  [.] 0x00000000003968c1
+     0.03%  [.] 0x0000000000291136
+     0.03%  [.] 0x00000000003967e6
+     0.03%  [.] 0x0000000001879c1e
+     0.03%  [.] 0x000000000033cbb9
+     0.03%  [.] std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+     0.03%  [.] 0x000000000031a533
+     0.03%  [k] 0xffffffffb53a28fd
+     0.03%  [.] 0x000000000034cbf3
+     0.03%  [.] 0x000000000035f68a
+     0.03%  [.] 0x000000000033413d
+     0.03%  [.] 0x000000000029e8b6
+     0.03%  [.] 0x0000000000337612
+     0.03%  [.] 0x000000000027ad49
+     0.03%  [k] 0xffffffffb541ac37
+     0.03%  [.] void std::__introsort_loop<__gnu_cxx::__normal_iterator<llama_memory_range*, std::vector<llama_memory_range, std::allocator<llama_memory_range> > >, long, __gnu_cxx::__ops::_Iter_comp_iter<llama_prefetch(std::vector<llama_memory_range, std::allocator<llama_memory_range> >)::{lambda(llama_memory_range const&, llama_memory_range const&)#1}> >(__gnu_cxx::__normal_iterator<llama_memory_range*, std::vector<llama_memory_range, std::allocator<llama_memory_range> > >, __gnu_cxx::__normal_iterator<llama_memory_range*, std::vector<llama_memory_range, std::allocator<llama_memory_range> > >, long, __gnu_cxx::__ops::_Iter_comp_iter<llama_prefetch(std::vector<llama_memory_range, std::allocator<llama_memory_range> >)::{lambda(llama_memory_range const&, llama_memory_range const&)#1}>) [clone .isra.0]
+     0.03%  [k] 0xffffffffb53f42a9
+     0.03%  [k] 0xffffffffb5407337
+     0.03%  [.] 0x00000000004b0b18
+     0.03%  [.] llama_sampler_temp_ext_apply(llama_sampler*, llama_token_data_array*)
+     0.03%  [.] 0x000000000047ae30
+     0.03%  [k] 0xffffffffb54c0936
+     0.03%  [k] 0xffffffffb54c4c0f
+     0.03%  [.] 0x00000000003bb957
+     0.03%  [k] 0xffffffffb53a0ae3
+     0.03%  [.] 0x000000000047ada2
+     0.03%  [k] 0xffffffffb5362377
+     0.03%  [.] 0x000000000033f992
+     0.03%  [.] 0x00000000002ae2a1
+     0.03%  [.] 0x0000000000318a15
+     0.03%  [.] 0x0000000001879ba0
+     0.03%  [.] 0x000000000029ea50
+     0.03%  [k] 0xffffffffb5406e03
+     0.03%  [k] 0xffffffffb54c4d53
+     0.03%  [.] 0x000000000002cbbf
+     0.03%  [k] 0xffffffffc2010618
+     0.03%  [.] 0x000000000033fe2b
+     0.03%  [.] 0x000000000047ae02
+     0.03%  [k] 0xffffffffb58ee48c
+     0.03%  [.] llama_memory_recurrent_context::get_rs_z() const@plt
+     0.03%  [.] 0x000000000032cd00
+     0.03%  [k] 0xffffffffb5406cfe
+     0.03%  [.] 0x000000000002aa7d
+     0.03%  [k] 0xffffffffb5406d9e
+     0.03%  [.] 0x00000000003bb320
+     0.03%  [.] ggml_backend_cuda_device_supports_op(ggml_backend_device*, ggml_tensor const*)
+     0.03%  [.] 0x0000000000045246
+     0.03%  [k] 0xffffffffb4c00b93
+     0.03%  [.] 0x000000000032cbb2
+     0.03%  [.] 0x00000000002941ea
+     0.03%  [k] 0xffffffffb4c015c1
+     0.03%  [.] 0x000000000032c650
+     0.03%  [k] 0xffffffffc1d8346b
+     0.03%  [.] llama_sampler_dist_reset(llama_sampler*)
+     0.03%  [.] 0x000000000039f4b4
+     0.03%  [.] llama_prefetch(std::vector<llama_memory_range, std::allocator<llama_memory_range> >)
+     0.03%  [.] 0x00000000018b0c20
+     0.03%  [.] 0x00000000004733af
+     0.03%  [.] 0x00000000004a0d86
+     0.03%  [.] 0x000000000004a417
+     0.03%  [.] 0x000000000047c834
+     0.03%  [.] 0x00000000002d23b8
+     0.03%  [.] common_params_sampling::~common_params_sampling()
+     0.03%  [.] quantize_row_q8_1_cuda(void const*, ggml_type, void*, long, long, long, long, long, long, long, long, CUstream_st*)
+     0.03%  [.] 0x000000000031a4e0
+     0.03%  [.] 0x000000000036e6c2
+     0.03%  [.] 0x000000000035e540
+     0.03%  [.] 0x00000000000497b3
+     0.03%  [k] 0xffffffffb53a2c6c
+     0.03%  [.] 0x00000000002b732d
+     0.03%  [.] ggml_backend_meta_buffer_type_get_alloc_size(ggml_backend_buffer_type*, ggml_tensor const*)
+     0.02%  [.] memcmp@plt
+     0.02%  [.] ggml_rope_yarn_corr_dims
+     0.02%  [.] 0x00000000004a0e32
+     0.02%  [.] ggml_type_size@plt
+     0.02%  [.] 0x00000000002223a5
+     0.02%  [.] 0x0000000001878bd5
+     0.02%  [.] llama_memory_hybrid::seq_pos_max(int) const
+     0.02%  [.] 0x00000000003bb92c
+     0.02%  [.] llama_memory_hybrid_idx::get_mem_idx() const
+     0.02%  [.] 0x000000000029e994
+     0.02%  [.] 0x00000000002a246b
+     0.02%  [.] 0x000000000034cd2a
+     0.02%  [.] 0x00000000004a2dd5
+     0.02%  [.] 0x0000000000335bb2
+     0.02%  [.] __GI_____strtoull_l_internal
+     0.02%  [.] 0x000000000047a240
+     0.02%  [.] 0x00000000002a2346
+     0.02%  [.] 0x00000000002c794f
+     0.02%  [.] void launch_fattn<256, 1, 8, __half2, __half2>(ggml_backend_cuda_context&, ggml_tensor*, void (*)(float2 const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, float2*, float, float, float, float, unsigned int, float, int, uint3, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed), int, unsigned long, int, bool, bool, bool, bool, int, bool, void (*)(float2 const*, char const*, char const*, __half const*, float const*, int const*, int const*, float*, float2*, float, float, float, float, unsigned int, float, int, uint3, int, int, int, int, int, int, int, int, int, int, int, long, int, int, long, int, int, int, int, long, long, fattn_bias_indexed), unsigned long)
+     0.02%  [k] 0xffffffffb5139c16
+     0.02%  [.] 0x0000000001878e58
+     0.02%  [.] 0x00000000002b7319
+     0.02%  [.] 0x0000000000364dfc
+     0.02%  [.] 0x0000000000364f03
+     0.02%  [.] 0x0000000000387d87
+     0.02%  [.] 0x0000000000290b96
+     0.02%  [.] 0x000000000039ce08
+     0.02%  [k] 0xffffffffc1d83051
+     0.02%  [.] 0x000000000034eb14
+     0.02%  [.] 0x00000000002a2afa
+     0.02%  [.] 0x00000000002dfe82
+     0.02%  [.] 0x0000000000323d66
+     0.02%  [.] 0x0000000001879ed4
+     0.02%  [.] 0x000000000039684d
+     0.02%  [k] 0xffffffffc200f5e8
+     0.02%  [.] 0x00000000018a85ab
+     0.02%  [.] 0x0000000000291044
+     0.02%  [.] std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_insert_unique<unsigned int const&>(unsigned int const&) [clone .isra.0]
+     0.02%  [k] 0xffffffffb540e500
+     0.02%  [.] 0x000000000033e82b
+     0.02%  [.] 0x0000000000290bc8
+     0.02%  [.] 0x00000000004a0e9e
+     0.02%  [.] cudaGetDevice
+     0.02%  [.] 0x000000000031a501
+     0.02%  [.] sha256_update
+     0.02%  [.] 0x00000000000485e0
+     0.02%  [.] 0x000000000047bc4d
+     0.02%  [.] 0x0000000000387d96
+     0.02%  [.] 0x00000000004a2b17
+     0.02%  [.] 0x000000000187a138
+     0.02%  [.] 0x0000000000478e09
+     0.02%  [.] 0x0000000000472a0a
+     0.02%  [k] 0xffffffffb54427fa
+     0.02%  [.] llama_model_qwen4exp::graph::build_qsa_sel(llama_memory_hybrid_idx_context const*, llama_model_qwen4exp::llm_graph_input_kpool*, ggml_tensor*, ggml_tensor*, ggml_tensor**, int)
+     0.02%  [.] 0x00000000004a0bee
+     0.02%  [.] std::_Hashtable<int, int, std::allocator<int>, std::__detail::_Identity, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<int, false>*, unsigned long)
+     0.02%  [k] 0xffffffffb632cc4a
+     0.02%  [.] 0x0000000001886c89
+     0.02%  [.] 0x00000000003bb221
+     0.02%  [.] 0x00000000003230d1
+     0.02%  [.] llama_batch_allocr::init(llama_batch_ext const&, llama_vocab const&, bool)
+     0.02%  [.] 0x000000000022234a
+     0.02%  [.] 0x0000000000322b6d
+     0.02%  [.] 0x0000000000015289
+     0.02%  [.] 0x00000000002fb31a
+     0.02%  [.] __vfscanf_internal
+     0.02%  [k] 0xffffffffb5442584
+     0.02%  [k] 0xffffffffb546d7ad
+     0.02%  [.] 0x0000000000045264
+     0.02%  [.] ggml_backend_meta_get_split_state(ggml_tensor const*, bool)
+     0.02%  [.] cudaSetDevice
+     0.02%  [.] 0x000000000001440c
+     0.02%  [k] 0xffffffffc19588c3
+     0.02%  [.] ggml_backend_buft_get_alloc_size
+     0.02%  [.] ggml_gallocr_allocate_node
+     0.02%  [k] 0xffffffffb53a2d9f
+     0.02%  [.] 0x0000000000284d14
+     0.02%  [.] 0x00000000003306c2
+     0.02%  [.] llama_context::graph_get_cb() const
+     0.02%  [.] 0x00000000003cf7cd
+     0.02%  [.] 0x0000000000387f59
+     0.02%  [k] 0xffffffffb630677f
+     0.02%  [.] 0x00000000003a9e82
+     0.02%  [.] 0x00000000018b654d
+     0.02%  [.] 0x000000000032a3c7
+     0.02%  [.] 0x000000000029ea5f
+     0.02%  [.] 0x00000000003bb491
+     0.02%  [.] __libc_calloc2
+     0.02%  [.] 0x00000000018a6004
+     0.02%  [.] 0x000000000047b1c2
+     0.02%  [k] 0xffffffffc190ec37
+     0.02%  [.] 0x00000000002afbc6
+     0.02%  [.] 0x000000000039adcd
+     0.02%  [.] pthread_mutex_lock@plt
+     0.02%  [.] 0x00000000002415ed
+     0.02%  [.] 0x0000000000019a30
+     0.02%  [.] 0x00000000003376ab
+     0.02%  [.] 0x0000000000246810
+     0.02%  [k] 0xffffffffb5862bd9
+     0.02%  [.] 0x0000000000045b15
+     0.02%  [.] 0x0000000000333a80
+     0.02%  [.] unicode_cpt_from_utf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)@plt
+     0.02%  [.] 0x000000000043e0d3
+     0.02%  [.] 0x000000000031a52d
+     0.02%  [k] 0xffffffffb572cab6
+     0.02%  [k] 0xffffffffb5171374
+     0.02%  [.] 0x000000000039a3c8
+     0.02%  [k] 0xffffffffb54618ad
+     0.02%  [k] 0xffffffffc2033e99
+     0.02%  [.] 0x00000000018a9408
+     0.02%  [.] 0x00000000002910a0
+     0.02%  [.] ggml_nelements
+     0.02%  [k] 0xffffffffb54058be
+     0.02%  [.] 0x00000000003209ae
+     0.02%  [.] 0x00000000002479ed
+     0.02%  [k] 0xffffffffb538a735
+     0.02%  [.] 0x0000000000323f30
+     0.02%  [.] __strchrnul_avx2
+     0.02%  [.] 0x0000000001875157
+     0.02%  [.] 0x000000000032ba5e
+     0.02%  [.] 0x00000000004a09d9
+     0.02%  [.] 0x00000000003202e8
+     0.02%  [.] 0x000000000046e722
+     0.02%  [.] unsigned long& std::vector<unsigned long, std::allocator<unsigned long> >::emplace_back<unsigned long>(unsigned long&&) [clone .isra.0]
+     0.02%  [.] 0x00000000018b1b9c
+     0.02%  [.] 0x0000000000365233
+     0.02%  [k] 0xffffffffb541a997
+     0.02%  [.] std::_Hash_bytes(void const*, unsigned long, unsigned long)@plt
+     0.02%  [.] 0x0000000000269d53
+     0.02%  [.] 0x00000000018b6c60
+     0.02%  [.] 0x0000000000294f7c
+     0.02%  [.] 0x000000000186f17a
+     0.02%  [.] 0x000000000002af5f
+     0.02%  [.] 0x00000000003656a2
+     0.02%  [.] 0x000000000034cd57
+     0.02%  [.] ggml_is_quantized@plt
+     0.02%  [.] 0x00000000002a4bde
+     0.02%  [k] 0xffffffffb5146015
+     0.02%  [.] 0x000000000039a44f
+     0.02%  [.] 0x000000000043e0f6
+     0.02%  [.] llama_context::decode(llama_batch_ext const&)@plt
+     0.02%  [.] 0x0000000000321556
+     0.02%  [.] 0x0000000000472fe7
+     0.02%  [.] 0x0000000000387f3a
+     0.02%  [.] 0x00000000018a85c5
+     0.02%  [.] 0x00000000004731ac
+     0.02%  [k] 0xffffffffc190ef9b
+     0.02%  [.] llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)
+     0.02%  [k] 0xffffffffc18e971c
+     0.02%  [k] 0xffffffffc203ff71
+     0.02%  [.] 0x0000000000290bbd
+     0.02%  [.] 0x0000000000294982
+     0.02%  [.] 0x00000000004b0993
+     0.02%  [.] 0x00000000002af377
+     0.02%  [.] 0x00000000002afbe7
+     0.02%  [k] 0xffffffffb54c0ab4
+     0.02%  [k] 0xffffffffb4fb0c60
+     0.02%  [.] 0x000000000039a883
+     0.02%  [k] 0xffffffffb5406bb6
+     0.02%  [.] unicode_cpt_from_utf8(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned long&)
+     0.02%  [.] 0x000000000043e0dc
+     0.02%  [.] 0x00000000003a0e3f
+     0.02%  [.] 0x000000000039c346
+     0.02%  [.] 0x000000000031eef3
+     0.02%  [.] ggml_backend_buffer_is_meta
+     0.02%  [.] 0x000000000033e19b
+     0.02%  [.] 0x0000000000451120
+     0.02%  [.] 0x00000000002a213b
+     0.02%  [.] 0x000000000030c081
+     0.02%  [k] 0xffffffffb53a059d
+     0.02%  [.] 0x00000000004a0e42
+     0.02%  [.] 0x0000000000387f2d
+     0.02%  [.] 0x00000000002c9c22
+     0.02%  [.] llama_kv_cache::set_input_attn_mask(llm_attn_mask const&, llama_ubatch const*, bool) const
+     0.02%  [k] 0xffffffffc2010694
+     0.02%  [k] 0xffffffffc1957e68
+     0.02%  [k] 0xffffffffb54c553f
+     0.02%  [.] 0x000000000031899b
+     0.02%  [.] 0x000000000034c1da
+     0.02%  [k] 0xffffffffb6307cda
+     0.02%  [k] 0xffffffffb5082270
+     0.02%  [k] 0xffffffffc1954406
+     0.02%  [k] 0xffffffffb54057a9
+     0.02%  [.] 0x0000000000347ffc
+     0.02%  [.] server_queue::start_loop(long)
+     0.02%  [.] 0x0000000000333c3b
+     0.02%  [.] llama_sampler_chain_add
+     0.02%  [.] 0x0000000000335719
+     0.02%  [.] 0x0000000000394836
+     0.02%  [.] 0x00000000002911ad
+     0.02%  [.] 0x00000000003a9cd1
+     0.02%  [.] llama_kv_cache::prepare(std::vector<llama_ubatch, std::allocator<llama_ubatch> > const&)
+     0.02%  [.] 0x00000000002df3d3
+     0.02%  [.] 0x00000000004a27a8
+     0.02%  [.] __madvise
+     0.02%  [k] 0xffffffffb542e478
+     0.02%  [.] std::vector<llama_token_data, std::allocator<llama_token_data> >::_M_default_append(unsigned long)
+     0.02%  [.] void std::__adjust_heap<llama_token_data*, long, llama_token_data, __gnu_cxx::__ops::_Iter_comp_iter<llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)::{lambda(llama_token_data const&, llama_token_data const&)#1}> >(llama_token_data*, long, long, llama_token_data, __gnu_cxx::__ops::_Iter_comp_iter<llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)::{lambda(llama_token_data const&, llama_token_data const&)#1}>) [clone .isra.0]
+     0.02%  [k] 0xffffffffb50a6544
+     0.02%  [.] 0x00000000003375da
+     0.02%  [k] 0xffffffffb53eff23
+     0.02%  [.] 0x000000000033fc81
+     0.02%  [.] 0x000000000033dfff
+     0.02%  [.] std::_Rb_tree<ggml_tensor const*, std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > >, std::_Select1st<std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > > >, std::less<ggml_tensor const*>, std::allocator<std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > > > >::_M_erase(std::_Rb_tree_node<std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > > >*) [clone .isra.0]
+     0.02%  [.] 0x0000000000341470
+     0.02%  [.] ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+     0.02%  [.] 0x00000000018b091c
+     0.02%  [k] 0xffffffffc1ea27ab
+     0.02%  [.] 0x000000000047b154
+     0.02%  [.] 0x00000000018b6736
+     0.02%  [.] std::_Rb_tree_decrement(std::_Rb_tree_node_base*)@plt
+     0.02%  [.] ggml_blck_size@plt
+     0.02%  [.] ggml_backend_meta_get_tensor_async(ggml_backend*, ggml_tensor const*, void*, unsigned long, unsigned long)
+     0.02%  [.] 0x000000000033cf30
+     0.02%  [.] ggml_cuda_fattn_mma_f16_fused_q_applies(int, ggml_tensor const*)
+     0.02%  [k] 0xffffffffc190ec3c
+     0.02%  [.] 0x000000000035f8c1
+     0.02%  [k] 0xffffffffc200f91c
+     0.02%  [.] ggml_backend_buft_is_meta@plt
+     0.02%  [k] 0xffffffffb53a0dec
+     0.02%  [.] 0x00000000004790ed
+     0.02%  [k] 0xffffffffb53c47ea
+     0.02%  [.] 0x00000000002a51bb
+     0.02%  [k] 0xffffffffb54057e7
+     0.02%  [.] 0x00000000002a79af
+     0.02%  [.] 0x00000000003430c8
+     0.02%  [.] 0x00000000002a247f
+     0.02%  [k] 0xffffffffb54c0a83
+     0.02%  [.] ggml_cuda_topk_moe_fusion(ggml_cgraph const*, int, ggml_cuda_topk_moe_args&)
+     0.02%  [.] operator new(unsigned long)
+     0.02%  [k] 0xffffffffb5407474
+     0.02%  [.] 0x000000000047c0be
+     0.02%  [.] 0x00000000018af5a8
+     0.02%  [.] 0x00000000002b7359
+     0.02%  [.] 0x00000000000223d6
+     0.02%  [k] 0xffffffffb541acfc
+     0.02%  [.] ggml_element_size
+     0.02%  [k] 0xffffffffb54c0910
+     0.02%  [k] 0xffffffffb51373f0
+     0.02%  [.] pthread_once@GLIBC_2.2.5
+     0.02%  [.] ggml_free
+     0.02%  [.] cuLaunchKernel
+     0.02%  [.] ggml_backend_meta_buffer_set_tensor_n(ggml_backend_buffer*, ggml_tensor* const*, void const* const*, unsigned long const*, unsigned long const*, unsigned long)
+     0.02%  [k] 0xffffffffb546d79a
+     0.02%  [.] 0x000000000034cd71
+     0.02%  [.] llama_model_qwen4exp::llm_graph_input_kpool::can_reuse(llm_graph_params const&)
+     0.02%  [.] 0x0000000000294779
+     0.02%  [.] 0x000000000033fb73
+     0.02%  [k] 0xffffffffb59d815c
+     0.02%  [.] 0x00000000004a294d
+     0.02%  [.] 0x0000000000045280
+     0.02%  [.] 0x000000000033d0fb
+     0.02%  [.] 0x0000000000241707
+     0.02%  [.] ggml_new_object
+     0.02%  [.] 0x00000000004a0c09
+     0.02%  [.] 0x000000000039a836
+     0.02%  [k] 0xffffffffc195892f
+     0.02%  [.] 0x00000000003cf883
+     0.02%  [.] 0x000000000055cc2f
+     0.02%  [.] 0x0000000001874f00
+     0.02%  [.] 0x00000000002adcf0
+     0.02%  [k] 0xffffffffb501917f
+     0.02%  [.] 0x00000000003b5932
+     0.02%  [k] 0xffffffffc2037f34
+     0.02%  [.] 0x0000000000247df5
+     0.02%  [k] 0xffffffffc194f065
+     0.02%  [.] 0x00000000002a7a37
+     0.02%  [k] 0xffffffffc1d83def
+     0.02%  [.] 0x0000000000015318
+     0.02%  [k] 0xffffffffb50504df
+     0.02%  [.] 0x0000000000045b6a
+     0.02%  [k] 0xffffffffb54580d1
+     0.02%  [.] llama_model_qwen4exp::graph::build_layer_attn(llm_graph_input_attn_kv*, llama_memory_hybrid_idx_context const*, llama_model_qwen4exp::llm_graph_input_kpool*, ggml_tensor*, ggml_tensor*, int)
+     0.02%  [k] 0xffffffffc196b129
+     0.02%  [.] 0x00000000003b0916
+     0.02%  [.] 0x0000000000246a1a
+     0.02%  [k] 0xffffffffc1ec7106
+     0.02%  [k] 0xffffffffb5453b00
+     0.02%  [k] 0xffffffffb5366885
+     0.02%  [k] 0xffffffffc1c05bed
+     0.02%  [k] 0xffffffffb53f1187
+     0.02%  [k] 0xffffffffb541ac3a
+     0.02%  [k] 0xffffffffb53f7182
+     0.02%  [.] 0x000000000029e89a
+     0.02%  [k] 0xffffffffb53c48c9
+     0.02%  [k] 0xffffffffb50adb59
+     0.02%  [.] 0x00000000002c7945
+     0.02%  [k] 0xffffffffc1ec4dc9
+     0.01%  [k] 0xffffffffb58e5f6b
+     0.01%  [.] llama_vocab::impl::tokenizer_st_partition(std::forward_list<fragment_buffer_variant, std::allocator<fragment_buffer_variant> >&, bool) const
+     0.01%  [k] 0xffffffffb53efa1f
+     0.01%  [k] 0xffffffffb53efadb
+     0.01%  [k] 0xffffffffb51a4243
+     0.01%  [k] 0xffffffffb541acae
+     0.01%  [.] __internal_syscall_cancel
+     0.01%  [k] 0xffffffffb519b262
+     0.01%  [k] 0xffffffffb519b2d1
+     0.01%  [k] 0xffffffffb6346ff7
+     0.01%  [.] pthread_cond_broadcast@plt
+     0.01%  [k] 0xffffffffb50db965
+     0.01%  [k] 0xffffffffb50bc42c
+     0.01%  [k] 0xffffffffb50dbf99
+     0.01%  [k] 0xffffffffb50acca4
+     0.01%  [k] 0xffffffffb513d7c0
+     0.00%  [k] 0xffffffffb541ace7
+     0.00%  [.] common_speculative_get_synth_probs(common_speculative const*)
+     0.00%  [.] server_tokens::validate(llama_context const*) const
+     0.00%  [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()
+     0.00%  [.] __GI___lll_lock_wake
+     0.00%  [.] __syscall_cancel
+     0.00%  [.] __syscall_cancel_arch_end
+     0.00%  [.] __syscall_cancel_arch_start
+     0.00%  [.] pthread_cond_broadcast@@GLIBC_2.3.2
+     0.00%  [.] pthread_cond_wait@plt
+     0.00%  [.] server_task::server_task(server_task&&)
+     0.00%  [.] std::_Function_handler<bool (server_task&&, bool), server_context_impl::init()::{lambda(server_task&&, bool)#1}>::_M_invoke(std::_Any_data const&, server_task&&, bool&&)
+     0.00%  [k] 0xffffffffb4c00080
+     0.00%  [k] 0xffffffffb4c000d4
+     0.00%  [k] 0xffffffffb4c0016e
+     0.00%  [k] 0xffffffffb4fb5d19
+     0.00%  [k] 0xffffffffb50ab188
+     0.00%  [k] 0xffffffffb50ac9e7
+     0.00%  [k] 0xffffffffb50aca13
+     0.00%  [k] 0xffffffffb50ae2a4
+     0.00%  [k] 0xffffffffb50c2a4c
+     0.00%  [k] 0xffffffffb50dbff6
+     0.00%  [k] 0xffffffffb50ecdc2
+     0.00%  [k] 0xffffffffb50f2a87
+     0.00%  [k] 0xffffffffb50f2b0a
+     0.00%  [k] 0xffffffffb50f9a96
+     0.00%  [k] 0xffffffffb519dee2
+     0.00%  [k] 0xffffffffb51a2695
+     0.00%  [k] 0xffffffffb51a269b
+     0.00%  [k] 0xffffffffb51c192f
+     0.00%  [k] 0xffffffffb535dc24
+     0.00%  [k] 0xffffffffb54efefe
+     0.00%  [k] 0xffffffffb54fc514
+     0.00%  [k] 0xffffffffb5512312
+     0.00%  [k] 0xffffffffb55124d6
+     0.00%  [k] 0xffffffffb6336b43
+     0.00%  [k] 0xffffffffb63469f4
+     0.00%  [.] 0x000000000029d4ce
+     0.00%  [.] 0x00000000003fbc10
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

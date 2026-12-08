@@ -1,0 +1,28 @@
+[2026-12-04 19:02:25] q4v1 load ok=1 mem 15070 MiB 14990 MiB 
+A1 217s finish=stop err=None usage={'completion_tokens': 787, 'prompt_tokens': 637778, 'total_tokens': 638565, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 358, 'prompt_tokens': 637751, 'total_tokens': 638109, 'prompt_tokens_details': {'cached_tokens': 637700}}
+A3 10s finish=stop err=None usage={'completion_tokens': 1050, 'prompt_tokens': 637774, 'total_tokens': 638824, 'prompt_tokens_details': {'cached_tokens': 637700}}
+A4 12s finish=stop err=None usage={'completion_tokens': 1258, 'prompt_tokens': 637758, 'total_tokens': 639016, 'prompt_tokens_details': {'cached_tokens': 637700}}
+A5 12s finish=stop err=None usage={'completion_tokens': 1199, 'prompt_tokens': 637755, 'total_tokens': 638954, 'prompt_tokens_details': {'cached_tokens': 637700}}
+A6 10s finish=stop err=None usage={'completion_tokens': 1046, 'prompt_tokens': 637762, 'total_tokens': 638808, 'prompt_tokens_details': {'cached_tokens': 637700}}
+A7 10s finish=stop err=None usage={'completion_tokens': 1091, 'prompt_tokens': 637746, 'total_tokens': 638837, 'prompt_tokens_details': {'cached_tokens': 637700}}
+A8 8s finish=stop err=None usage={'completion_tokens': 845, 'prompt_tokens': 637738, 'total_tokens': 638583, 'prompt_tokens_details': {'cached_tokens': 637700}}
+B1 12s finish=stop err=None usage={'completion_tokens': 1287, 'prompt_tokens': 637755, 'total_tokens': 639042, 'prompt_tokens_details': {'cached_tokens': 637700}}
+B2 8s finish=stop err=None usage={'completion_tokens': 851, 'prompt_tokens': 637788, 'total_tokens': 638639, 'prompt_tokens_details': {'cached_tokens': 637700}}
+B3 10s finish=stop err=None usage={'completion_tokens': 1011, 'prompt_tokens': 637754, 'total_tokens': 638765, 'prompt_tokens_details': {'cached_tokens': 637700}}
+B4 12s finish=stop err=None usage={'completion_tokens': 1227, 'prompt_tokens': 637753, 'total_tokens': 638980, 'prompt_tokens_details': {'cached_tokens': 637700}}
+B5 17s finish=stop err=None usage={'completion_tokens': 1818, 'prompt_tokens': 637733, 'total_tokens': 639551, 'prompt_tokens_details': {'cached_tokens': 637700}}
+C1 6s finish=stop err=None usage={'completion_tokens': 565, 'prompt_tokens': 637738, 'total_tokens': 638303, 'prompt_tokens_details': {'cached_tokens': 637700}}
+C2 8s finish=stop err=None usage={'completion_tokens': 868, 'prompt_tokens': 637738, 'total_tokens': 638606, 'prompt_tokens_details': {'cached_tokens': 637700}}
+D1 11s finish=stop err=None usage={'completion_tokens': 1093, 'prompt_tokens': 637729, 'total_tokens': 638822, 'prompt_tokens_details': {'cached_tokens': 637700}}
+D2 10s finish=stop err=None usage={'completion_tokens': 1086, 'prompt_tokens': 637725, 'total_tokens': 638811, 'prompt_tokens_details': {'cached_tokens': 637700}}
+E1 9s finish=stop err=None usage={'completion_tokens': 958, 'prompt_tokens': 637733, 'total_tokens': 638691, 'prompt_tokens_details': {'cached_tokens': 637700}}
+E2 14s finish=stop err=None usage={'completion_tokens': 1494, 'prompt_tokens': 637725, 'total_tokens': 639219, 'prompt_tokens_details': {'cached_tokens': 637700}}
+F1 5s finish=stop err=None usage={'completion_tokens': 518, 'prompt_tokens': 637730, 'total_tokens': 638248, 'prompt_tokens_details': {'cached_tokens': 637700}}
+F2 16s finish=stop err=None usage={'completion_tokens': 1716, 'prompt_tokens': 637749, 'total_tokens': 639465, 'prompt_tokens_details': {'cached_tokens': 637700}}
+G1 7s finish=stop err=None usage={'completion_tokens': 737, 'prompt_tokens': 637747, 'total_tokens': 638484, 'prompt_tokens_details': {'cached_tokens': 637700}}
+G2 11s finish=stop err=None usage={'completion_tokens': 1131, 'prompt_tokens': 637753, 'total_tokens': 638884, 'prompt_tokens_details': {'cached_tokens': 637700}}
+H1 12s finish=stop err=None usage={'completion_tokens': 1312, 'prompt_tokens': 637736, 'total_tokens': 639048, 'prompt_tokens_details': {'cached_tokens': 637700}}
+H2 10s finish=stop err=None usage={'completion_tokens': 1031, 'prompt_tokens': 637745, 'total_tokens': 638776, 'prompt_tokens_details': {'cached_tokens': 637700}}
+[2026-12-04 19:10:08] qa exit=0
+[2026-12-04 19:10:09] QA Q4V1 DONE

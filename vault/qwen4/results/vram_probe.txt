@@ -1,0 +1,24 @@
+08:09:08 base: at 61440 tokens VRAM 15518 15518 MiB  rate 3951.87 tok/s
+08:09:33 nographs: at 20480 tokens VRAM 15430 15430 MiB  rate 3400.83 tok/s
+08:10:14 np1: at 63488 tokens VRAM 15408 15408 MiB  rate 2918.43 tok/s
+08:10:57 nomtp: at 61440 tokens VRAM 15508 15508 MiB  rate 3207.64 tok/s
+08:11:36 1lane: at 61440 tokens VRAM 14984 14984 MiB  rate 3660.53 tok/s
+VRAM PROBES DONE
+08:12:27 nomtp2: at 61440 tokens VRAM 15122 15122 MiB  rate 3364.62 tok/s
+08:22:13 mtpub64: at 61440 tokens VRAM 15426 15426 MiB  rate 6360.74 tok/s
+08:22:40 mtpub16: at 61440 tokens VRAM 15426 15426 MiB  rate 6328.12 tok/s
+08:22:58 mtpub64_3lanes: DID NOT REACH 60000 tokens (CUDA error: out of memory   current device: 0, in function ggml_cuda_graph_launch_chunk at ggml-cuda.cu:3434 ) VRAM 1 1 MiB  rate  tok/s
+08:24:08 mtpub16_3lanes: DID NOT REACH 60000 tokens (CUDA error: out of memory   current device: 1, in function ggml_cuda_graph_launch_chunk at ggml-cuda.cu:3434 ) VRAM 1 1 MiB  rate 293.31 tok/s
+08:24:31 tr_mtp: at 30720 tokens VRAM 15524 15524 MiB  rate 5986.03 tok/s
+08:24:52 tr_nomtp: at 30720 tokens VRAM 15156 15156 MiB  rate 5406.74 tok/s
+08:31:57 shift_2lanes: at 61440 tokens VRAM 15530 15530 MiB  rate 7348.56 tok/s
+08:32:57 shift_mtp64_2lanes: at 61440 tokens VRAM 15432 15432 MiB  rate 1339.18 tok/s
+08:33:45 shift_mtp64_3lanes: DID NOT REACH 60000 tokens (CUDA error: out of memory   current device: 0, in function ggml_cuda_graph_launch_chunk at ggml-cuda.cu:3434 ) VRAM 1 1 MiB  rate  tok/s
+08:34:13 cbt: at 20480 tokens VRAM 15530 15530 MiB  rate 6234.47 tok/s
+08:51:37 t27_base: at 61440 tokens VRAM 15530 15530 MiB  rate 7332.25 tok/s
+08:52:03 t27_shared: at 61440 tokens VRAM 15460 15460 MiB  rate 6145.86 tok/s
+08:52:35 t27_shared_ws8_mtp64: at 61440 tokens VRAM 15312 15312 MiB  rate 4663.69 tok/s
+08:53:14 t27_shared_ws8_mtp64_3lanes: at 63488 tokens VRAM 15748 15748 MiB  rate 3622.50 tok/s
+09:16:02 t28_2lanes: at 63488 tokens VRAM 15366 15366 MiB  rate 5980.11 tok/s
+09:16:32 t28_shift_2lanes: at 61440 tokens VRAM 15306 15306 MiB  rate 5555.23 tok/s
+09:17:00 t28_shift_3lanes: at 63488 tokens VRAM 15748 15748 MiB  rate 6315.73 tok/s

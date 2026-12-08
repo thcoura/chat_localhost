@@ -1,0 +1,101 @@
+######## L_pp4096
+
+=== GPU0: bursts=3 window=1059.0 ms kernels=10204 kernel_sum=880.9 ms busy(union)=887.1 ms (83.8%) idle=172.0 ms
+  matmul              783.0 ms  73.9% of window
+  elementwise          55.0 ms   5.2% of window
+  flash_attn           21.8 ms   2.1% of window
+  norm                 15.6 ms   1.5% of window
+  delta/ssm/conv        4.0 ms   0.4% of window
+  other                 1.4 ms   0.1% of window
+  top kernels:
+      237.6 ms  n=   488  void mul_mat_q<(ggml_type)21, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      133.9 ms  n=   472  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      100.5 ms  n=   232  void mul_mat_q<(ggml_type)18, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       82.8 ms  n=   120  void mul_mat_q<(ggml_type)22, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       48.8 ms  n=   216  void ggml_cuda_gated_delta_net_mma::gdn_single<(int)16, (int)128, (int)1>(ggml_cuda_gdn_mm
+       40.8 ms  n=    80  void mul_mat_q<(ggml_type)11, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       37.4 ms  n=   192  void mul_mat_q<(ggml_type)12, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       26.2 ms  n=   496  void unary_gated_op_kernel<&op_silu, float>(const T2 *, const T2 *, T2 *, long, long, long
+       23.5 ms  n=    32  void mul_mat_q<(ggml_type)17, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       20.6 ms  n=    64  void flash_attn_ext_f16<(int)256, (int)256, (int)8, (int)8, (bool)0, (bool)0, (bool)0, (gg
+       16.4 ms  n=  1904  void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, (bool)0>(const T1 *, const int *, voi
+       15.5 ms  n=   216  void concat_non_cont<unsigned int, (int)0>(const char *, const char *, char *, long, long,
+  memcpy kind=8: 0.1 ms 0.09 GB
+  memcpy kind=2: 0.9 ms 0.24 GB
+  memcpy kind=10: 4.7 ms 0.09 GB
+  memcpy kind=1: 1.2 ms 0.34 GB
+
+=== GPU1: bursts=3 window=1028.5 ms kernels=7887 kernel_sum=603.5 ms busy(union)=613.8 ms (59.7%) idle=414.7 ms
+  matmul              530.9 ms  51.6% of window
+  elementwise          34.0 ms   3.3% of window
+  flash_attn           21.6 ms   2.1% of window
+  norm                 12.5 ms   1.2% of window
+  delta/ssm/conv        3.1 ms   0.3% of window
+  other                 1.4 ms   0.1% of window
+  top kernels:
+      174.9 ms  n=   400  void mul_mat_q<(ggml_type)21, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      161.9 ms  n=   552  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       88.6 ms  n=    96  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)1, (bool)0>(const ch
+       36.8 ms  n=   168  void ggml_cuda_gated_delta_net_mma::gdn_single<(int)16, (int)128, (int)1>(ggml_cuda_gdn_mm
+       20.4 ms  n=    64  void flash_attn_ext_f16<(int)256, (int)256, (int)8, (int)8, (bool)0, (bool)0, (bool)0, (gg
+       14.9 ms  n=    88  void mul_mat_q<(ggml_type)12, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       12.8 ms  n=    40  void mul_mat_q<(ggml_type)18, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       12.3 ms  n=  1440  void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, (bool)0>(const T1 *, const int *, voi
+       11.6 ms  n=   280  void unary_gated_op_kernel<&op_silu, float>(const T2 *, const T2 *, T2 *, long, long, long
+       11.6 ms  n=   168  void concat_non_cont<unsigned int, (int)0>(const char *, const char *, char *, long, long,
+        9.6 ms  n=    96  void mul_mat_q<(ggml_type)13, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+        5.7 ms  n=   601  void k_bin_bcast<&op_add, float, float, float, const float *>(const T2 *, const T3 *, T4 *
+  memcpy kind=1: 6.1 ms 0.26 GB
+  memcpy kind=2: 4.8 ms 0.34 GB
+  memcpy kind=8: 0.1 ms 0.07 GB
+######## T_p3_pp4096
+
+=== GPU0: bursts=1 window=4503.3 ms kernels=42074 kernel_sum=1612.7 ms busy(union)=3174.7 ms (70.5%) idle=1328.6 ms
+  matmul             1253.5 ms  27.8% of window
+  delta/ssm/conv      159.5 ms   3.5% of window
+  elementwise         111.0 ms   2.5% of window
+  flash_attn           46.5 ms   1.0% of window
+  norm                 38.4 ms   0.9% of window
+  other                 3.6 ms   0.1% of window
+  allreduce             0.1 ms   0.0% of window
+  top kernels:
+      391.7 ms  n=  1776  void mul_mat_q<(ggml_type)21, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      299.9 ms  n=  2048  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      152.2 ms  n=   768  void gated_delta_net_cuda<(int)128, (bool)0, (bool)0, (bool)0, (int)4>(const float *, cons
+      109.2 ms  n=   224  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)1, (bool)0>(const ch
+      108.2 ms  n=   544  void mul_mat_q<(ggml_type)18, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       79.8 ms  n=   240  void mul_mat_q<(ggml_type)22, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       54.0 ms  n=   560  void mul_mat_q<(ggml_type)12, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       45.4 ms  n=   176  void mul_mat_q<(ggml_type)11, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       41.7 ms  n=   256  void flash_attn_ext_f16<(int)256, (int)256, (int)8, (int)8, (bool)0, (bool)0, (bool)0, (gg
+       30.1 ms  n=  6688  void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, (bool)0>(const T1 *, const int *, voi
+       29.4 ms  n=  1552  void unary_gated_op_kernel<&op_silu, float>(const T2 *, const T2 *, T2 *, long, long, long
+       27.2 ms  n=   768  void concat_non_cont<unsigned int, (int)0>(const char *, const char *, char *, long, long,
+  memcpy kind=10: 1564.8 ms 10.85 GB
+  memcpy kind=8: 0.2 ms 0.16 GB
+
+=== GPU1: bursts=1 window=4464.9 ms kernels=42074 kernel_sum=1607.9 ms busy(union)=4140.0 ms (92.7%) idle=324.9 ms
+  matmul             1249.8 ms  28.0% of window
+  delta/ssm/conv      159.3 ms   3.6% of window
+  elementwise         110.3 ms   2.5% of window
+  flash_attn           46.4 ms   1.0% of window
+  norm                 38.5 ms   0.9% of window
+  other                 3.6 ms   0.1% of window
+  allreduce             0.0 ms   0.0% of window
+  top kernels:
+      390.2 ms  n=  1776  void mul_mat_q<(ggml_type)21, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      299.1 ms  n=  2048  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+      152.0 ms  n=   768  void gated_delta_net_cuda<(int)128, (bool)0, (bool)0, (bool)0, (int)4>(const float *, cons
+      108.6 ms  n=   224  void mul_mat_q<(ggml_type)23, (int)128, (bool)0, (ggml_prec)30, (bool)1, (bool)0>(const ch
+      107.8 ms  n=   544  void mul_mat_q<(ggml_type)18, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       79.5 ms  n=   240  void mul_mat_q<(ggml_type)22, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       54.0 ms  n=   560  void mul_mat_q<(ggml_type)12, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       45.3 ms  n=   176  void mul_mat_q<(ggml_type)11, (int)128, (bool)0, (ggml_prec)30, (bool)0, (bool)0>(const ch
+       41.7 ms  n=   256  void flash_attn_ext_f16<(int)256, (int)256, (int)8, (int)8, (bool)0, (bool)0, (bool)0, (gg
+       30.3 ms  n=  6688  void quantize_mmq_q8_1<float, (mmq_q8_1_ds_layout)0, (bool)0>(const T1 *, const int *, voi
+       29.3 ms  n=  1552  void unary_gated_op_kernel<&op_silu, float>(const T2 *, const T2 *, T2 *, long, long, long
+       26.9 ms  n=   768  void concat_non_cont<unsigned int, (int)0>(const char *, const char *, char *, long, long,
+  memcpy kind=8: 0.2 ms 0.16 GB
+  memcpy kind=2: 0.1 ms 0.00 GB
+  memcpy kind=1: 27.4 ms 0.19 GB
+  memcpy kind=10: 2507.5 ms 10.65 GB

@@ -1,0 +1,34 @@
+--- power ceiling 2026-12-07 14:33:43 bin_wip_t42
+load on GPU0: GPU0 90% 225 W, GPU1 0% 54 W (mean of 23 s), peak of the loaded GPU 354 W
+   test cases run: 23
+load on GPU1: GPU0 0% 59 W, GPU1 96% 213 W (mean of 23 s), peak of the loaded GPU 329 W
+   test cases run: 23
+POWER CEILING DONE 14:34:37
+--- power ceiling 2026-12-07 14:35:16: limit 400.00 W 400.00 W 
+GPU0 FP32 FMA in registers    util 100%  mean 362 W  peak 364 W   (dev 0 mode 0 launches 348 err 0)
+GPU1 FP32 FMA in registers    util 100%  mean 360 W  peak 363 W   (dev 1 mode 0 launches 356 err 0)
+GPU0 memory-bound saxpy       util 100%  mean 181 W  peak 182 W   (dev 0 mode 1 launches 788 err 0)
+GPU1 memory-bound saxpy       util 100%  mean 174 W  peak 175 W   (dev 1 mode 1 launches 792 err 0)
+GPU0 int8 dot products        util 100%  mean 187 W  peak 187 W   (dev 0 mode 2 launches 5332 err 0)
+GPU1 int8 dot products        util 100%  mean 180 W  peak 181 W   (dev 1 mode 2 launches 5328 err 0)
+POWER CEILING DONE 14:36:32
+--- power ceiling, combined loads 2026-12-07 14:53:40: limit 400.00 W 400.00 W 
+GPU0 modes 0 1    at once: util 100%  mean 259 W  peak 261 W  temp 65 C
+GPU1 modes 0 1    at once: util 100%  mean 237 W  peak 238 W  temp 55 C
+GPU0 modes 0 2    at once: util 100%  mean 268 W  peak 270 W  temp 65 C
+GPU1 modes 0 2    at once: util 100%  mean 244 W  peak 245 W  temp 57 C
+GPU0 modes 0 1 2  at once: util 100%  mean 240 W  peak 241 W  temp 65 C
+GPU1 modes 0 1 2  at once: util 100%  mean 220 W  peak 221 W  temp 55 C
+GPU0 modes 0 0    at once: util 100%  mean 347 W  peak 350 W  temp 74 C
+GPU1 modes 0 0    at once: util 100%  mean 326 W  peak 328 W  temp 67 C
+POWER CEILING2 DONE 14:55:23
+--- power ceiling, other register-only loads 2026-12-07 14:55:47
+GPU0 FP32 FMA + integer ops               util 100%  mean 400 W  peak 400 W   (dev 0 mode 3 launches 204 err 0)
+GPU1 FP32 FMA + integer ops               util 100%  mean 400 W  peak 400 W   (dev 1 mode 3 launches 208 err 0)
+GPU0 FP64 FMA                             util 100%  mean 113 W  peak 113 W   (dev 0 mode 4 launches 12 err 0)
+GPU1 FP64 FMA                             util 100%  mean 106 W  peak 106 W   (dev 1 mode 4 launches 12 err 0)
+GPU0 FP32 FMA x4 blocks x1024 threads     util 100%  mean 315 W  peak 318 W   (dev 0 mode 5 launches 84 err 0)
+GPU1 FP32 FMA x4 blocks x1024 threads     util 100%  mean 308 W  peak 309 W   (dev 1 mode 5 launches 88 err 0)
+GPU0 FP32 FMA                             util 100%  mean 368 W  peak 371 W   (dev 0 mode 0 launches 352 err 0)
+GPU1 FP32 FMA                             util 100%  mean 363 W  peak 366 W   (dev 1 mode 0 launches 356 err 0)
+POWER CEILING3 DONE 14:57:30

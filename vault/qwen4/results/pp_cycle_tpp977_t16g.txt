@@ -1,0 +1,10 @@
+== GPU0: window 3024 ms, graph records 4534, direct kernels 8223, busy (union) 96.5%, graph time sum 233.4%, direct kernel time 2.4%
+   idle by gap size (us): <5: 0.1% (n=812), 5-50: 0.1% (n=166), 50-200: 0.7% (n=192), 200-1000: 2.5% (n=199), >1000: 0.1% (n=2)
+   graph time per stream: 42: 58.8%, 46: 58.7%, 44: 58.0%, 40: 57.9%
+   lane streams with graph work at once: 0: 3.7%, 1: 18.9%, 2: 33.6%, 3: 28.2%, 4: 15.7%
+   direct kernels: ggml_cuda_ar_add_kernel 1.9% (n=4352), convert_unary_cont_vec4 0.5% (n=3871)
+== GPU1: window 3023 ms, graph records 4532, direct kernels 8223, busy (union) 96.0%, graph time sum 254.1%, direct kernel time 2.5%
+   idle by gap size (us): <5: 0.0% (n=120), 5-50: 0.5% (n=716), 50-200: 0.6% (n=176), 200-1000: 2.4% (n=184), >1000: 0.4% (n=10)
+   graph time per stream: 43: 64.0%, 47: 63.5%, 45: 63.4%, 41: 63.2%
+   lane streams with graph work at once: 0: 4.1%, 1: 14.5%, 2: 27.3%, 3: 31.5%, 4: 22.7%
+   direct kernels: ggml_cuda_ar_add_kernel 1.9% (n=4352), convert_unary_cont_vec4 0.6% (n=3871)

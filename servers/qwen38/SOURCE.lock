@@ -1,0 +1,12 @@
+# Source of the Qwen 3.8 server. Read by install.sh (sources stage) and tools/verify_sources.sh.
+KIND=patch
+SRC_DIR=llama.cpp
+BASE_REPO=https://github.com/ggml-org/llama.cpp
+BASE_COMMIT=6d8a8886fa44a4a404c58ace93052ea680193981
+BASE_TREE=ea37bc18369f40d3e1b171ceca5e4b604567413d
+PATCH=patches/qwen38_v14.diff
+PATCH_SHA256=b7cd0cca6f0e266341e922255ef49fb5c11272ea0e670c6844d8563573a4f807
+# git tree after applying the patch and "git add -A -f" (equal to the fork working tree, 4818 files)
+RESULT_TREE=ec4a620ec6e1965a09a92336268aa60c44f738e5
+# build number compiled into the version string (the production binary was built from a shallow clone: 1)
+BUILD_NUMBER=1

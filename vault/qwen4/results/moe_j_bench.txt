@@ -1,0 +1,39 @@
+== J scale 100
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                   2856 runs -   350.20 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                   2748 runs -   365.25 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                    3480 runs -   287.94 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                    3312 runs -   301.96 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                  3696 runs -   271.43 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                  3336 runs -   300.11 us/run -   8.59 GFLOP/run -  
+== J scale 150
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                   3360 runs -   298.07 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                   3288 runs -   304.72 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                    3984 runs -   251.18 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                    3852 runs -   259.79 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                  4248 runs -   235.68 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                  3924 runs -   255.47 us/run -   8.59 GFLOP/run -  
+== J scale 200
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                   3228 runs -   309.94 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                   3240 runs -   309.28 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                    3816 runs -   262.50 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                    3720 runs -   269.29 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                  4116 runs -   242.98 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                  3876 runs -   258.40 us/run -   8.59 GFLOP/run -  
+== J scale 300
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                   3000 runs -   334.55 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                   2952 runs -   339.79 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                    3384 runs -   295.86 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                    3276 runs -   305.50 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                  3804 runs -   263.04 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                  3588 runs -   279.47 us/run -   8.59 GFLOP/run -  
+== J scale 400
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                   2760 runs -   362.58 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq3_s,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                   2736 runs -   365.72 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                    3120 runs -   320.68 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=q4_K,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                    3048 runs -   328.32 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=512,n=512,k=2048):                  3432 runs -   292.26 us/run -   8.59 GFLOP/run -  
+  MUL_MAT_ID(type_a=iq4_xs,type_b=f32,n_mats=256,n_used=8,b=0,m=2048,n=512,k=512):                  3264 runs -   306.98 us/run -   8.59 GFLOP/run -  
+== test J scale 100:       1   1099/1099 tests passed 
+== test J scale 200:       1   1099/1099 tests passed 
+== test J scale 400:       1   1099/1099 tests passed 
+MOE J BENCH DONE

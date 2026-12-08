@@ -1,0 +1,33 @@
+window 3027 ms
+== GPU0: kernels 7993  busy 2.1%  idle <5us 0.0%  5-50us 0.5%  >50us 97.3%
+   gap  1014.0 ms n=2255 avg    450 us  after ggml_cuda_ar_add_kernel        before convert_unary_cont_vec4
+   gap   820.1 ms n=1704 avg    481 us  after ggml_cuda_ar_add_kernel        before ggml_cuda_ar_add_kernel
+   gap   808.3 ms n=2334 avg    346 us  after convert_unary_cont_vec4        before ggml_cuda_ar_add_kernel
+   gap   303.8 ms n= 875 avg    347 us  after convert_unary_cont_vec4        before convert_unary_cont_vec4
+   kernel time (sum, streams may overlap) 65 ms = 2% of window; top:
+      51.9 ms  79.4%  n=  4230 avg     12.3 us  ggml_cuda_ar_add_kernel
+      13.5 ms  20.6%  n=  3763 avg      3.6 us  convert_unary_cont_vec4
+== GPU1: kernels 7991  busy 2.2%  idle <5us 0.0%  5-50us 0.6%  >50us 97.2%
+   gap  1169.9 ms n=2390 avg    489 us  after ggml_cuda_ar_add_kernel        before convert_unary_cont_vec4
+   gap   864.2 ms n=2409 avg    359 us  after convert_unary_cont_vec4        before ggml_cuda_ar_add_kernel
+   gap   684.9 ms n=1487 avg    461 us  after ggml_cuda_ar_add_kernel        before ggml_cuda_ar_add_kernel
+   gap   223.9 ms n= 793 avg    282 us  after convert_unary_cont_vec4        before convert_unary_cont_vec4
+   kernel time (sum, streams may overlap) 67 ms = 2% of window; top:
+      52.6 ms  78.5%  n=  4229 avg     12.4 us  ggml_cuda_ar_add_kernel
+      14.4 ms  21.5%  n=  3762 avg      3.8 us  convert_unary_cont_vec4
+== memcpy:
+   dev0 DtoH n=  4231 avg     2330 KB  avg     69 us   33.83 GB/s  total 9.86 GB  busy 10% of window
+   dev0 DtoD n=   469 avg     4194 KB  avg      5 us  913.41 GB/s  total 1.97 GB  busy 0% of window
+   dev0 PtoP n=  1104 avg      448 KB  avg     18 us   24.56 GB/s  total 0.49 GB  busy 1% of window
+   dev1 HtoD n=  1104 avg      448 KB  avg     80 us    5.59 GB/s  total 0.49 GB  busy 3% of window
+   dev1 DtoD n=   469 avg     4194 KB  avg      5 us  898.80 GB/s  total 1.97 GB  busy 0% of window
+   dev1 PtoP n=  8460 avg     2330 KB  avg    373 us    6.24 GB/s  total 19.71 GB  busy 104% of window
+== host CUDA API:
+     2313.9 ms n=    384 avg  6025.8 us  cudaStreamSynchronize_v3020
+      129.8 ms n=   8905 avg    14.6 us  cudaGraphLaunch_v10000
+       39.4 ms n=  30238 avg     1.3 us  cudaLaunchKernel_v7000
+       35.1 ms n=  60384 avg     0.6 us  cudaStreamWaitEvent_v3020
+       24.0 ms n=  66236 avg     0.4 us  cudaEventRecord_v3020
+       23.6 ms n=  11618 avg     2.0 us  cudaMemcpyAsync_v3020
+        8.7 ms n=   4404 avg     2.0 us  cudaMemcpyPeerAsync_v4000
+        6.6 ms n=    546 avg    12.1 us  cudaGraphExecUpdate_v10020

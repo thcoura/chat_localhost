@@ -1,0 +1,5 @@
+scheme                        bytes blocks |     loop us/AR       GB/s |   launch us/AR       GB/s | verify
+HOST (llama.cpp style)        20480      1 |          27.99       0.73 |          29.00       0.71 | ok
+HOST (llama.cpp style)       262144      8 |          78.08       3.36 |          90.93       2.88 | ok
+HOST (llama.cpp style)      1048576     32 |         225.28       4.65 |         323.16       3.24 | ok
+HOST (llama.cpp style)     10485760    128 |        1940.42       5.40 |        2906.93       3.61 | ok

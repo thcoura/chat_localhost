@@ -1,0 +1,63 @@
+[2026-12-04 14:40:46] nmax=3 load ok=1
+[2026-12-04 14:44:02] nmax=3 p128k q1 cache_n=0 prompt_n=121600 gen_n=512 tg=103.7 draft=624 accepted=302 acc=0.484 wall=49.5s
+[2026-12-04 14:44:02] nmax=3 p128k save n=122111 0.8s
+[2026-12-04 14:44:02] nmax=3 p128k q2 cache_n=121084 prompt_n=521 gen_n=512 tg=115.5 draft=561 accepted=323 acc=0.576 wall=5.1s
+[2026-12-04 14:44:02] nmax=3 p300k q1 cache_n=121089 prompt_n=186102 gen_n=512 tg=82.5 draft=596 accepted=312 acc=0.523 wall=131.6s
+[2026-12-04 14:44:02] nmax=3 p300k save n=307702 2.0s
+[2026-12-04 14:44:02] nmax=3 p300k q2 cache_n=306675 prompt_n=521 gen_n=512 tg=77.6 draft=634 accepted=299 acc=0.472 wall=7.5s
+[2026-12-04 14:44:06] nmax=2 load ok=1
+[2026-12-04 14:44:39] Traceback (most recent call last):
+[2026-12-04 14:44:39]   File "<stdin>", line 12, in <module>
+[2026-12-04 14:44:39]   File "<stdin>", line 4, in post
+[2026-12-04 14:44:39]   File "python3", line 189, in urlopen
+[2026-12-04 14:44:39]     return opener.open(url, data, timeout)
+[2026-12-04 14:44:39]            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-04 14:44:39]   File "python3", line 495, in open
+[2026-12-04 14:44:39]     response = meth(req, response)
+[2026-12-04 14:44:39]   File "python3", line 604, in http_response
+[2026-12-04 14:44:39]     response = self.parent.error(
+[2026-12-04 14:44:39]         'http', request, response, code, msg, hdrs)
+[2026-12-04 14:44:39]   File "python3", line 533, in error
+[2026-12-04 14:44:39]     return self._call_chain(*args)
+[2026-12-04 14:44:39]            ~~~~~~~~~~~~~~~~^^^^^^^
+[2026-12-04 14:44:39]   File "python3", line 466, in _call_chain
+[2026-12-04 14:44:39]     result = func(*args)
+[2026-12-04 14:44:39]   File "python3", line 613, in http_error_default
+[2026-12-04 14:44:39]     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+[2026-12-04 14:44:39] urllib.error.HTTPError: HTTP Error 400: Bad Request
+[2026-12-04 14:44:43] nmax=4 load ok=1
+[2026-12-04 14:45:16] Traceback (most recent call last):
+[2026-12-04 14:45:16]   File "<stdin>", line 12, in <module>
+[2026-12-04 14:45:16]   File "<stdin>", line 4, in post
+[2026-12-04 14:45:16]   File "python3", line 189, in urlopen
+[2026-12-04 14:45:16]     return opener.open(url, data, timeout)
+[2026-12-04 14:45:16]            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+[2026-12-04 14:45:16]   File "python3", line 495, in open
+[2026-12-04 14:45:16]     response = meth(req, response)
+[2026-12-04 14:45:16]   File "python3", line 604, in http_response
+[2026-12-04 14:45:16]     response = self.parent.error(
+[2026-12-04 14:45:16]         'http', request, response, code, msg, hdrs)
+[2026-12-04 14:45:16]   File "python3", line 533, in error
+[2026-12-04 14:45:16]     return self._call_chain(*args)
+[2026-12-04 14:45:16]            ~~~~~~~~~~~~~~~~^^^^^^^
+[2026-12-04 14:45:16]   File "python3", line 466, in _call_chain
+[2026-12-04 14:45:16]     result = func(*args)
+[2026-12-04 14:45:16]   File "python3", line 613, in http_error_default
+[2026-12-04 14:45:16]     raise HTTPError(req.full_url, code, msg, hdrs, fp)
+[2026-12-04 14:45:16] urllib.error.HTTPError: HTTP Error 400: Bad Request
+[2026-12-04 14:45:17] SWEEP DONE
+[2026-12-04 14:46:06] nmax=2 load ok=1
+[2026-12-04 14:49:24] nmax=2 p128k q1 cache_n=0 prompt_n=121600 gen_n=512 tg=101.4 draft=482 accepted=270 acc=0.560 wall=49.6s
+[2026-12-04 14:49:24] nmax=2 p128k save n=122111 0.9s
+[2026-12-04 14:49:24] nmax=2 p128k q2 cache_n=121084 prompt_n=521 gen_n=512 tg=100.5 draft=485 accepted=268 acc=0.553 wall=5.7s
+[2026-12-04 14:49:24] nmax=2 p300k q1 cache_n=121089 prompt_n=186102 gen_n=512 tg=81.9 draft=449 accepted=286 acc=0.637 wall=131.7s
+[2026-12-04 14:49:24] nmax=2 p300k save n=307702 2.0s
+[2026-12-04 14:49:24] nmax=2 p300k q2 cache_n=306675 prompt_n=521 gen_n=512 tg=79.0 draft=468 accepted=276 acc=0.590 wall=7.4s
+[2026-12-04 14:49:29] nmax=4 load ok=1
+[2026-12-04 14:52:47] nmax=4 p128k q1 cache_n=0 prompt_n=121600 gen_n=512 tg=97.9 draft=771 accepted=317 acc=0.411 wall=50.0s
+[2026-12-04 14:52:47] nmax=4 p128k save n=122111 0.9s
+[2026-12-04 14:52:47] nmax=4 p128k q2 cache_n=121084 prompt_n=521 gen_n=512 tg=105.2 draft=729 accepted=328 acc=0.450 wall=5.5s
+[2026-12-04 14:52:47] nmax=4 p300k q1 cache_n=121089 prompt_n=186102 gen_n=512 tg=76.0 draft=742 accepted=324 acc=0.437 wall=132.4s
+[2026-12-04 14:52:47] nmax=4 p300k save n=307702 2.0s
+[2026-12-04 14:52:47] nmax=4 p300k q2 cache_n=306675 prompt_n=521 gen_n=512 tg=83.3 draft=681 accepted=339 acc=0.498 wall=7.1s
+[2026-12-04 14:52:48] SWEEP DONE

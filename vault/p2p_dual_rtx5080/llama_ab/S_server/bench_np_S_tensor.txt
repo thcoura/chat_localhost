@@ -1,0 +1,7 @@
+[1 agente]   out=400 82.5 tok/s (4.9s)
+[4 agentes]  out=1600 agregado 230.1 tok/s, por agente [57.8, 57.5, 57.5, 57.5] (7.0s)
+[cache A        ] input=23056 cache_read=0 15.4s
+[cache B        ] input=23056 cache_read=0 15.0s
+[cache A de novo] input=4 cache_read=23052 1.0s
+[cache B de novo] input=4 cache_read=23052 1.3s
+[slot grande] input=200056 ok (163s)

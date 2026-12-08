@@ -1,0 +1,7 @@
+[21:47:51] S_layer load ok=1 after 4s; VRAM: 15832 MiB 15746 MiB 
+[21:50:09] S_layer bench exit=0
+[21:50:10] S_layer stopped
+[21:50:14] S_tensor load ok=1 after 4s; VRAM: 15852 MiB 15852 MiB 
+[21:53:41] S_tensor bench exit=0
+[21:53:42] S_tensor stopped
+[21:53:42] SERVER AB DONE

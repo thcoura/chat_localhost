@@ -1,0 +1,24 @@
+0, 3082 MHz, 16051 MHz, 394.39 W, 96 %, 86.08, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 357.17 W, 100 %, 73.34, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 394.66 W, 100 %, 87.35, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 357.01 W, 100 %, 73.81, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 395.08 W, 98 %, 87.94, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 356.95 W, 100 %, 72.75, 0x0000000000000004, Active, Not Active, Not Active
+0, 3105 MHz, 16051 MHz, 374.64 W, 85 %, 83.50, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 334.99 W, 90 %, 66.52, 0x0000000000000400, Not Active, Not Active, Not Active
+0, 3097 MHz, 16051 MHz, 351.47 W, 99 %, 87.15, 0x0000000000000004, Active, Not Active, Not Active
+1, 3127 MHz, 16051 MHz, 320.15 W, 100 %, 73.76, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 375.96 W, 99 %, 87.82, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 336.05 W, 100 %, 73.64, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 395.11 W, 97 %, 84.93, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 356.97 W, 100 %, 69.94, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 394.43 W, 100 %, 86.36, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 356.92 W, 100 %, 72.49, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 394.99 W, 98 %, 87.04, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 356.60 W, 100 %, 73.22, 0x0000000000000004, Active, Not Active, Not Active
+0, 3090 MHz, 16051 MHz, 394.40 W, 100 %, 87.40, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 356.85 W, 100 %, 72.21, 0x0000000000000004, Active, Not Active, Not Active
+0, 3082 MHz, 16051 MHz, 394.48 W, 99 %, 86.53, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 357.24 W, 100 %, 72.63, 0x0000000000000004, Active, Not Active, Not Active
+0, 3082 MHz, 16051 MHz, 393.67 W, 96 %, 87.80, 0x0000000000000004, Active, Not Active, Not Active
+1, 3135 MHz, 16051 MHz, 357.46 W, 100 %, 73.84, 0x0000000000000004, Active, Not Active, Not Active

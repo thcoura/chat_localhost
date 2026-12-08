@@ -1,0 +1,81 @@
+[2026-12-04 18:12:33] n-max=0 load ok=1
+[2026-12-04 18:12:45] n=0   code_python        pred= 192 draft=   0 acc=   0 rate=n/a tok/s=160.4
+[2026-12-04 18:12:45] n=0   code_cpp           pred= 192 draft=   0 acc=   0 rate=n/a tok/s=160.6
+[2026-12-04 18:12:45] n=0   explain_concept    pred= 192 draft=   0 acc=   0 rate=n/a tok/s=160.5
+[2026-12-04 18:12:45] n=0   summarize          pred=  70 draft=   0 acc=   0 rate=n/a tok/s=160.1
+[2026-12-04 18:12:45] n=0   qa_factual         pred= 192 draft=   0 acc=   0 rate=n/a tok/s=160.7
+[2026-12-04 18:12:45] n=0   translation        pred= 192 draft=   0 acc=   0 rate=n/a tok/s=160.6
+[2026-12-04 18:12:45] n=0   creative_short     pred= 192 draft=   0 acc=   0 rate=n/a tok/s=160.6
+[2026-12-04 18:12:45] n=0   stepwise_math      pred= 192 draft=   0 acc=   0 rate=n/a tok/s=159.9
+[2026-12-04 18:12:45] n=0   long_code_review   pred= 192 draft=   0 acc=   0 rate=n/a tok/s=158.9
+[2026-12-04 18:12:45] n=0 
+[2026-12-04 18:12:45] n=0 Aggregate: {
+[2026-12-04 18:12:45] n=0   "n_requests": 9,
+[2026-12-04 18:12:45] n=0   "total_predicted": 1606,
+[2026-12-04 18:12:45] n=0   "total_draft": 0,
+[2026-12-04 18:12:45] n=0   "total_draft_accepted": 0,
+[2026-12-04 18:12:45] n=0   "aggregate_accept_rate": null,
+[2026-12-04 18:12:45] n=0   "wall_s_total": 11.05
+[2026-12-04 18:12:45] n=0 }
+[2026-12-04 18:12:45] n=0 Wrote $MODELS_DIR/qwen4/results/mtp_bench_n0.json
+[2026-12-04 18:12:50] n-max=1 load ok=1
+[2026-12-04 18:12:59] n=1   code_python        pred= 192 draft= 104 acc=  87 rate=0.837 tok/s=200.6
+[2026-12-04 18:12:59] n=1   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=192.2
+[2026-12-04 18:12:59] n=1   explain_concept    pred= 192 draft= 109 acc=  81 rate=0.743 tok/s=190.9
+[2026-12-04 18:12:59] n=1   summarize          pred=  70 draft=  36 acc=  34 rate=0.944 tok/s=207.7
+[2026-12-04 18:12:59] n=1   qa_factual         pred= 192 draft= 105 acc=  86 rate=0.819 tok/s=200.1
+[2026-12-04 18:12:59] n=1   translation        pred= 192 draft= 103 acc=  87 rate=0.845 tok/s=202.0
+[2026-12-04 18:12:59] n=1   creative_short     pred= 192 draft= 122 acc=  69 rate=0.566 tok/s=172.9
+[2026-12-04 18:12:59] n=1   stepwise_math      pred= 192 draft= 101 acc=  89 rate=0.881 tok/s=203.9
+[2026-12-04 18:12:59] n=1   long_code_review   pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=189.2
+[2026-12-04 18:12:59] n=1 
+[2026-12-04 18:12:59] n=1 Aggregate: {
+[2026-12-04 18:12:59] n=1   "n_requests": 9,
+[2026-12-04 18:12:59] n=1   "total_predicted": 1606,
+[2026-12-04 18:12:59] n=1   "total_draft": 896,
+[2026-12-04 18:12:59] n=1   "total_draft_accepted": 697,
+[2026-12-04 18:12:59] n=1   "aggregate_accept_rate": 0.7779,
+[2026-12-04 18:12:59] n=1   "wall_s_total": 9.5
+[2026-12-04 18:12:59] n=1 }
+[2026-12-04 18:12:59] n=1 Wrote $MODELS_DIR/qwen4/results/mtp_bench_n1.json
+[2026-12-04 18:13:04] n-max=2 load ok=1
+[2026-12-04 18:13:14] n=2   code_python        pred= 192 draft= 172 acc= 105 rate=0.611 tok/s=206.4
+[2026-12-04 18:13:14] n=2   code_cpp           pred= 192 draft= 190 acc=  95 rate=0.500 tok/s=186.8
+[2026-12-04 18:13:14] n=2   explain_concept    pred= 192 draft= 201 acc=  89 rate=0.443 tok/s=177.2
+[2026-12-04 18:13:14] n=2   summarize          pred=  71 draft=  62 acc=  39 rate=0.629 tok/s=208.7
+[2026-12-04 18:13:14] n=2   qa_factual         pred= 192 draft= 184 acc=  98 rate=0.533 tok/s=195.1
+[2026-12-04 18:13:14] n=2   translation        pred= 192 draft= 181 acc= 100 rate=0.552 tok/s=198.2
+[2026-12-04 18:13:14] n=2   creative_short     pred= 192 draft= 227 acc=  77 rate=0.339 tok/s=159.7
+[2026-12-04 18:13:14] n=2   stepwise_math      pred= 192 draft= 155 acc= 113 rate=0.729 tok/s=227.8
+[2026-12-04 18:13:14] n=2   long_code_review   pred= 192 draft= 199 acc=  91 rate=0.457 tok/s=176.0
+[2026-12-04 18:13:14] n=2 
+[2026-12-04 18:13:14] n=2 Aggregate: {
+[2026-12-04 18:13:14] n=2   "n_requests": 9,
+[2026-12-04 18:13:14] n=2   "total_predicted": 1607,
+[2026-12-04 18:13:14] n=2   "total_draft": 1571,
+[2026-12-04 18:13:14] n=2   "total_draft_accepted": 807,
+[2026-12-04 18:13:14] n=2   "aggregate_accept_rate": 0.5137,
+[2026-12-04 18:13:14] n=2   "wall_s_total": 9.7
+[2026-12-04 18:13:14] n=2 }
+[2026-12-04 18:13:14] n=2 Wrote $MODELS_DIR/qwen4/results/mtp_bench_n2.json
+[2026-12-04 18:13:19] n-max=3 load ok=1
+[2026-12-04 18:13:30] n=3   code_python        pred= 192 draft= 276 acc=  97 rate=0.351 tok/s=163.2
+[2026-12-04 18:13:30] n=3   code_cpp           pred= 192 draft= 283 acc=  96 rate=0.339 tok/s=163.1
+[2026-12-04 18:13:30] n=3   explain_concept    pred= 192 draft= 256 acc= 105 rate=0.410 tok/s=179.8
+[2026-12-04 18:13:30] n=3   summarize          pred=  67 draft=  87 acc=  37 rate=0.425 tok/s=182.8
+[2026-12-04 18:13:30] n=3   qa_factual         pred= 192 draft= 257 acc= 104 rate=0.405 tok/s=177.7
+[2026-12-04 18:13:30] n=3   translation        pred= 192 draft= 269 acc= 100 rate=0.372 tok/s=171.2
+[2026-12-04 18:13:30] n=3   creative_short     pred= 192 draft= 307 acc=  87 rate=0.283 tok/s=150.1
+[2026-12-04 18:13:30] n=3   stepwise_math      pred= 192 draft= 224 acc= 115 rate=0.513 tok/s=201.8
+[2026-12-04 18:13:30] n=3   long_code_review   pred= 192 draft= 303 acc=  88 rate=0.290 tok/s=148.0
+[2026-12-04 18:13:30] n=3 
+[2026-12-04 18:13:30] n=3 Aggregate: {
+[2026-12-04 18:13:30] n=3   "n_requests": 9,
+[2026-12-04 18:13:30] n=3   "total_predicted": 1603,
+[2026-12-04 18:13:30] n=3   "total_draft": 2262,
+[2026-12-04 18:13:30] n=3   "total_draft_accepted": 829,
+[2026-12-04 18:13:30] n=3   "aggregate_accept_rate": 0.3665,
+[2026-12-04 18:13:30] n=3   "wall_s_total": 10.76
+[2026-12-04 18:13:30] n=3 }
+[2026-12-04 18:13:30] n=3 Wrote $MODELS_DIR/qwen4/results/mtp_bench_n3.json
+[2026-12-04 18:13:31] MTP BENCH DONE

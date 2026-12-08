@@ -1,0 +1,12 @@
+== GPU0: window 2058 ms, graph records 8455, all-reduce kernels 8347, busy (union) 60.3%, graph time sum 51.4%, all-reduce kernel 6.3% (avg 15.5 us)
+   idle by gap size (us): <5: 2.0% (n=23241), 5-20: 0.3% (n=871), 20-50: 0.3% (n=153), 50-200: 1.1% (n=206), >200: 36.0% (n=343)
+   cycles with graph work: 8212 of 8346
+   all-reduce end -> first graph start (us): median    1.6 mean   36.5 p90    2.4   sum 14.6% of window
+   graph work span (us):                     median   83.5 mean  170.5 p90  373.0   sum 68.0%
+   last graph end -> all-reduce start (us):  median    2.2 mean   18.9 p90    2.9   sum 7.5%
+== GPU1: window 2058 ms, graph records 8455, all-reduce kernels 8347, busy (union) 57.2%, graph time sum 49.6%, all-reduce kernel 5.0% (avg 12.2 us)
+   idle by gap size (us): <5: 1.8% (n=23242), 5-20: 0.1% (n=219), 20-50: 0.1% (n=41), 50-200: 1.3% (n=273), >200: 39.6% (n=356)
+   cycles with graph work: 8212 of 8346
+   all-reduce end -> first graph start (us): median    1.6 mean   44.1 p90    2.5   sum 17.6% of window
+   graph work span (us):                     median   84.4 mean  167.7 p90  372.8   sum 66.9%
+   last graph end -> all-reduce start (us):  median    2.0 mean   17.1 p90    2.9   sum 6.8%

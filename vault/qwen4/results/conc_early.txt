@@ -1,0 +1,23 @@
+[2026-12-04 21:25:07] base load ok=1
+[2026-12-04 21:27:20] base cold 4 agents prompt=474599 wall=108.5s
+[2026-12-04 21:27:20] base round1 wall=8.0s prompt=19044 gen=256 md5=['426048', '426048', 'cd6449', 'e2c13f']
+[2026-12-04 21:27:20] base round2 wall=7.9s prompt=18696 gen=256 md5=['426048', '426048', 'cd6449', 'e2c13f']
+[2026-12-04 21:27:20] base round3 wall=8.0s prompt=18488 gen=256 md5=['426048', '426048', 'cd6449', 'e2c13f']
+[2026-12-04 21:27:25] early load ok=1
+[2026-12-04 21:29:38] early cold 4 agents prompt=474599 wall=108.5s
+[2026-12-04 21:29:38] early round1 wall=8.1s prompt=19044 gen=256 md5=['426048', 'deedae', 'e109a6', 'deedae']
+[2026-12-04 21:29:38] early round2 wall=8.0s prompt=18696 gen=256 md5=['426048', 'deedae', 'e109a6', 'deedae']
+[2026-12-04 21:29:38] early round3 wall=8.0s prompt=18488 gen=256 md5=['426048', 'deedae', 'e109a6', 'deedae']
+[2026-12-04 21:29:39] CONC EARLY DONE
+--- base repeat (determinism control) 21:30:00
+[2026-12-04 21:30:05] base load ok=1
+[2026-12-04 21:32:17] base cold 4 agents prompt=474599 wall=108.5s
+[2026-12-04 21:32:17] base round1 wall=8.0s prompt=19044 gen=256 md5=['426048', '729d38', 'fd5ffe', 'db9bf2']
+[2026-12-04 21:32:17] base round2 wall=7.9s prompt=18695 gen=256 md5=['426048', '729d38', '56f186', 'db9bf2']
+[2026-12-04 21:32:17] base round3 wall=8.0s prompt=18487 gen=256 md5=['426048', '729d38', 'fd5ffe', 'db9bf2']
+[2026-12-04 21:32:22] early load ok=1
+[2026-12-04 21:34:35] early cold 4 agents prompt=474599 wall=108.5s
+[2026-12-04 21:34:35] early round1 wall=8.1s prompt=19044 gen=256 md5=['426048', 'ebe9f8', '0d132a', 'e0c9f4']
+[2026-12-04 21:34:35] early round2 wall=8.0s prompt=18696 gen=256 md5=['426048', 'ebe9f8', 'b093da', 'e0c9f4']
+[2026-12-04 21:34:35] early round3 wall=8.0s prompt=18488 gen=256 md5=['426048', 'ebe9f8', '3ef9e6', 'e0c9f4']
+[2026-12-04 21:34:36] CONC EARLY DONE

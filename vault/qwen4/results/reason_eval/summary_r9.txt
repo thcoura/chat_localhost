@@ -1,0 +1,15 @@
+Run r9: 180 runs, arms ['high'], written 2026-12-08 15:37
+Completed runs per repetition: {'high': [60, 60, 60]}
+
+effort | runs | with cue | 2024 | 2025 | reached budget | of those right with cue | strict cutoff | free continuation | mean tokens | median | finish=length | answer not boxed
+high   | 180 | 92.2% (166) | 95.6% | 88.9% | 20 (11.1%) | 10 | 86.7% | 88.3% | 9103 | 4091 | 0 | 1
+
+Cue effect inside each effort level (same reasoning, with the cue vs continued without it):
+  high  : 20 runs reached the budget; right only with cue 7, right only without 0, exact McNemar p = 0.016; without the cue 4 of them finished thinking in the tokens left
+
+Effort levels compared on the same (problem, repetition), with the cue:
+
+Evaluation window: 14:44 to 15:32 (0.79 h), 1638552 generated tokens, 579 tok/s aggregate with 4 slots
+  GPU0: utilization mean 76% (samples at or above 90%: 24%), power mean 186 W, max 223 W, VRAM peak 15518 MiB, 2832 samples at 1 Hz
+  GPU1: utilization mean 75% (samples at or above 90%: 24%), power mean 170 W, max 203 W, VRAM peak 15518 MiB, 2832 samples at 1 Hz
+  MTP draft acceptance: mean 0.905; single-request speed reported by the server: mean 156 tok/s per slot

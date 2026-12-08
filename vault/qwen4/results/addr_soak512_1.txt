@@ -1,0 +1,114 @@
+dev 0  785600000000 - 78584c258380     9410.34 MiB  buffer
+dev 1  7853a0000000 - 7855ec258380     9410.34 MiB  buffer
+dev 0  7855edc00000 - 7855eec00000       16.00 MiB  all-reduce copy scratch
+dev 1  7855efc00000 - 7855f0c00000       16.00 MiB  all-reduce copy scratch
+dev 0  7855f0c00000 - 7855f0e00000        2.00 MiB  all-reduce receive pool
+dev 0  7855f0e00000 - 7855f0e00800        0.00 MiB  all-reduce arrival flags
+dev 1  7855f1000000 - 7855f1200000        2.00 MiB  all-reduce receive pool
+dev 1  7855f1200000 - 7855f1200800        0.00 MiB  all-reduce arrival flags
+dev 0  7855f1400000 - 7855f1c00000        8.00 MiB  all-reduce bf16 half
+dev 0  7855f1c00000 - 7855f2400000        8.00 MiB  all-reduce bf16 half
+dev 1  7855f2400000 - 7855f2c00000        8.00 MiB  all-reduce bf16 half
+dev 1  7855f2c00000 - 7855f3400000        8.00 MiB  all-reduce bf16 half
+dev 0  7855f4800000 - 7855f5800000       16.00 MiB  all-reduce copy scratch
+dev 1  7855f6800000 - 7855f7800000       16.00 MiB  all-reduce copy scratch
+dev 0  7855f7800000 - 7855f7a00000        2.00 MiB  all-reduce receive pool
+dev 0  7855f0e00800 - 7855f0e01000        0.00 MiB  all-reduce arrival flags
+dev 1  7855f7a00000 - 7855f7c00000        2.00 MiB  all-reduce receive pool
+dev 1  7855f1200800 - 7855f1201000        0.00 MiB  all-reduce arrival flags
+dev 0  7855f8000000 - 7855f8800000        8.00 MiB  all-reduce bf16 half
+dev 0  7855f8800000 - 7855f9000000        8.00 MiB  all-reduce bf16 half
+dev 1  7855f9000000 - 7855f9800000        8.00 MiB  all-reduce bf16 half
+dev 1  7855f9800000 - 7855fa000000        8.00 MiB  all-reduce bf16 half
+dev 0  785ec0000000 - 785f74001400     2880.00 MiB  buffer
+dev 1  785e00000000 - 785eb4001400     2880.00 MiB  buffer
+dev 0  785eb4200000 - 785eb44a8000        2.66 MiB  buffer
+dev 1  785eb4600000 - 785eb48a8000        2.66 MiB  buffer
+dev 0  785eb4a00000 - 785ebcf97800      133.59 MiB  buffer
+dev 1  785f74200000 - 785f7c797800      133.59 MiB  buffer
+dev 0  785da0000000 - 785dfa000a00     1440.00 MiB  buffer
+dev 1  785d40000000 - 785d9a000a00     1440.00 MiB  buffer
+dev 0  785d9a200000 - 785d9a480000        2.50 MiB  buffer
+dev 1  785d9a600000 - 785d9a880000        2.50 MiB  buffer
+dev 0  78584c600000 - 78585e9c4300      291.77 MiB  buffer
+dev 1  785fac600000 - 785fbe9c4300      291.77 MiB  buffer
+dev 0  785c60000000 - 785c723c4300      291.77 MiB  buffer
+dev 1  785c40000000 - 785c523c4300      291.77 MiB  buffer
+dev 0  7855f0e01000 - 7855f0e21000        0.12 MiB  buffer
+dev 1  7855f1201000 - 7855f1221000        0.12 MiB  buffer
+dev 0  785c54600000 - 785c54a00000        4.00 MiB  q8 arena
+dev 1  785c54c00000 - 785c55000000        4.00 MiB  q8 arena
+dev 0  000420000000 - 000c20000000    32768.00 MiB  pool reservation
+dev 0  000420000000 - 000420200000        2.00 MiB  pool mapped
+dev 1  000c20000000 - 001420000000    32768.00 MiB  pool reservation
+dev 1  000c20000000 - 000c20200000        2.00 MiB  pool mapped
+dev 0  7855f0e21000 - 7855f0e21200        0.00 MiB  buffer
+dev 1  7855f1221000 - 7855f1221200        0.00 MiB  buffer
+dev 0  785bde200000 - 785bdf200000       16.00 MiB  all-reduce copy scratch
+dev 1  785c56000000 - 785c57000000       16.00 MiB  all-reduce copy scratch
+dev 0  785bdf200000 - 785bdf400000        2.00 MiB  all-reduce receive pool
+dev 0  7855f0e21200 - 7855f0e21a00        0.00 MiB  all-reduce arrival flags
+dev 1  785bdf400000 - 785bdf600000        2.00 MiB  all-reduce receive pool
+dev 1  7855f1221200 - 7855f1221a00        0.00 MiB  all-reduce arrival flags
+dev 0  785c57000000 - 785c57800000        8.00 MiB  all-reduce bf16 half
+dev 0  785c57800000 - 785c58000000        8.00 MiB  all-reduce bf16 half
+dev 1  785c58000000 - 785c58800000        8.00 MiB  all-reduce bf16 half
+dev 1  785c58800000 - 785c59000000        8.00 MiB  all-reduce bf16 half
+dev 0  785c59000000 - 785c5a200200       18.00 MiB  buffer
+dev 1  785c5a400000 - 785c5b600200       18.00 MiB  buffer
+dev 0  7855f0e21a00 - 7855f0e65a00        0.27 MiB  buffer
+dev 1  7855f1221a00 - 7855f1265a00        0.27 MiB  buffer
+dev 0  785c5b800000 - 785c5c100100        9.00 MiB  buffer
+dev 1  785c5c200000 - 785c5cb00100        9.00 MiB  buffer
+dev 0  7855f0e65a00 - 7855f0ea5a00        0.25 MiB  buffer
+dev 1  7855f1265a00 - 7855f12a5a00        0.25 MiB  buffer
+dev 0  785c72400000 - 785c7957aa00      113.48 MiB  buffer
+dev 1  785fa0000000 - 785fa717aa00      113.48 MiB  buffer
+dev 0  785c79600000 - 785c7d620000       64.12 MiB  buffer
+dev 1  785dfa200000 - 785dfe220000       64.12 MiB  buffer
+dev 0  7855f0ea5a00 - 7855f0fb4b80        1.06 MiB  buffer
+dev 1  7855f12a5a00 - 7855f13b4b80        1.06 MiB  buffer
+dev 0  7855f0fb4c00 - 7855f0fd4c00        0.12 MiB  buffer
+dev 1  7855f13b4c00 - 7855f13d4c00        0.12 MiB  buffer
+dev 0  001420000000 - 001c20000000    32768.00 MiB  pool reservation
+dev 0  001420000000 - 001420200000        2.00 MiB  pool mapped
+dev 0  785c5e200000 - 785c5e600000        4.00 MiB  q8 arena
+dev 1  001c20000000 - 002420000000    32768.00 MiB  pool reservation
+dev 1  001c20000000 - 001c20200000        2.00 MiB  pool mapped
+dev 1  785c5e600000 - 785c5ea00000        4.00 MiB  q8 arena
+dev 0  7855f0fd4c00 - 7855f0fd4e00        0.00 MiB  buffer
+dev 1  7855f13d4c00 - 7855f13d4e00        0.00 MiB  buffer
+dev 0  78584c600000 - 78585e9c5300      291.77 MiB  buffer
+dev 1  785fa7200000 - 785fb95c5300      291.77 MiB  buffer
+dev 0  785c40000000 - 785c523c5300      291.77 MiB  buffer
+dev 1  785c60000000 - 785c723c5300      291.77 MiB  buffer
+dev 0  785ebd000000 - 785ebf000000       32.00 MiB  buffer
+dev 1  785f7c800000 - 785f7e800000       32.00 MiB  buffer
+dev 0  002420000000 - 002c20000000    32768.00 MiB  pool reservation
+dev 0  002420000000 - 002420600000        6.00 MiB  pool mapped
+dev 0  002420600000 - 002420a00000        4.00 MiB  pool mapped
+dev 1  002c20000000 - 003420000000    32768.00 MiB  pool reservation
+dev 1  002c20000000 - 002c20600000        6.00 MiB  pool mapped
+dev 1  002c20600000 - 002c20a00000        4.00 MiB  pool mapped
+dev 0  002420a00000 - 002422000000       22.00 MiB  pool mapped
+dev 0  002422000000 - 002422800000        8.00 MiB  pool mapped
+dev 1  002c20a00000 - 002c22000000       22.00 MiB  pool mapped
+dev 1  002c22000000 - 002c22800000        8.00 MiB  pool mapped
+dev 0  01001ce00000 - 01001ee00000       32.00 MiB  buffer
+dev 1  010008400000 - 01000a400000       32.00 MiB  buffer
+dev 0  000420200000 - 000420600000        4.00 MiB  pool mapped
+dev 0  000420600000 - 000420a00000        4.00 MiB  pool mapped
+dev 1  000c20200000 - 000c20600000        4.00 MiB  pool mapped
+dev 1  000c20600000 - 000c20a00000        4.00 MiB  pool mapped
+dev 0  000420a00000 - 000422000000       22.00 MiB  pool mapped
+dev 0  000422000000 - 000422800000        8.00 MiB  pool mapped
+dev 1  000c20a00000 - 000c22000000       22.00 MiB  pool mapped
+dev 1  000c22000000 - 000c22800000        8.00 MiB  pool mapped
+dev 0  785229400000 - 78522b400000       32.00 MiB  buffer
+dev 1  78522b400000 - 78522d400000       32.00 MiB  buffer
+dev 0  001420200000 - 001421200000       16.00 MiB  pool mapped
+dev 1  001c20200000 - 001c21200000       16.00 MiB  pool mapped
+dev 0  7855f0ff5a00 - 7855f0ffb9a0        0.02 MiB  buffer
+dev 0  7855f0ff5a00 - 7855f0ffb9a0        0.02 MiB  buffer
+dev 0  7855f0ff5a00 - 7855f0ff5e00        0.00 MiB  buffer
+dev 1  7855f13f5a00 - 7855f13f5e00        0.00 MiB  buffer

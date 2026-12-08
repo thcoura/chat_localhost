@@ -1,0 +1,1 @@
+base upstream commit: 6d8a8886fa44a4a404c58ace93052ea680193981 ui: draw markdown tables with row rules instead of a cell grid (#33195)

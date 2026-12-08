@@ -1,0 +1,7 @@
+[2026-12-04 18:29:15] fork load ok=1 mem 15070 MiB 14990 MiB 
+[2026-12-04 18:30:59] fork code_121k prompt_n=118693 pp=4544.9 gen_n=256 tg=175.3 acc=122/132 md5=5438c7a8
+[2026-12-04 18:30:59] fork code_300k prompt_n=294841 pp=3969.1 gen_n=256 tg=145.9 acc=118/137 md5=17333dc3
+[2026-12-04 18:31:04] upstream load ok=1 mem 15078 MiB 14994 MiB 
+[2026-12-04 18:33:06] upstream code_121k prompt_n=118693 pp=4137.8 gen_n=256 tg=118.0 acc=127/128 md5=5438c7a8
+[2026-12-04 18:33:06] upstream code_300k prompt_n=294841 pp=3406.1 gen_n=256 tg=64.1 acc=114/141 md5=8c96384e
+[2026-12-04 18:33:07] FORK AB DONE

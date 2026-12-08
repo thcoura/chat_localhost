@@ -1,0 +1,6 @@
+[2026-12-04 19:11:24] q4v1 load ok=1 mem 15070 MiB 14990 MiB 
+[2026-12-04 19:13:35] cold 4 agents prompt=474599 wall=110.8s
+[2026-12-04 19:13:35] round1 wall=6.8s prompt=19044 gen=256
+[2026-12-04 19:13:35] round2 wall=6.7s prompt=18696 gen=256
+[2026-12-04 19:13:35] round3 wall=6.7s prompt=18488 gen=256
+[2026-12-04 19:13:36] CONC Q4 DONE

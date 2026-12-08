@@ -1,0 +1,26 @@
+--- promote smoke 2026-12-08 16:19:52
+[16:20:05] load ok=1 after 13s pid=1960321 exe=bin_q4_m88/llama-server mem 14930 MiB 14930 MiB  QWEN4 m88 ctx=1048576 tensor split, 4 lanes, MTP1 (rejection-sampled drafts), -ub 512, mul
+switches in the process: 9 of 9, threads line: n_threads = 8
+greedy short prompt: md5 12294fd2 (reference 12294fd2) tg 241 tok/s
+default sampling: 258 tok/s, draft accepted 95 of 103
+4 simultaneous chats: expected 391 got '391' | expected 414 got '414' | expected 437 got '437' | expected 460 got '460' | all correct: True
+chat with a reasoning budget of 200: forced message present: True | answer non-empty: True | completion tokens 1500 | finish length
+[16:20:15] mem after 15544 MiB 15548 MiB  error lines=0 candidates path in use: 1 budget warnings
+[16:20:16] exit after 2s, server left: 0, last lines:
+W GGML_CUDA_GDN_PROLOGUE: fused 1200, gathered 2340, not gathered 0, refused kernel_not_recurrent=1860 (at exit)
+W GGML_CUDA_SSM_CONV_STATE: fused 1680, gathered 2340, not gathered 0, refused shape=1380 (at exit)
+GGML_BACKEND_SYNC_SKIP_IDLE: 4024 backend synchronizations done, 46764 skipped
+[16:20:16] SMOKE DONE
+--- promote smoke 2026-12-08 19:41:21
+[19:41:33] load ok=1 after 13s pid=2800131 exe=bin_q4_m88/llama-server mem 14930 MiB 14930 MiB  QWEN4 m88 ctx=1048576 tensor split, 4 lanes, MTP1 (rejection-sampled drafts), -ub 512, mul
+switches in the process: 9 of 9, threads line: n_threads = 8
+greedy short prompt: md5 12294fd2 (reference 12294fd2) tg 244 tok/s
+default sampling: 263 tok/s, draft accepted 95 of 103
+4 simultaneous chats: expected 391 got '391' | expected 414 got '414' | expected 437 got '437' | expected 460 got '460' | all correct: True
+chat with a reasoning budget of 200: forced message present: True | answer non-empty: True | completion tokens 1500 | finish length
+[19:41:43] mem after 15548 MiB 15548 MiB  error lines=0 candidates path in use: 1 budget warnings
+[19:41:44] exit after 2s, server left: 0, last lines:
+W GGML_CUDA_GDN_PROLOGUE: fused 1140, gathered 2340, not gathered 0, refused kernel_not_recurrent=1860 (at exit)
+W GGML_CUDA_SSM_CONV_STATE: fused 1620, gathered 2340, not gathered 0, refused shape=1380 (at exit)
+GGML_BACKEND_SYNC_SKIP_IDLE: 4024 backend synchronizations done, 46764 skipped
+[19:41:44] SMOKE DONE

@@ -1,0 +1,39 @@
+[2026-12-04 13:08:29] off cold 14558 4879
+[2026-12-04 13:08:29] off turn1 cache_n 14558 prompt_n 4996 prompt_ms 1836.9 md5 e36ac3c6
+[2026-12-04 13:08:29] off turn2 cache_n 19038 prompt_n 3201 prompt_ms 1459.8 md5 f72e87bd
+[2026-12-04 13:08:42] check cold 14558 4939
+[2026-12-04 13:08:42] check turn1 cache_n 14558 prompt_n 4996 prompt_ms 1902.4 md5 e36ac3c6
+[2026-12-04 13:08:42] check turn2 cache_n 19038 prompt_n 3201 prompt_ms 1522.4 md5 f72e87bd
+[2026-12-04 13:08:54] on cold 14558 4798
+[2026-12-04 13:08:54] on turn1 cache_n 14558 prompt_n 4996 prompt_ms 1750.0 md5 e36ac3c6
+[2026-12-04 13:08:54] on turn2 cache_n 19038 prompt_n 3201 prompt_ms 1374.0 md5 f72e87bd
+[2026-12-04 13:08:54] GETN DONE
+[2026-12-04 13:09:29] check cold 14558 4945
+[2026-12-04 13:09:29] check turn1 cache_n 14558 prompt_n 4996 prompt_ms 1902.1 md5 e36ac3c6
+[2026-12-04 13:09:29] check turn2 cache_n 19038 prompt_n 3201 prompt_ms 1528.2 md5 f72e87bd
+[2026-12-04 13:09:29] check 0.09.851.022 W ggml_backend_meta_buffer_get_tensor_n: check 240 reads 171122688 bytes mismatches 0
+[2026-12-04 13:09:29] check 0.11.499.924 W ggml_backend_meta_buffer_get_tensor_n: check 240 reads 171122688 bytes mismatches 0
+[2026-12-04 13:09:29] check 0.11.849.415 W ggml_backend_meta_buffer_get_tensor_n: check 240 reads 171122688 bytes mismatches 0
+[2026-12-04 13:09:29] GETN DONE
+[2026-12-04 14:20:37] scheck cold 14558 4811
+[2026-12-04 14:20:37] scheck turn1 cache_n 14558 prompt_n 4996 prompt_ms 1754.0 md5 e36ac3c6
+[2026-12-04 14:20:37] scheck turn2 cache_n 19038 prompt_n 3201 prompt_ms 1421.4 md5 f72e87bd
+[2026-12-04 14:20:37] scheck 0.10.160.485 W ggml_backend_meta_buffer_set_tensor_n: check 240 writes 171122688 bytes mismatches 0
+[2026-12-04 14:20:37] GETN DONE
+[2026-12-04 14:32:52] check cold 14558 4963
+[2026-12-04 14:32:52] check turn1 cache_n 14558 prompt_n 4996 prompt_ms 1904.1 md5 e36ac3c6
+[2026-12-04 14:32:52] check turn2 cache_n 19038 prompt_n 3201 prompt_ms 1528.3 md5 f72e87bd
+[2026-12-04 14:32:52] check 0.09.859.680 W ggml_backend_meta_buffer_get_tensor_n: check 240 reads 171122688 bytes mismatches 0
+[2026-12-04 14:32:52] check 0.11.505.740 W ggml_backend_meta_buffer_get_tensor_n: check 240 reads 171122688 bytes mismatches 0
+[2026-12-04 14:32:52] check 0.11.857.766 W ggml_backend_meta_buffer_get_tensor_n: check 240 reads 171122688 bytes mismatches 0
+[2026-12-04 14:33:04] scheck cold 14558 4808
+[2026-12-04 14:33:04] scheck turn1 cache_n 14558 prompt_n 4996 prompt_ms 1752.1 md5 e36ac3c6
+[2026-12-04 14:33:04] scheck turn2 cache_n 19038 prompt_n 3201 prompt_ms 1427.2 md5 f72e87bd
+[2026-12-04 14:33:05] scheck 0.10.160.627 W ggml_backend_meta_buffer_set_tensor_n: check 240 writes 171122688 bytes mismatches 0
+[2026-12-04 14:33:17] son cold 14558 4811
+[2026-12-04 14:33:17] son turn1 cache_n 14558 prompt_n 4996 prompt_ms 1755.0 md5 e36ac3c6
+[2026-12-04 14:33:17] son turn2 cache_n 19038 prompt_n 3201 prompt_ms 1351.4 md5 f72e87bd
+[2026-12-04 14:33:29] off cold 14558 4894
+[2026-12-04 14:33:29] off turn1 cache_n 14558 prompt_n 4996 prompt_ms 1834.9 md5 e36ac3c6
+[2026-12-04 14:33:29] off turn2 cache_n 19038 prompt_n 3201 prompt_ms 1460.5 md5 f72e87bd
+[2026-12-04 14:33:30] GETN DONE

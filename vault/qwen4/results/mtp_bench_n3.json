@@ -1,0 +1,93 @@
+{
+  "results": [
+    {
+      "name": "code_python",
+      "wall_s": 1.518,
+      "predicted_n": 192,
+      "predicted_per_second": 163.23,
+      "draft_n": 276,
+      "draft_n_accepted": 97,
+      "accept_rate": 0.3514
+    },
+    {
+      "name": "code_cpp",
+      "wall_s": 1.273,
+      "predicted_n": 192,
+      "predicted_per_second": 163.05,
+      "draft_n": 283,
+      "draft_n_accepted": 96,
+      "accept_rate": 0.3392
+    },
+    {
+      "name": "explain_concept",
+      "wall_s": 1.155,
+      "predicted_n": 192,
+      "predicted_per_second": 179.85,
+      "draft_n": 256,
+      "draft_n_accepted": 105,
+      "accept_rate": 0.4102
+    },
+    {
+      "name": "summarize",
+      "wall_s": 0.467,
+      "predicted_n": 67,
+      "predicted_per_second": 182.77,
+      "draft_n": 87,
+      "draft_n_accepted": 37,
+      "accept_rate": 0.4253
+    },
+    {
+      "name": "qa_factual",
+      "wall_s": 1.166,
+      "predicted_n": 192,
+      "predicted_per_second": 177.73,
+      "draft_n": 257,
+      "draft_n_accepted": 104,
+      "accept_rate": 0.4047
+    },
+    {
+      "name": "translation",
+      "wall_s": 1.207,
+      "predicted_n": 192,
+      "predicted_per_second": 171.17,
+      "draft_n": 269,
+      "draft_n_accepted": 100,
+      "accept_rate": 0.3717
+    },
+    {
+      "name": "creative_short",
+      "wall_s": 1.365,
+      "predicted_n": 192,
+      "predicted_per_second": 150.06,
+      "draft_n": 307,
+      "draft_n_accepted": 87,
+      "accept_rate": 0.2834
+    },
+    {
+      "name": "stepwise_math",
+      "wall_s": 1.049,
+      "predicted_n": 192,
+      "predicted_per_second": 201.8,
+      "draft_n": 224,
+      "draft_n_accepted": 115,
+      "accept_rate": 0.5134
+    },
+    {
+      "name": "long_code_review",
+      "wall_s": 1.557,
+      "predicted_n": 192,
+      "predicted_per_second": 148.04,
+      "draft_n": 303,
+      "draft_n_accepted": 88,
+      "accept_rate": 0.2904
+    }
+  ],
+  "aggregate": {
+    "n_requests": 9,
+    "total_predicted": 1603,
+    "total_draft": 2262,
+    "total_draft_accepted": 829,
+    "aggregate_accept_rate": 0.3665,
+    "wall_s_total": 10.76
+  }
+}

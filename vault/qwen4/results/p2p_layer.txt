@@ -1,0 +1,4 @@
+[2026-12-04 18:53:25] forkp2p load ok=1 mem 15070 MiB 14990 MiB 
+[2026-12-04 18:55:09] forkp2p code_121k prompt_n=118693 pp=4506.3 gen_n=256 tg=175.7 acc=122/132 md5=5438c7a8
+[2026-12-04 18:55:09] forkp2p code_300k prompt_n=294841 pp=3941.3 gen_n=256 tg=145.0 acc=118/137 md5=17333dc3
+[2026-12-04 18:55:10] P2P LAYER DONE

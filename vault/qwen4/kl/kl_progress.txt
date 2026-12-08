@@ -1,0 +1,2 @@
+[18:34:59] upstream base c=32768 exit=0 0.16.911.476 I perplexity: 10.51 seconds per pass - ETA 0.55.739.815 I Final estimate: PPL = 6.5700 +/- 0.06408
+[18:35:54] fork c=32768 exit=0 chunk PPL ln(PPL(Q)/PPL(base)) KL Divergence Δp RMS Same top p|Mean PPL(Q)/PPL(base) : 1.000404 ± 0.000127|Mean KLD: 0.000000 ± 0.000000|Maximum KLD: 0.000065|Same top p: 100.000 ± 0.000 %|

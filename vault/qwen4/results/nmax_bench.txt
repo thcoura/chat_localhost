@@ -1,0 +1,41 @@
+[2026-12-05 05:10:40] n1 load ok=1
+[2026-12-05 05:10:49] n1   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=230.1
+[2026-12-05 05:10:49] n1   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=223.1
+[2026-12-05 05:10:49] n1   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=209.7
+[2026-12-05 05:10:49] n1   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=232.4
+[2026-12-05 05:10:49] n1   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=231.7
+[2026-12-05 05:10:49] n1   translation        pred= 192 draft= 105 acc=  85 rate=0.809 tok/s=232.0
+[2026-12-05 05:10:49] n1   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=208.9
+[2026-12-05 05:10:49] n1   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=232.7
+[2026-12-05 05:10:49] n1   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=229.0
+[2026-12-05 05:10:49] n1 
+[2026-12-05 05:10:49] n1 Aggregate: {
+[2026-12-05 05:10:49] n1   "n_requests": 9,
+[2026-12-05 05:10:49] n1   "total_predicted": 1629,
+[2026-12-05 05:10:49] n1   "total_draft": 915,
+[2026-12-05 05:10:49] n1   "total_draft_accepted": 700,
+[2026-12-05 05:10:49] n1   "aggregate_accept_rate": 0.765,
+[2026-12-05 05:10:49] n1   "wall_s_total": 8.58
+[2026-12-05 05:10:49] n1 }
+[2026-12-05 05:10:49] n1 Wrote $MODELS_DIR/qwen4/results/nmax_bench_n1.json
+[2026-12-05 05:10:54] n2 load ok=1
+[2026-12-05 05:11:03] n2   code_python        pred= 192 draft= 185 acc=  98 rate=0.530 tok/s=215.1
+[2026-12-05 05:11:03] n2   code_cpp           pred= 192 draft= 196 acc=  92 rate=0.469 tok/s=205.3
+[2026-12-05 05:11:03] n2   explain_concept    pred= 192 draft= 189 acc=  95 rate=0.503 tok/s=211.3
+[2026-12-05 05:11:03] n2   summarize          pred=  73 draft=  60 acc=  42 rate=0.700 tok/s=247.6
+[2026-12-05 05:11:03] n2   qa_factual         pred= 192 draft= 173 acc= 103 rate=0.595 tok/s=229.5
+[2026-12-05 05:11:03] n2   translation        pred= 192 draft= 181 acc= 100 rate=0.552 tok/s=224.1
+[2026-12-05 05:11:03] n2   creative_short     pred= 192 draft= 214 acc=  83 rate=0.388 tok/s=188.2
+[2026-12-05 05:11:03] n2   stepwise_math      pred= 192 draft= 169 acc= 106 rate=0.627 tok/s=237.7
+[2026-12-05 05:11:03] n2   long_code_review   pred= 192 draft= 187 acc=  96 rate=0.513 tok/s=210.4
+[2026-12-05 05:11:03] n2 
+[2026-12-05 05:11:03] n2 Aggregate: {
+[2026-12-05 05:11:03] n2   "n_requests": 9,
+[2026-12-05 05:11:03] n2   "total_predicted": 1609,
+[2026-12-05 05:11:03] n2   "total_draft": 1554,
+[2026-12-05 05:11:03] n2   "total_draft_accepted": 815,
+[2026-12-05 05:11:03] n2   "aggregate_accept_rate": 0.5245,
+[2026-12-05 05:11:03] n2   "wall_s_total": 8.8
+[2026-12-05 05:11:03] n2 }
+[2026-12-05 05:11:03] n2 Wrote $MODELS_DIR/qwen4/results/nmax_bench_n2.json
+[2026-12-05 05:11:04] NMAX BENCH DONE

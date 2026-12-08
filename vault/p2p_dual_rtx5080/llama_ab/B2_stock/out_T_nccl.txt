@@ -1,0 +1,6 @@
+Explain in three sentences how PCIe peer-to-peer writes differ from reads.
+
+PCIe peer-to-peer writes are initiated by the source device sending a posted write request directly to the target device, which does not require an explicit completion response from the target. In contrast, peer-to-peer reads involve the source device sending a non-posted read request, requiring the target device to send a completion message with the requested data back to the source. This difference in completion handling makes reads more complex and potentially slower than writes in peer-to-peer transactions.
+
+Explain
+

@@ -1,0 +1,1552 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 26K of event 'cpu_atom/cycles/P'
+# Event count (approx.): 107569628155
+#
+# Overhead  Command       Shared Object          Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+# ........  ............  .....................  ..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    10.65%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+            |          
+             --10.64%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+                       |          
+                       |--3.64%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+                       |          |          
+                       |           --2.25%--0
+                       |          
+                       |--3.21%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+                       |          ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+                       |          |          
+                       |          |--2.28%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+                       |          |          |          
+                       |          |           --1.33%--0
+                       |          |          
+                       |           --0.93%--ggml_backend_meta_buffer_init_tensor_impl(ggml_backend_meta_simple_tensor_container&, ggml_tensor*) [clone .isra.0]
+                       |                     ggml_backend_meta_buffer_init_tensor(ggml_backend_buffer*, ggml_tensor*)
+                       |                     |          
+                       |                      --0.87%--0
+                       |          
+                       |--2.57%--ggml_backend_meta_buffer_init_tensor_impl(ggml_backend_meta_simple_tensor_container&, ggml_tensor*) [clone .isra.0]
+                       |          ggml_backend_meta_buffer_init_tensor(ggml_backend_buffer*, ggml_tensor*)
+                       |          |          
+                       |          |--1.60%--0
+                       |          |          
+                       |           --0.92%--0x60f98a28f4c0
+                       |                     0x60f98a2b5450
+                       |                     0x60f98a2b5480
+                       |          
+                        --1.18%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool)
+                                  |          
+                                   --0.69%--0
+
+     4.22%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+            |          
+             --4.21%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+                       |          
+                        --4.21%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+                                  |          
+                                  |--2.35%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+                                  |          |          
+                                  |           --1.42%--0
+                                  |          
+                                   --1.82%--ggml_backend_meta_buffer_init_tensor_impl(ggml_backend_meta_simple_tensor_container&, ggml_tensor*) [clone .isra.0]
+                                             ggml_backend_meta_buffer_init_tensor(ggml_backend_buffer*, ggml_tensor*)
+                                             |          
+                                              --1.75%--0
+
+     0.09%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&, bool)#1}::operator()(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&, bool) const [clone .isra.0]
+     0.07%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&)#7}::operator()(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&) const
+     0.06%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+     0.05%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&)#5}::operator()(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&) const
+     0.04%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_tensor const*, bool)
+     0.02%  llama-server  libllama.so.1.1.1      [.] llama_meta_device_get_split_state(ggml_tensor const*, void*)
+     0.01%  llama-server  libllama.so.1.1.1      [.] llama_meta_device_get_split_state(ggml_tensor const*, void*)::{lambda(ggml_backend_meta_split_axis, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)#1}::operator()(ggml_backend_meta_split_axis, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+     0.00%  llama-server  libggml-base.so.1.2.0  [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(ggml_backend_meta_split_state const&, ggml_backend_meta_split_state const&)#1}::operator()(ggml_backend_meta_split_state const&, ggml_backend_meta_split_state const&) const [clone .isra.0]
+     0.00%  llama-server  libllama.so.1.1.1      [.] llama_meta_device_get_split_state(ggml_tensor const*, void*)::{lambda(long, unsigned int, std::vector<std::pair<long, unsigned int>, std::allocator<std::pair<long, unsigned int> > > const&)#1}::operator()(long, unsigned int, std::vector<std::pair<long, unsigned int>, std::allocator<std::pair<long, unsigned int> > > const&) const
+
+
+# Samples: 3K of event 'cpu_core/cycles/P'
+# Event count (approx.): 15890059548
+#
+# Overhead  Command         Shared Object              Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# ........  ..............  .........................  ......................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+     4.88%  llama-server    libggml-base.so.1.2.0      [.] dequantize_row_iq4_nl
+            |          
+            |--4.14%--dequantize_row_iq4_nl
+            |          |          
+            |           --2.27%--ggml_graph_compute_thread.isra.0
+            |                     |          
+            |                      --2.09%--0x778bcb735b5f
+            |                                start_thread
+            |                                __GI___clone3
+            |          
+             --0.74%--0xffffffffb4c00b90
+                       |          
+                        --0.71%--dequantize_row_iq4_nl
+                                  ggml_graph_compute_thread.isra.0
+                                  0x778bcb735b5f
+                                  start_thread
+                                  __GI___clone3
+
+     4.71%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+            |          
+             --4.68%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+                       |          
+                       |--3.26%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+                       |          |          
+                       |           --2.10%--0
+                       |          
+                        --1.00%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+                                  ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+                                  |          
+                                   --0.70%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+
+     4.63%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfe80
+            |
+            ---0x778b8f6dfe82
+               |          
+               |--3.73%--0x778b8f709849
+               |          0x778b8f81c16c
+               |          cuEventSynchronize
+               |          0x778bc0214542
+               |          cudaEventSynchronize
+               |          ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+               |          ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+               |          ggml_backend_sched_graph_compute_async
+               |          |          
+               |           --3.53%--0x60f998d891a0
+               |          
+                --0.91%--0x778b8f79cdb6
+                          0x778b90c6ba58
+                          0x778b8f676a00
+                          0x778b8f858232
+                          cuStreamSynchronize
+                          0x778bc0213b23
+                          cudaStreamSynchronize
+                          |          
+                           --0.67%--ggml_backend_cuda_synchronize(ggml_backend*)
+                                     ggml_backend_meta_get_name(ggml_backend*)
+                                     0xda3f71bb8ebe9296
+
+     2.61%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+            |
+            ---ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+               ggml_backend_sched_graph_compute_async
+               |          
+                --1.89%--0x60f998d891a0
+
+     2.49%  llama-server    libc.so.6                  [.] __memcmp_avx2_movbe
+            |          
+             --2.46%--__memcmp_avx2_movbe
+                       |          
+                        --0.86%--ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+
+     2.41%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a4f
+            |
+            ---0x778b8f6a7a51
+               0x778b8f6a7d89
+               0x778b8f6fb300
+               |          
+                --2.26%--0x778b90c79ad8
+                          |          
+                           --2.19%--0x778b90c79eeb
+                                     |          
+                                      --2.12%--0x778b8f6dfe8d
+                                                |          
+                                                |--1.58%--0x778b8f709849
+                                                |          0x778b8f81c16c
+                                                |          cuEventSynchronize
+                                                |          0x778bc0214542
+                                                |          cudaEventSynchronize
+                                                |          ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+                                                |          ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+                                                |          ggml_backend_sched_graph_compute_async
+                                                |          0x60f998d891a0
+                                                |          
+                                                 --0.55%--0x778b8f79cdb6
+                                                           0x778b90c6ba58
+                                                           0x778b8f676a00
+                                                           0x778b8f858232
+                                                           cuStreamSynchronize
+                                                           0x778bc0213b23
+                                                           cudaStreamSynchronize
+
+     1.91%  llama-server    [unknown]                  [k] 0xffffffffb538dc7e
+            |
+            ---0xffffffffb538dc81
+               |          
+                --1.60%--0xffffffffb538e442
+                          0xffffffffb5401112
+                          0xffffffffb54015bc
+                          0xffffffffb5406ab1
+                          0xffffffffb5407003
+                          0xffffffffb540738e
+                          0xffffffffb501936e
+                          0xffffffffb633f4c3
+                          0xffffffffb4c00bb7
+                          dequantize_row_iq4_nl
+                          ggml_graph_compute_thread.isra.0
+                          |          
+                           --1.54%--0x778bcb735b5f
+                                     start_thread
+                                     __GI___clone3
+
+     1.87%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_buffer_simple_tensor(ggml_tensor const*, unsigned long)
+            |          
+             --1.84%--ggml_backend_meta_buffer_simple_tensor(ggml_tensor const*, unsigned long)
+
+     1.67%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_context::cuda_graph(void const*, long)
+            |
+            ---ggml_backend_cuda_context::cuda_graph(void const*, long)
+               |          
+               |--0.81%--0x60f98a16f678
+               |          
+                --0.60%--0x60f98a18eac8
+
+     1.45%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_graph_update_required(ggml_backend_cuda_context*, ggml_cgraph*)
+            |
+            ---ggml_cuda_graph_update_required(ggml_backend_cuda_context*, ggml_cgraph*)
+
+     1.32%  llama-server    libc.so.6                  [.] pthread_mutex_unlock@@GLIBC_2.2.5
+            |          
+             --1.29%--lll_mutex_unlock_optimized (inlined)
+                       __GI___pthread_mutex_unlock_usercnt (inlined)
+                       pthread_mutex_unlock@@GLIBC_2.2.5
+                       |          
+                        --0.51%--0x778b90c78d80
+
+     1.18%  llama-server    [vdso]                     [.] 0x0000000000000a06
+            |
+            ---0x778bcb7dda09
+               clock_gettime@@GLIBC_2.17
+               |          
+                --1.12%--0x778b8f7b5924
+                          0x778b8f6dfece
+                          |          
+                           --0.91%--0x778b8f709849
+                                     0x778b8f81c16c
+                                     cuEventSynchronize
+                                     0x778bc0214542
+                                     cudaEventSynchronize
+                                     ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+                                     ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+                                     ggml_backend_sched_graph_compute_async
+                                     |          
+                                      --0.85%--0x60f998d891a0
+
+     1.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000005636a7
+            |
+            ---0x778b8f9636a9
+               |          
+                --1.06%--0x778b8f8a297b
+
+     0.83%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a77
+            |
+            ---0x778b8f6a7a7b
+               0x778b8f6a7d89
+               0x778b8f6fb300
+               |          
+                --0.80%--0x778b90c79ad8
+                          0x778b90c79eeb
+                          0x778b8f6dfe8d
+                          |          
+                           --0.52%--0x778b8f709849
+                                     0x778b8f81c16c
+                                     cuEventSynchronize
+                                     0x778bc0214542
+                                     cudaEventSynchronize
+                                     ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+                                     ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+                                     ggml_backend_sched_graph_compute_async
+                                     0x60f998d891a0
+
+     0.78%  llama-server    libc.so.6                  [.] _int_free_merge_chunk
+     0.78%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b76
+            |
+            ---0x778b8f6a7b7a
+               0x778b8f6a7d89
+               0x778b8f6fb300
+               |          
+                --0.77%--0x778b90c79ad8
+                          0x778b90c79eeb
+                          0x778b8f6dfe8d
+                          |          
+                           --0.56%--0x778b8f709849
+                                     0x778b8f81c16c
+                                     cuEventSynchronize
+                                     0x778bc0214542
+                                     cudaEventSynchronize
+                                     ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+                                     ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+                                     ggml_backend_sched_graph_compute_async
+                                     |          
+                                      --0.52%--0x60f998d891a0
+
+     0.77%  llama-server    [unknown]                  [k] 0xffffffffb632cc73
+            |
+            ---0xffffffffb632cc78
+               |          
+                --0.60%--0xffffffffb632d208
+                          0xffffffffb538dc49
+                          0xffffffffb538e2f1
+                          0xffffffffb5401112
+                          0xffffffffb54015bc
+                          0xffffffffb5406ab1
+                          0xffffffffb5407003
+                          0xffffffffb540738e
+                          0xffffffffb501936e
+                          0xffffffffb633f4c3
+                          0xffffffffb4c00bb7
+                          dequantize_row_iq4_nl
+                          ggml_graph_compute_thread.isra.0
+                          0x778bcb735b5f
+                          start_thread
+                          __GI___clone3
+
+     0.73%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_graph_get_key(ggml_cgraph*)
+            |
+            ---ggml_cuda_graph_get_key(ggml_cgraph*)
+               ggml_backend_sched_graph_compute_async
+               |          
+                --0.70%--0x60f998d891a0
+
+     0.73%  llama-server    [unknown]                  [k] 0xffffffffb632cc4a
+            |
+            ---0xffffffffb632cc4e
+               |          
+                --0.53%--0xffffffffb632d208
+                          0xffffffffb538dc49
+                          0xffffffffb538e2f1
+                          0xffffffffb5401112
+                          0xffffffffb54015bc
+                          0xffffffffb5406ab1
+                          0xffffffffb5407003
+                          0xffffffffb540738e
+                          0xffffffffb501936e
+                          0xffffffffb633f4c3
+                          0xffffffffb4c00bb7
+                          dequantize_row_iq4_nl
+                          ggml_graph_compute_thread.isra.0
+                          0x778bcb735b5f
+                          start_thread
+                          __GI___clone3
+
+     0.72%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+            |          
+             --0.69%--ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda()#1}::operator()() const
+                       ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)
+
+     0.64%  llama-server    libc.so.6                  [.] unlink_chunk.isra.0
+            |
+            ---unlink_chunk.isra.0
+               |          
+                --0.61%--_int_malloc
+                          __libc_malloc2
+                          operator new(unsigned long)
+
+     0.63%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79f2
+            |
+            ---0x778b8f6a79f5
+               0x778b8f6a7d89
+               0x778b8f6fb300
+               0x778b90c79ad8
+               0x778b90c79eeb
+               0x778b8f6dfe8d
+               |          
+                --0.53%--0x778b8f709849
+                          0x778b8f81c16c
+                          cuEventSynchronize
+                          0x778bc0214542
+                          cudaEventSynchronize
+                          ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+                          ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+                          ggml_backend_sched_graph_compute_async
+
+     0.63%  llama-server    libc.so.6                  [.] pthread_mutex_lock@@GLIBC_2.2.5
+            |          
+             --0.53%--lll_mutex_lock_optimized (inlined)
+                       pthread_mutex_lock@@GLIBC_2.2.5
+
+     0.61%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a87
+            |
+            ---0x778b8f6a7b60
+               0x778b8f6a7d89
+               0x778b8f6fb300
+               0x778b90c79ad8
+               0x778b90c79eeb
+               0x778b8f6dfe8d
+               |          
+                --0.51%--0x778b8f709849
+                          0x778b8f81c16c
+                          cuEventSynchronize
+                          0x778bc0214542
+                          cudaEventSynchronize
+                          ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+                          ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)
+                          ggml_backend_sched_graph_compute_async
+
+     0.61%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2c42
+            |
+            ---0x778b8f8a2c44
+
+     0.60%  llama-server    libc.so.6                  [.] _int_malloc
+            |          
+             --0.57%--_int_malloc
+                       |          
+                        --0.51%--__libc_malloc2
+                                  operator new(unsigned long)
+
+     0.59%  llama-server    libllama.so.1.1.1          [.] std::_Hashtable<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > >, std::pair<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const, int>, std::allocator<std::pair<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const, int> >, std::__detail::_Select1st, std::equal_to<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > >, llama_vocab::impl::pair_hash, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node(unsigned long, std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const&, unsigned long) const [clone .isra.0]
+            |
+            ---std::_Hashtable<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > >, std::pair<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const, int>, std::allocator<std::pair<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const, int> >, std::__detail::_Select1st, std::equal_to<std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > >, llama_vocab::impl::pair_hash, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<true, false, true> >::_M_find_before_node(unsigned long, std::pair<std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> > > const&, unsigned long) const [clone .isra.0]
+
+     0.55%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a3b
+            |
+            ---0x778b8f6a7a44
+               0x778b8f6a7d89
+               0x778b8f6fb300
+               0x778b90c79ad8
+               0x778b90c79eeb
+               0x778b8f6dfe8d
+
+     0.55%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*)
+     0.54%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032abcf
+            |
+            ---0x778b8f72abd3
+               0x778b8f73327b
+               0x778b8f8796f6
+               cuGraphLaunch
+               0x778bc0223a2b
+               cudaGraphLaunch
+               |          
+                --0.51%--ggml_backend_cuda_graph_compute(ggml_backend*, ggml_cgraph*)
+                          0
+                          0
+
+     0.52%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a03
+            |
+            ---0x778b8f6a7a0c
+               0x778b8f6a7d89
+               0x778b8f6fb300
+
+     0.50%  llama-server    libggml-base.so.1.2.0      [.] ggml_can_fuse_subgraph_ext
+     0.49%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a37
+     0.48%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032c825
+     0.46%  llama-server    libggml-base.so.1.2.0      [.] ggml_is_empty
+     0.45%  llama-server    libc.so.6                  [.] malloc
+     0.45%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002aef3f
+     0.43%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a18
+     0.41%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a44
+     0.39%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047988c
+     0.39%  llama-server    libggml-base.so.1.2.0      [.] ggml_gallocr_alloc_graph
+     0.38%  llama-server    libc.so.6                  [.] cfree@GLIBC_2.2.5
+     0.38%  llama-server    libcuda.so.620.70.10       [.] 0x000000000056369f
+     0.37%  llama-server    libggml-base.so.1.2.0      [.] ggml_gallocr_reserve_n_impl
+     0.37%  llama-server    libc.so.6                  [.] __memmove_avx_unaligned_erms
+     0.36%  llama-server    libc.so.6                  [.] pthread_rwlock_rdlock@GLIBC_2.2.5
+     0.36%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a294d
+     0.36%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a09aa
+     0.36%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b7d
+     0.35%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a1f
+     0.34%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::prepare(std::vector<llama_ubatch, std::allocator<llama_ubatch> > const&)
+     0.33%  llama-server    libllama.so.1.1.1          [.] llama_batch_allocr::clear()
+     0.33%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b3f15
+     0.33%  llama-server    libc.so.6                  [.] pthread_rwlock_unlock@@GLIBC_2.34
+     0.32%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::seq_rm(int, int, int) [clone .part.0]
+     0.31%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387f49
+     0.29%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a4f3
+     0.29%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018a9373
+     0.29%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_graph_set_enabled(ggml_backend_cuda_context*, void const*)
+     0.29%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a51
+     0.29%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032cbd2
+     0.28%  llama-server    libllama.so.1.1.1          [.] std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::_M_insert_unique<unsigned int const&>(unsigned int const&) [clone .isra.0]
+     0.28%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000330732
+     0.28%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a5d
+     0.27%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_split_graph
+     0.27%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002d225c
+     0.26%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a68
+     0.25%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_event_record(ggml_backend*, ggml_backend_event*)
+     0.25%  llama-server    libggml-base.so.1.2.0      [.] std::_Rb_tree<std::pair<ggml_tensor const*, bool>, std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> >, std::_Select1st<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >, std::less<std::pair<ggml_tensor const*, bool> >, std::allocator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > > >::_M_erase(std::_Rb_tree_node<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >*) [clone .isra.0]
+     0.24%  llama-server    libllama.so.1.1.1          [.] llama_vocab::text_to_token(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) const
+     0.24%  llama-server    libc.so.6                  [.] clock_gettime@@GLIBC_2.17
+     0.23%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfe88
+     0.23%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000472e5d
+     0.23%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_graph_compute_async
+     0.23%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_mmq_get_config_ampere(ggml_type, int, bool)
+     0.23%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032cbb2
+     0.23%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_buffer_init_tensor_impl(ggml_backend_meta_simple_tensor_container&, ggml_tensor*) [clone .isra.0]
+     0.22%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0f7b
+     0.22%  llama-server    libggml-base.so.1.2.0      [.] ggml_nbytes
+     0.22%  llama-server    [unknown]                  [k] 0xffffffffb6351e23
+     0.22%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2de0
+     0.21%  llama-server    libc.so.6                  [.] __libc_malloc2
+     0.21%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a7b
+     0.20%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000333c38
+     0.20%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_try_fuse(ggml_backend_cuda_context*, ggml_cgraph*, int)
+     0.20%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032ac26
+     0.20%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032cace
+     0.19%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018a9400
+     0.19%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx::kpool_layout_update()
+     0.19%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_can_fuse(ggml_cgraph const*, int, std::initializer_list<ggml_op>, std::initializer_list<ggml_unary_op>)
+     0.19%  llama-server    [unknown]                  [k] 0xffffffffb54069cb
+     0.19%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a5a
+     0.19%  llama-server    libc.so.6                  [.] __memmove_sse2_unaligned_erms
+     0.18%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004b0993
+     0.17%  llama-server    libggml-base.so.1.2.0      [.] std::_Rb_tree<ggml_tensor const*, std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > >, std::_Select1st<std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > > >, std::less<ggml_tensor const*>, std::allocator<std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > > > >::_M_erase(std::_Rb_tree_node<std::pair<ggml_tensor const* const, std::vector<ggml_tensor*, std::allocator<ggml_tensor*> > > >*) [clone .isra.0]
+     0.17%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_ar_allreduce(ggml_cuda_ar_pipeline*, ggml_backend**, ggml_tensor**)
+     0.17%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9af8
+     0.16%  llama-server    libc.so.6                  [.] __strncmp_avx2
+     0.16%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004790ed
+     0.16%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_kernel_can_use_pdl(void const*)
+     0.16%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_buffer_context::get_simple_tensor_container(ggml_tensor const*) [clone .part.0]
+     0.16%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031e86c
+     0.16%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b8d
+     0.16%  llama-server    libc.so.6                  [.] _int_free_chunk
+     0.15%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000333a80
+     0.14%  llama-server    [unknown]                  [k] 0xffffffffb4fb5c71
+     0.13%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::apply_ubatch(llama_kv_cache::slot_info const&, llama_ubatch const&) [clone .part.0]
+     0.13%  llama-server    [unknown]                  [k] 0xffffffffb541018b
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79f9
+     0.13%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_buffer_is_meta
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003f5d80
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879be3
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a00
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879c2b
+     0.13%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_graph_compute_impl(ggml_backend*, ggml_cgraph*)::{lambda(int)#1}::operator()(int) const
+     0.13%  llama-server    libggml-base.so.1.2.0      [.] ggml_nelements
+     0.13%  llama-server    libllama.so.1.1.1          [.] llm_graph_input_mem_hybrid::can_reuse(llm_graph_params const&)
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000323a25
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b5949
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387da9
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb2f5
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879bab
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b5932
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387f59
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79c7
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b01e2
+     0.13%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000290be9
+     0.12%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000323f30
+     0.12%  llama-server    libllama.so.1.1.1          [.] llama_batch_allocr::init(llama_batch_ext const&, llama_vocab const&, bool)
+     0.11%  llama-server    libc.so.6                  [.] __memset_avx2_unaligned_erms
+     0.11%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_backend_id_from_cur(ggml_backend_sched*, ggml_tensor*)
+     0.11%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_device_supports_op(ggml_backend_device*, ggml_tensor const*)
+     0.11%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx_context::kpool_build_state(llama_ubatch const&)
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27ad
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879dbc
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879c54
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003323a7
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9c18
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27a6
+     0.10%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*, ggml_backend_sched_input_batch*)
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039685b
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7d98
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000308f6e
+     0.10%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::seq_pos_max(int) const
+     0.10%  llama-server    libggml-base.so.1.2.0      [.] ggml_visit_parents_graph
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047bc39
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000294873
+     0.10%  llama-server    [vdso]                     [.] 0x0000000000000a42
+     0.10%  llama-server    libggml-base.so.1.2.0      [.] ggml_gallocr_allocate_node
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27cc
+     0.10%  llama-server    libllama.so.1.1.1          [.] llama_context::get_logits_candidates_ith(int, int const**, float const**, int*)
+     0.10%  llama-server    libstdc++.so.6.0.35        [.] std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)
+     0.10%  llama-server    [unknown]                  [k] 0xffffffffb53efe37
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879bb4
+     0.10%  llama-server    libggml-base.so.1.2.0      [.] ggml_new_tensor
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032cc63
+     0.10%  llama-server    [vdso]                     [.] 0x0000000000000a2d
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a27
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032c65e
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032cc51
+     0.10%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002aaa1
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfec9
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb3db
+     0.10%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a64
+     0.10%  llama-server    [unknown]                  [k] 0xffffffffb4c01268
+     0.10%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_event_wait(ggml_backend*, ggml_backend_event*)
+     0.09%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002481f1
+     0.09%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a60
+     0.09%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039ba70
+     0.09%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_set_device(int)
+     0.09%  llama-server    [unknown]                  [k] 0xffffffffb51e5c32
+     0.09%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27eb
+     0.08%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b46
+     0.07%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000045b50
+     0.07%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_get_tensor_backend
+     0.07%  llama-server    libcuda.so.620.70.10       [.] pthread_mutex_lock@plt
+     0.07%  llama-server    libcudart.so.13.5.37       [.] pthread_once@plt
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004b0972
+     0.07%  llama-server    [unknown]                  [k] 0xffffffffb514aa46
+     0.07%  llama-server    [vdso]                     [.] 0x0000000000000a93
+     0.07%  llama-server    [vdso]                     [.] 0x00000000000009f9
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb357
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a48
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b5916
+     0.07%  llama-server    libllama.so.1.1.1          [.] llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&)
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2931
+     0.07%  llama-server    libllama.so.1.1.1          [.] std::_Rb_tree<std::pair<int, unsigned int>, std::pair<int, unsigned int>, std::_Identity<std::pair<int, unsigned int> >, std::less<std::pair<int, unsigned int> >, std::allocator<std::pair<int, unsigned int> > >::_M_erase(std::_Rb_tree_node<std::pair<int, unsigned int> >*) [clone .isra.0]
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879ada
+     0.07%  llama-server    [unknown]                  [k] 0xffffffffb515e1b5
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b595a
+     0.07%  llama-server    libllama.so.1.1.1          [.] llama_batch_allocr::ubatch_add(std::vector<int, std::allocator<int> > const&, unsigned int, bool)
+     0.07%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_mul_mat(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor*)
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x000000000046e82c
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000295310
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335b3f
+     0.07%  llama-server    [unknown]                  [k] 0xffffffffb5391ade
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x000000000030c185
+     0.07%  llama-server    libllama-server-impl.so    [.] server_context_impl::process_token(completion_token_output&, server_slot&)
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879ac6
+     0.07%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_op_soft_max(ggml_backend_cuda_context&, ggml_tensor*)
+     0.07%  llama-server    [vdso]                     [.] 0x00000000000009e3
+     0.07%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(llama_memory_hybrid_idx*, llama_context*, bool)
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003657cc
+     0.07%  llama-server    libllama.so.1.1.1          [.] llama_context::decode(llama_batch_ext const&)
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a15
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002adcf0
+     0.07%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_mul_mat_id_needs_sync(ggml_tensor const*, int)
+     0.07%  llama-server    libggml-cuda.so.1.2.0      [.] void ggml_cuda_kernel_launch<void (*)(__nv_bfloat16 const*, float const*, int const*, ggml_cuda_mm_fusion_args_device, float*, int, uint3, int, int, int, uint3, int, int, int, uint3, int, int, int, int), __nv_bfloat16 const*&, float const*&, int const*&, ggml_cuda_mm_fusion_args_device const&, float*&, long const&, uint3 const&, long const&, long const&, long const&, uint3 const&, int const&, int const&, int const&, uint3 const&, int const&, int const&, int const&, int const&>(void (*)(__nv_bfloat16 const*, float const*, int const*, ggml_cuda_mm_fusion_args_device, float*, int, uint3, int, int, int, uint3, int, int, int, uint3, int, int, int, int), ggml_cuda_kernel_launch_params const&, __nv_bfloat16 const*&, float const*&, int const*&, ggml_cuda_mm_fusion_args_device const&, float*&, long const&, uint3 const&, long const&, long const&, long const&, uint3 const&, int const&, int const&, int const&, uint3 const&, int const&, int const&, int const&, int const&)
+     0.07%  llama-server    [vdso]                     [.] 0x00000000000009e9
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a590
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb35a
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a6c
+     0.07%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_should_use_mmq_few(ggml_tensor const*, ggml_tensor const*, ggml_tensor const*, ggml_tensor const*, int)
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018af112
+     0.07%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f87e
+     0.07%  llama-server    libllama.so.1.1.1          [.] llama_vocab::impl::token_to_piece(int, char*, int, int, bool) const
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b1b56
+     0.06%  llama-server    [unknown]                  [k] 0xffffffffb53ec812
+     0.06%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx_context::llama_memory_hybrid_idx_context(llama_memory_hybrid_idx*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> >, std::vector<llama_ubatch, std::allocator<llama_ubatch> >)
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002b7319
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879c62
+     0.06%  llama-server    libstdc++.so.6.0.35        [.] operator new(unsigned long)
+     0.06%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_synchronize(ggml_backend*)
+     0.06%  llama-server    libllama-common.so.1.1.1   [.] common_speculative_process(common_speculative*, common_batch const&)
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002ae89c
+     0.06%  llama-server    libllama.so.1.1.1          [.] llm_tokenizer_bpe_session::tokenize(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<int, std::allocator<int> >&)
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b5959
+     0.06%  llama-server    [vdso]                     [.] 0x0000000000000a3b
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a21
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000284d38
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879bfc
+     0.06%  llama-server    libllama.so.1.1.1          [.] std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocator<unsigned int> >::erase(unsigned int const&) [clone .isra.0]
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7ce6
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x000000000030beae
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335b97
+     0.06%  llama-server    [vdso]                     [.] 0x00000000000009d9
+     0.06%  llama-server    libggml-base.so.1.2.0      [.] ggml_threadpool_params_default
+     0.06%  llama-server    [unknown]                  [k] 0xffffffffb50acc6c
+     0.06%  llama-server    libc.so.6                  [.] pthread_once@GLIBC_2.2.5
+     0.06%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::set_input_k_idxs(ggml_tensor*, llama_ubatch const*, llama_kv_cache::slot_info const&) const
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879a35
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000563693
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b45
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003758a0
+     0.06%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_graph_compute_thread.isra.0
+     0.06%  llama-server    llama-server               [.] sha256_transform
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a29a1
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032ac30
+     0.06%  llama-server    [vdso]                     [.] 0x0000000000000a7f
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000347cb0
+     0.06%  llama-server    libllama-common.so.1.1.1   [.] llama_get_model@plt
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79cd
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a80
+     0.06%  llama-server    libggml-base.so.1.2.0      [.] ggml_new_tensor_impl.constprop.2
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a501
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a73
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879c10
+     0.06%  llama-server    libllama.so.1.1.1          [.] std::vector<unsigned int, std::allocator<unsigned int> >::_M_fill_append(unsigned long, unsigned int const&)@plt
+     0.06%  llama-server    ld-linux-x86-64.so.2       [.] __tls_get_addr
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002477fa
+     0.06%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_mul_mat_q(ggml_backend_cuda_context&, ggml_tensor const*, ggml_tensor const*, ggml_tensor const*, ggml_tensor*, ggml_cuda_mm_fusion_args_host const*)
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a281e
+     0.06%  llama-server    libggml-base.so.1.2.0      [.] ggml_blck_size
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb2fb
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003239a1
+     0.06%  llama-server    libcuda.so.620.70.10       [.] pthread_rwlock_rdlock@plt
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x000000000036f88e
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039ce35
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb2ae
+     0.06%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_critical_section_start@plt
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000291303
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003306c2
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27ee
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b592e
+     0.06%  llama-server    libcudart.so.13.5.37       [.] pthread_rwlock_rdlock@plt
+     0.06%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2921
+     0.06%  llama-server    libcudart.so.13.5.37       [.] 0x00000000000125b2
+     0.05%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002ada90
+     0.05%  llama-server    [unknown]                  [k] 0xffffffffb538dc90
+     0.05%  llama-server    [unknown]                  [k] 0xffffffffb4f47a84
+     0.05%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004e9280
+     0.05%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a0c
+     0.05%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_compute_forward_get_rows
+     0.05%  llama-server    [unknown]                  [k] 0xffffffffb536af79
+     0.05%  llama-server    [unknown]                  [k] 0xffffffffb500b4db
+     0.05%  llama-server    [unknown]                  [k] 0xffffffffb50f2a4f
+     0.05%  llama-server    [unknown]                  [k] 0xffffffffb545477f
+     0.05%  llama-server    libgomp.so.1.0.0           [.] omp_get_thread_num
+     0.04%  llama-server    libggml-cpu.so.1.2.0       [.] ggml::cpu::repack::extra_buffer_type::get_tensor_traits(ggml_tensor const*)
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb633aa8e
+     0.04%  llama-server    libllama.so.1.1.1          [.] unicode_cpt_flags_from_cpt(unsigned int)
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb6336ce2
+     0.04%  llama-server    libllama-server-impl.so    [.] server_task::server_task(server_task&&)
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb4f479b2
+     0.04%  llama-server    [vdso]                     [.] 0x0000000000000a1e
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb54c60c9
+     0.04%  llama-server    libllama-server-impl.so    [.] server_context_impl::process_single_task(server_task&&, bool)
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffc1f5ea6d
+     0.04%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002924d0
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb53f4318
+     0.04%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000318b5f
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb6351e15
+     0.04%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_synchronize
+     0.04%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018a647b
+     0.04%  llama-server    libllama-server-impl.so    [.] void std::vector<unsigned long, std::allocator<unsigned long> >::_M_realloc_append<unsigned long const&>(unsigned long const&)
+     0.04%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_graph_compute._omp_fn.0
+     0.04%  llama-server    libllama.so.1.1.1          [.] llm_graph_input_pos::set_input(llama_ubatch const*)
+     0.04%  llama-server    libllama.so.1.1.1          [.] llm_graph_result::can_reuse(llm_graph_params const&)
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb543574a
+     0.04%  llama-server    [unknown]                  [k] 0xffffffffb63227eb
+     0.04%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7da0
+     0.04%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_is_numa
+     0.04%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9b04
+     0.04%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047913d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f8bb
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000001e9888
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb543d9bd
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_context::tns_topk_launch(ggml_backend*, ggml_tensor*, long, long)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5440f5d
+     0.03%  llama-server    libcudart.so.13.5.37       [.] cudaSetDevice
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002aef08
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50e108b
+     0.03%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_graph_plan
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb515e437
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50bb94b
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] llama_get_sampled_token_ith@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000323740
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003642fe
+     0.03%  llama-server    libc.so.6                  [.] __strchrnul_ifunc@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50bae6a
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_nbytes@plt
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] llama_get_sampled_candidates_ith@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b3d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2ed9
+     0.03%  llama-server    libllama-server-impl.so    [.] std::vector<int, std::allocator<int> >::_M_default_append(unsigned long)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000033376c
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid::get_mem_recr() const@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187a3cf
+     0.03%  llama-server    libllama-server-impl.so    [.] server_tokens::push_back(int)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000001e998b
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187ab20
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_vocab::n_tokens() const
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000030c151
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000022229a
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a4dc0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0ac4
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] std::pair<dim3, dim3> calc_launch_params<(ggml_type)8>(int, int, int, int, int, mmvq_parameter_table_id, bool, bool)
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_set_output
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7cfd
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7cef
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f8c8
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387dad
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0ae3
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfac0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9b32
+     0.03%  llama-server    libllama.so.1.1.1          [.] ggml_element_size@plt
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018751f6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028dfad
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2989
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5423d85
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000376cd6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000186f4c7
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] common_batch::clear()@plt
+     0.03%  llama-server    libllama.so.1.1.1          [.] llm_graph_input_out_ids::can_reuse(llm_graph_params const&)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfec2
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003a9e88
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffc1e3b4cc
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::seq_pos_min(int) const
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffc1f8dc0f
+     0.03%  llama-server    libllama.so.1.1.1          [.] ggml_get_rows@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879ad3
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::get_has_shift() const
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_is_meta@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003a9da1
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000515a40
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] memset@plt
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004dfa7
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb54c4c18
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039a44f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000282703
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a3128
+     0.03%  llama-server    libcudart.so.13.5.37       [.] cudaGetLastError
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50adc32
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_new_tensor_impl.constprop.0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a4ef
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9b0c
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50cd638
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000283550
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb2d6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a52d4
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028e032
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000563680
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb53fd0ac
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003a0e6c
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] void scale_f32_cuda<float>(float const*, float*, float, float, ggml_tensor const*, ggml_tensor const*, CUstream_st*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002953a5
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387f3a
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_fattn_mma_get_config_ampere(int, int, int) [clone .part.0]
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5437636
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a234a
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000294f93
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5436f35
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003678ad
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000045258
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000291ec8
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_buffer_get_base(ggml_backend_buffer*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000276b50
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a530
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] 0x000000000382b1c9
+     0.03%  llama-server    libllama-server-impl.so    [.] server_context_impl::update_slots()
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] std::_Rb_tree_iterator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > > std::_Rb_tree<std::pair<ggml_tensor const*, bool>, std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> >, std::_Select1st<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >, std::less<std::pair<ggml_tensor const*, bool> >, std::allocator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<std::pair<ggml_tensor const*, bool> const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<std::pair<ggml_tensor const*, bool> const, std::pair<ggml_backend_meta_split_state, char [328]> > >, std::piecewise_construct_t const&, std::tuple<std::pair<ggml_tensor const*, bool> const&>&&, std::tuple<>&&) [clone .isra.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002912ff
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001875ae7
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50bae44
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] cudaGetLastError@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b617f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000336260
+     0.03%  llama-server    libcuda.so.620.70.10       [.] cuLaunchKernel
+     0.03%  llama-server    libcublas.so.13.10.0.20    [.] 0x00000000001b80c0
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_new_tensor_impl.constprop.1
+     0.03%  llama-server    libcublas.so.13.10.0.20    [.] 0x00000000002e363d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000248205
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_op_unary_mul(ggml_backend_cuda_context&, ggml_tensor*, ggml_tensor*)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb53668c7
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79b6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018754b8
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_model_qwen4exp::graph::build_layer_attn_linear(llm_graph_input_rs*, ggml_tensor*, int)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffc18e970b
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002d2242
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb6307df4
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_mmq_get_config_blackwell(ggml_type, int, bool)
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] void ggml_cuda_flash_attn_ext_mma_f16_case<256, 256, 8, 8, (ggml_type)1, (ggml_type)1>(ggml_backend_cuda_context&, ggml_tensor*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003758ac
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a4bf0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2919
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028dfe1
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::slot_info* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<llama_kv_cache::slot_info const*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> > >, __gnu_cxx::__normal_iterator<llama_kv_cache::slot_info const*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> > >, llama_kv_cache::slot_info*>(__gnu_cxx::__normal_iterator<llama_kv_cache::slot_info const*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> > >, __gnu_cxx::__normal_iterator<llama_kv_cache::slot_info const*, std::vector<llama_kv_cache::slot_info, std::allocator<llama_kv_cache::slot_info> > >, llama_kv_cache::slot_info*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879de5
+     0.03%  llama-server    libllama.so.1.1.1          [.] std::_Rb_tree_increment(std::_Rb_tree_node_base*)@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50be8fa
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb633fb3e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335571
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a54
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb54c3540
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000396b48
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb54616bc
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb545e2f5
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5462079
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a4f9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfea7
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000323ce0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003095af
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2fa1
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_get_split_state(ggml_backend_meta_simple_tensor_container&, ggml_tensor const*, bool)::{lambda(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&, bool)#1}::operator()(std::vector<ggml_backend_meta_split_state, std::allocator<ggml_backend_meta_split_state> > const&, bool) const [clone .isra.0]
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] void ggml_cuda_kernel_launch<void (*)(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, mrope_sections, bool, long const*, int, bool), float const*&, float*&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const*&, float const&, float const&, float const&, rope_corr_dims const&, float const&, float const*&, mrope_sections const&, bool const&, long const*&, int const&, bool const&>(void (*)(float const*, float*, int, int, int, int, int, int, int, int, int, int, int, int const*, float, float, float, rope_corr_dims, float, float const*, mrope_sections, bool, long const*, int, bool), ggml_cuda_kernel_launch_params const&, float const*&, float*&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const&, int const*&, float const&, float const&, float const&, rope_corr_dims const&, float const&, float const*&, mrope_sections const&, bool const&, long const*&, int const&, bool const&) [clone .constprop.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335ffb
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335bb8
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5436abe
+     0.03%  llama-server    [vdso]                     [.] 0x0000000000000a57
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004a3f6
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002a9e5
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79a6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000472a0a
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb519214a
+     0.03%  llama-server    libllama.so.1.1.1          [.] std::vector<unsigned int, std::allocator<unsigned int> >* std::__do_uninit_copy<__gnu_cxx::__normal_iterator<std::vector<unsigned int, std::allocator<unsigned int> > const*, std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > > >, __gnu_cxx::__normal_iterator<std::vector<unsigned int, std::allocator<unsigned int> > const*, std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > > >, std::vector<unsigned int, std::allocator<unsigned int> >*>(__gnu_cxx::__normal_iterator<std::vector<unsigned int, std::allocator<unsigned int> > const*, std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > > >, __gnu_cxx::__normal_iterator<std::vector<unsigned int, std::allocator<unsigned int> > const*, std::vector<std::vector<unsigned int, std::allocator<unsigned
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000290db1
+     0.03%  llama-server    libllama-server-impl.so    [.] server_context_impl::iterate(std::vector<server_slot, std::allocator<server_slot> >&, std::function<void (server_slot&)>)
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x00000000000497b3
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_op_add(ggml_backend_cuda_context&, ggml_tensor*)
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx_context::set_input_kpool(ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, ggml_tensor*, llama_ubatch const*, ggml_tensor*) const
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid::seq_pos_max(int) const
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335217
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b2e93
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000336b3f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9b14
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_context::next()
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000364f9d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a4166
+     0.03%  llama-server    libcuda.so.620.70.10       [.] pthread_getspecific@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335618
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_recurrent_context::next()
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9b87
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000036eac9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b3f79
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002af30
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0049
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a295c
+     0.03%  llama-server    libllama-server-impl.so    [.] common_params_sampling::common_params_sampling(common_params_sampling const&)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000186b9f6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028dfce
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000336ba7
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a86bf
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a4bc6
+     0.03%  llama-server    libmtmd.so.1.1.1           [.] operator new(unsigned long)@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5438cda
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] llama_synchronize@plt
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_graph_next_uid
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_buffer_init_tensor
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000364df0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000458864
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5436886
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] void ggml_cuda_op_rope_impl<true>(ggml_backend_cuda_context&, ggml_tensor*, ggml_tensor const*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002b7270
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] cublasLtSSSMatmulAlgoGetHeuristicForStream
+     0.03%  llama-server    libcudart.so.13.5.37       [.] cudaGraphLaunch
+     0.03%  llama-server    libllama-server-impl.so    [.] server_context_impl::decode(int&, int)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b21fa
+     0.03%  llama-server    libc.so.6                  [.] __vsnprintf_internal
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb513d7ae
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5366935
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_context::lane_switch(int)@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb633c0a9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a4c4c
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_op_set_rows(ggml_backend_cuda_context&, ggml_tensor*)
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_nbytes@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb51799dd
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_time_us
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9a20
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a246e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187cb53
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_q8_dedup_reset(ggml_backend_cuda_context*)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50bd89d
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] 0x0000000003c529c8
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50df50c
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb634156b
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] 0x00000000070fb93b
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfeb5
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001878d0e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9a60
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879b94
+     0.03%  llama-server    [vdso]                     [.] 0x0000000000000a87
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_type_size
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] 0x00000000018dd8bc
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000375315
+     0.03%  llama-server    libc.so.6                  [.] __strchrnul_avx2
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028df3e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000309571
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_context::memory_update(bool)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047a266
+     0.03%  llama-server    [vdso]                     [.] 0x0000000000000a0f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004b0ae7
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047389b
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000293575
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018760c4
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b0c20
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003bb7f0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047319c
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_comm_try_allreduce_internal(ggml_backend_cuda_comm_context*, ggml_tensor**)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b1b3b
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_fattn_mma_f16_fused_q_applies(int, ggml_tensor const*)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb58229c0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000036e4b5
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000045b1d
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5366725
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000029ea5f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000365b8e
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_recurrent_context::llama_memory_recurrent_context(llama_memory_status)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50c297f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2f1e
+     0.03%  llama-server    libllama-server-impl.so    [.] std::condition_variable::notify_one()@plt
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002a7f0
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb517cad8
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387f74
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a579
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879cf8
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000248170
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb517c559
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_copy_tensor_n(int, cudaMemcpyKind, ggml_tensor const* const*, void const* const*, unsigned long const*, unsigned long const*, unsigned long)
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002aabc
+     0.03%  llama-server    libllama.so.1.1.1          [.] operator new(unsigned long)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000472e68
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a30f6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039a83f
+     0.03%  llama-server    libcublas.so.13.10.0.20    [.] 0x000000000021073d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2827
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002d22e1
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000295e50
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::get_prev_tokens(llama_ubatch const&, unsigned int, std::vector<int, std::allocator<int> >&) const@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387dbe
+     0.03%  llama-server    libllama-server-impl.so    [.] server_tokens::pos_next(long) const
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_context::synchronize()
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004fe5d
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5178bcd
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002aef48
+     0.03%  llama-server    libllama-server-impl.so    [.] task_params::task_params()
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2d3e
+     0.03%  llama-server    [vdso]                     [.] 0x0000000000000bd8
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003103a0
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_set_tensor_n(int, ggml_tensor* const*, void const* const*, unsigned long const*, unsigned long const*, unsigned long)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032ca50
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000290bb0
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb508ca9b
+     0.03%  llama-server    libllama.so.1.1.1          [.] std::_Rb_tree_node_base* std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_copy<false, std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_Alloc_node>(std::_Rb_tree_node<int>*, std::_Rb_tree_node_base*, std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_Alloc_node&) [clone .isra.0]
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::find_slot(llama_ubatch const&, bool) const
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387d6f
+     0.03%  llama-server    libstdc++.so.6.0.35        [.] std::_Hash_bytes(void const*, unsigned long, unsigned long)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000055e370
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50b24bd
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_should_use_mmvf(ggml_tensor const*, ggml_type, int, int, long, bool)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003bb8b1
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001875cc0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a1f7d
+     0.03%  llama-server    libc.so.6                  [.] pthread_rwlock_wrlock@@GLIBC_2.34
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187c207
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27c9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003658c3
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000295c52
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb53f59c0
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_hash_set_reset
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000458201
+     0.03%  llama-server    libllama.so.1.1.1          [.] void std::__introsort_loop<__gnu_cxx::__normal_iterator<std::pair<float, int>*, std::vector<std::pair<float, int>, std::allocator<std::pair<float, int> > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<llama_context::get_logits_candidates_ith(int, int const**, float const**, int*)::{lambda(auto:1 const&, auto:2 const&)#1}> >(__gnu_cxx::__normal_iterator<std::pair<float, int>*, std::vector<std::pair<float, int>, std::allocator<std::pair<float, int> > > >, __gnu_cxx::__normal_iterator<std::pair<float, int>*, std::vector<std::pair<float, int>, std::allocator<std::pair<float, int> > > >, long, __gnu_cxx::__ops::_Iter_comp_iter<llama_context::get_logits_candidates_ith(int, int const**, float const**, int*)::{lambda(auto:1 const&, auto:2 const&)#1}>) [clone .isra.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2f7d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002910a0
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_n_backends@plt
+     0.03%  llama-server    [vdso]                     [.] 0x0000000000000a12
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_get_n_splits
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b0c15
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb51005e9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0d86
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79d8
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_sampler_clone
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7d84
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb51c0ee4
+     0.03%  llama-server    [vdso]                     [.] 0x00000000000009c2
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000365ad9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187d4c1
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb538e428
+     0.03%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_threadpool_pause
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002c9b08
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879c27
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::get_n_kv(llama_kv_cache::slot_info const&) const
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_batch_allocr::get_n_tokens() const@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879d91
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_vocab::impl::token_get_attr(int) const
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_context::cuda_graph(void const*, long)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0f86
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032cbd6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0bf0
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004d690
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004a406
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039ce17
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5178b77
+     0.03%  llama-server    libllama.so.1.1.1          [.] ggml_backend_meta_is_meta@plt
+     0.03%  llama-server    libllama.so.1.1.1          [.] madvise@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffc203a5f4
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_sampler_top_k_clone(llama_sampler const*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a293a
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50bd27e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002aee90
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27e0
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004d3d2
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000097072
+     0.03%  llama-server    libmtmd.so.1.1.1           [.] std::_Hashtable<int, int, std::allocator<int>, std::__detail::_Identity, std::equal_to<int>, std::hash<int>, std::__detail::_Mod_range_hashing, std::__detail::_Default_ranged_hash, std::__detail::_Prime_rehash_policy, std::__detail::_Hashtable_traits<false, true, true> >::_M_insert_unique_node(unsigned long, unsigned long, std::__detail::_Hash_node<int, false>*, unsigned long)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879cfd
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x00000000000486b7
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb51c19b1
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028e150
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb519b382
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003656a2
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_context::output_reserve(int)@plt
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] llama_sampler_clone@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50bb862
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004fe30
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0ab5
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000045a90
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000372384
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fa1d0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002b7306
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] cudaGetDevice@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb633fb57
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb543f9d8
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb6346b2c
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000247250
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018af500
+     0.03%  llama-server    ld-linux-x86-64.so.2       [.] do_lookup_x
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache_context::set_input_k_idxs(ggml_tensor*, llama_ubatch const*) const@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb3e8
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001875320
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a52ac
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb514acb6
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb507ae40
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000186f16d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039ce0e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032383a
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_buffer_init_tensor(ggml_backend_buffer*, ggml_tensor*)
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_vocab::find_bpe_rank(std::basic_string_view<char, std::char_traits<char> >, std::basic_string_view<char, std::char_traits<char> >) const
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000014542
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000246c7b
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] common_log_get_verbosity(ggml_log_level)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50b232d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000322beb
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879b98
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] common_speculative_draft(common_speculative*)
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_context::supports_state_row() const
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2ede
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5454771
+     0.03%  llama-server    libllama-server-impl.so    [.] server_queue::process_new_tasks(bool)@plt
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_buffer_set_tensor_n(ggml_backend_buffer*, ggml_tensor* const*, void const* const*, unsigned long const*, unsigned long const*, unsigned long)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187a14f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f690
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000291ed8
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb54369dd
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb630eaa8
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_synchronize
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50aae75
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000472e3f
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2bee
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002fb2a6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032c6fd
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::get_size() const
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50dba78
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000030bec9
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_are_same_stride
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a36cc
+     0.03%  llama-server    libllama.so.1.1.1          [.] can_reuse_attn_mask(llm_attn_mask const&, llama_kv_cache_context const*, llama_ubatch const&, llama_cparams const&)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfed5
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50c0edb
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000222381
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb632bc45
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879d34
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_get_plan(ggml_tensor const*, void*, unsigned long, unsigned long, unsigned long, std::vector<std::vector<ggml_backend_meta_get_piece, std::allocator<ggml_backend_meta_get_piece> >, std::allocator<std::vector<ggml_backend_meta_get_piece, std::allocator<ggml_backend_meta_get_piece> > > >&, bool)
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_info()
+     0.03%  llama-server    libstdc++.so.6.0.35        [.] std::_Rb_tree_decrement(std::_Rb_tree_node_base*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003097ec
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_buffer_init_tensor(ggml_backend_buffer*, ggml_tensor*)
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000004a3eb
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_cuda_pool_vmm::alloc(unsigned long, unsigned long*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000294982
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a70
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000332ce6
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018b1b9c
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000028e09e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000309940
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032bab0
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb6307c7c
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002418bd
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002cbbf
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002b72fb
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0e12
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb515e1fe
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000364dfc
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335749
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_top_k
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] common_log_get_verbosity_thold()
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000055d695
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003af8d1
+     0.03%  llama-server    [vdso]                     [.] __vdso_clock_gettime
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000026a642
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004b0c20
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f5c9
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002b09bc
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187dc90
+     0.03%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_backend_cpu_get_proc_address(ggml_backend_reg*, char const*)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000039ae00
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb544ef15
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7990
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb631e9b2
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long)
+     0.03%  llama-server    libllama-server-impl.so    [.] server_context_impl::post_decode(int, int)::{lambda(server_slot&)#5}::operator()(server_slot&) const
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb518c457
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] ggml_backend_cuda_get_tensor_async(ggml_backend*, ggml_tensor const*, void*, unsigned long, unsigned long)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] calloc@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002b731d
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000030c05c
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000041c090
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb509c5b0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879df4
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_get_split_state(ggml_tensor const*, bool) [clone .constprop.0]
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5100aea
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_model_get_vocab
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018753e6
+     0.03%  llama-server    libllama.so.1.1.1          [.] void std::__adjust_heap<llama_token_data*, long, llama_token_data, __gnu_cxx::__ops::_Iter_comp_iter<llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)::{lambda(llama_token_data const&, llama_token_data const&)#1}> >(llama_token_data*, long, long, llama_token_data, __gnu_cxx::__ops::_Iter_comp_iter<llama_token_data_array_partial_sort_inplace(llama_token_data_array*, int)::{lambda(llama_token_data const&, llama_token_data const&)#1}>) [clone .isra.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002af839
+     0.03%  llama-server    libllama-server-impl.so    [.] server_tokens::pos_next(long) const@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000029e8d5
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000335797
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a283f
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx_context::next()
+     0.03%  llama-server    libllama.so.1.1.1          [.] std::vector<std::vector<unsigned int, std::allocator<unsigned int> >, std::allocator<std::vector<unsigned int, std::allocator<unsigned int> > > >::_M_default_append(unsigned long)@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003a985a
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] 0x00000000018da330
+     0.03%  llama-server    libllama.so.1.1.1          [.] llama_sampler_init_greedy@plt
+     0.03%  llama-server    libc.so.6                  [.] _int_free_maybe_trim
+     0.03%  llama-server    libc.so.6                  [.] __printf_buffer
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000045264
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f8c1
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000036edd7
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_supports_buft
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_buffer_is_multi_buffer
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000030c528
+     0.03%  llama-server    libc.so.6                  [.] __printf_buffer_write
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a3e
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000472b27
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb538a735
+     0.03%  llama-server    libcublasLt.so.13.10.0.20  [.] 0x0000000003c5918b
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000047b874
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a53a
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000055ce2b
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879ee6
+     0.03%  llama-server    libllama-server-impl.so    [.] server_queue::yield_to_queue(std::function<void ()>&&)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879dcd
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018a654d
+     0.03%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002aea0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000187d480
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003f5c94
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f566
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000005636a3
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000036571a
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] std::pair<std::_Rb_tree_iterator<ggml_backend_buffer*>, bool> std::_Rb_tree<ggml_backend_buffer*, ggml_backend_buffer*, std::_Identity<ggml_backend_buffer*>, std::less<ggml_backend_buffer*>, std::allocator<ggml_backend_buffer*> >::_M_emplace_unique<ggml_backend_buffer*&>(ggml_backend_buffer*&) [clone .isra.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000031a4bc
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a0d30
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5207ca5
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003b3f1c
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003a9827
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_new_object
+     0.03%  llama-server    libllama.so.1.1.1          [.] std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_erase(std::_Rb_tree_node<int>*) [clone .isra.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000276b3b
+     0.03%  llama-server    [vdso]                     [.] 0x0000000000000a26
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a85b0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002adb16
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_are_same_shape
+     0.03%  llama-server    libmtmd.so.1.1.1           [.] memset@plt
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035e540
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_get_split_state(ggml_tensor const*, bool)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002dfda1
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb519dea4
+     0.03%  llama-server    libllama-server-impl.so    [.] std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::vector(std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&)
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032c605
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a299a
+     0.03%  llama-server    libggml-cuda.so.1.2.0      [.] void top_k_rows_cuda<__half>(ggml_backend_cuda_context&, ggml_tensor*)
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb519de50
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50de069
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb5435755
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a2c3e
+     0.03%  llama-server    libllama-server-impl.so    [.] void std::vector<int, std::allocator<int> >::_M_realloc_append<int const&>(int const&)
+     0.03%  llama-server    libllama-server-impl.so    [.] server_context_impl::pre_decode()@plt
+     0.03%  llama-server    libgomp.so.1.0.0           [.] 0x0000000000023b39
+     0.03%  llama-server    libcudart.so.13.5.37       [.] cudaLaunchKernel
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a57
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004a27e7
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50ac6c0
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a79d0
+     0.03%  llama-server    libllama-common.so.1.1.1   [.] llama_get_logits_candidates_ith@plt
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb51a2341
+     0.03%  llama-server    libggml-base.so.1.2.0      [.] void std::__introsort_loop<__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, __gnu_cxx::__ops::_Iter_less_iter>(__gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, __gnu_cxx::__normal_iterator<unsigned long*, std::vector<unsigned long, std::allocator<unsigned long> > >, long, __gnu_cxx::__ops::_Iter_less_iter) [clone .isra.0]
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879acf
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb50195cf
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb4c00b90
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb58ee6d2
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018af14f
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb538e528
+     0.03%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000387f2d
+     0.03%  llama-server    [unknown]                  [k] 0xffffffffb516274d
+     0.03%  llama-server    libllama.so.1.1.1          [.] unicode_byte_to_utf8[abi:cxx11](unsigned char)
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb632cc97
+     0.02%  llama-server    libc.so.6                  [.] __internal_syscall_cancel
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000290b10
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x00000000005636aa
+     0.02%  llama-server    libcudart.so.13.5.37       [.] 0x000000000002cbb2
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb538e3d5
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb54009ac
+     0.02%  llama-server    libllama.so.1.1.1          [.] unicode_byte_to_utf8[abi:cxx11](unsigned char)@plt
+     0.02%  llama-server    libc.so.6                  [.] getenv
+     0.02%  llama-server    libstdc++.so.6.0.35        [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_append(char const*, unsigned long)
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb53f579a
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x0000000001879b90
+     0.02%  llama-server    libllama-server-impl.so    [.] std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_M_dfs(std::__detail::_Executor<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >, std::allocator<std::__cxx11::sub_match<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >, std::__cxx11::regex_traits<char>, true>::_Match_mode, long)
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7b96
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb540089c
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb4f5e0a0
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb51a2565
+     0.02%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_sched_set_tensor_backend
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x000000000046e812
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb541e21d
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb5438cf0
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb6307e7f
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb538dc95
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb53f5792
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f918
+     0.02%  llama-server    libggml-base.so.1.2.0      [.] ggml_is_contiguous_0
+     0.02%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb50f13f5
+     0.02%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000045280
+     0.02%  llama-server    libggml-base.so.1.2.0      [.] ggml_new_graph_custom
+     0.02%  llama-server    libllama.so.1.1.1          [.] llama_memory_recurrent::find_slot(llama_ubatch const&)
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50bd220
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb519b268
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x000000000036e879
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50f2aaf
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb632cc78
+     0.02%  llama-server    libllama.so.1.1.1          [.] unicode_regex_split_custom_qwen35(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned long, std::allocator<unsigned long> > const&)
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x000000000032c56f
+     0.02%  llama-server    [vdso]                     [.] 0x0000000000000a79
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50bd62d
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x000000000055d3b0
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x00000000004c00f3
+     0.02%  llama-server    libc.so.6                  [.] __syscall_cancel_arch_end
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb53ce6a4
+     0.02%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5521110
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50bb624
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb5400843
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb538dbcc
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb535ec7d
+     0.02%  llama-server    libstdc++.so.6.0.35        [.] pthread_cond_broadcast@plt
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb538de1b
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb6347031
+     0.02%  llama-server    libc.so.6                  [.] __strlen_avx2
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x00000000018af0a8
+     0.02%  llama-server    libllama.so.1.1.1          [.] llama_memory_seq_rm
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50adbb1
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000371058
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50dba72
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb53a0adf
+     0.02%  llama-server    libllama.so.1.1.1          [.] unicode_regex_split(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > const&, bool)
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb6352168
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb59d8154
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb5400a6c
+     0.02%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002a7a4b
+     0.02%  llama-server    [unknown]                  [k] 0xffffffffb50af859
+     0.01%  llama-server    libllama.so.1.1.1          [.] llama_memory_hybrid_idx_context::get_n_kpool_new() const@plt
+     0.01%  cuda-EvtHandlr  libc.so.6                  [.] cfree@GLIBC_2.2.5
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb5147b4d
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002a7a37
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002fb2bb
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb6346a05
+     0.01%  llama-server    libggml-base.so.1.2.0      [.] clock_gettime@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb54069ce
+     0.01%  llama-server    libcudart.so.13.5.37       [.] 0x00000000000187a0
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb538e43d
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb538de61
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb632cc4e
+     0.01%  llama-server    libcuda.so.620.70.10       [.] 0x000000000045854e
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb538e560
+     0.01%  llama-server    libgomp.so.1.0.0           [.] GOMP_single_start
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x000000000038b85a
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb54c0a93
+     0.01%  llama-server    libllama-server-impl.so    [.] pthread_mutex_unlock@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb519ae26
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50de011
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb53f57bb
+     0.01%  cuda-EvtHandlr  libc.so.6                  [.] __syscall_cancel
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb5406a8e
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50a4018
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb632d1f7
+     0.01%  llama-server    libcuda.so.620.70.10       [.] 0x000000000035f68a
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb54c4c5f
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb632cc45
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5510b15
+     0.01%  llama-server    libggml-cpu.so.1.2.0       [.] ggml_get_type_traits@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb632cc82
+     0.01%  llama-server    libllama.so.1.1.1          [.] llama_sampler_chain_apply(llama_sampler*, llama_token_data_array*)
+     0.01%  llama-server    libggml-base.so.1.2.0      [.] ggml_backend_meta_n_backends
+     0.01%  llama-server    libcuda.so.620.70.10       [.] 0x0000000000376d48
+     0.01%  llama-server    libllama-common.so.1.1.1   [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::push_back(char)@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb538e3df
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb519b37f
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb513d7c0
+     0.01%  llama-server    libllama-server-impl.so    [.] server_context_impl::process_single_task(server_task&&, bool)@plt
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x000000000038b8c0
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50ac6a5
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb5406e7e
+     0.01%  llama-server    libc.so.6                  [.] __syscall_cancel
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb51a26e4
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb61357d8
+     0.01%  llama-server    libstdc++.so.6.0.35        [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50b07e5
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000004f9350
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb4f47ba4
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50acd06
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb557ac08
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50acd0d
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50c2a69
+     0.01%  llama-server    libllama-server-impl.so    [.] server_queue::process_new_tasks(bool)
+     0.01%  llama-server    libllama-server-impl.so    [.] server_task::~server_task()
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb51c192f
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb5461d40
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb53f437e
+     0.01%  llama-server    libgomp.so.1.0.0           [.] 0x0000000000026c70
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x000000000029d49b
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb4c00bb7
+     0.01%  llama-server    libllama-common.so.1.1.1   [.] nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::get()@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50db8b6
+     0.01%  llama-server    libllama.so.1.1.1          [.] llm_graph_input_pos::can_reuse(llm_graph_params const&)
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb5401098
+     0.01%  llama-server    libllama-common.so.1.1.1   [.] nlohmann::json_abi_v3_12_0::detail::lexer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void>, nlohmann::json_abi_v3_12_0::detail::iterator_input_adapter<__gnu_cxx::__normal_iterator<char const*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >::get()
+     0.01%  llama-server    libllama-server-impl.so    [.] common_params_sampling::~common_params_sampling()
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb631b8d0
+     0.01%  llama-server    libllama-common.so.1.1.1   [.] nlohmann::json_abi_v3_12_0::detail::serializer<nlohmann::json_abi_v3_12_0::basic_json<nlohmann::json_abi_v3_12_0::ordered_map, std::vector, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool, long, unsigned long, double, std::allocator, nlohmann::json_abi_v3_12_0::adl_serializer, std::vector<unsigned char, std::allocator<unsigned char> >, void> >::dump_escaped(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, bool)
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002a7a18
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5104757
+     0.01%  llama-server    libc.so.6                  [.] __pthread_mutex_cond_lock
+     0.01%  llama-server    libc.so.6                  [.] pthread_cond_broadcast@@GLIBC_2.3.2
+     0.01%  llama-server    libc.so.6                  [.] pthread_cond_wait@@GLIBC_2.3.2
+     0.01%  llama-server    libcuda.so.620.70.10       [.] 0x00000000003bade0
+     0.01%  llama-server    libllama-server-impl.so    [.] std::vector<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, std::allocator<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > > >::~vector()@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb519ca6c
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb59d7e93
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50b07b1
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb634705e
+     0.01%  llama-server    libstdc++.so.6.0.35        [.] pthread_cond_wait@plt
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50b52bc
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb633e9f7
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb50bc780
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb51a26a9
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb54fc682
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb55109db
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5512345
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb59d7e93
+     0.01%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000004b361d
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb4fb5c71
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb51c0ee4
+     0.01%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5437b3a
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb633c128
+     0.01%  llama-server    [unknown]                  [k] 0xffffffffb5362377
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50b081f
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000004b3621
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb55210f5
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002c8240
+     0.00%  llama-server    libllama-server-impl.so    [.] std::condition_variable::wait(std::unique_lock<std::mutex>&)@plt
+     0.00%  llama-server    libstdc++.so.6.0.35        [.] operator delete(void*)@plt
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb5162b23
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb541018b
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb507aeeb
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb6336c0d
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb4f47a8d
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50a44e1
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000004b37b8
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb50bb94b
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb51e5c32
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5510884
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50a6544
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb53d88fd
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002c80f4
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bc3bf
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000003fba00
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb6346a05
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50dbf88
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bc4fd
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50be8d7
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb51a234c
+     0.00%  llama-server    libllama-server-impl.so    [.] server_queue::worker_loop()
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50c3ab6
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb5100b0e
+     0.00%  llama-server    libllama-server-impl.so    [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_dispose()@plt
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb6351711
+     0.00%  cuda-EvtHandlr  libc.so.6                  [.] __syscall_cancel_arch_end
+     0.00%  cuda-EvtHandlr  libc.so.6                  [.] clock_gettime@@GLIBC_2.17
+     0.00%  cuda-EvtHandlr  libc.so.6                  [.] pthread_mutex_lock@@GLIBC_2.2.5
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] malloc@plt
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x000000000029d43b
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002a7a44
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002a7a4f
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000002c7fc0
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000003bade0
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000003bade3
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x000000000049f411
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x000000000049fc6c
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000004b37cc
+     0.00%  cuda-EvtHandlr  libcuda.so.620.70.10       [.] 0x00000000004c059c
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb50b2ba4
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb50bbd93
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb50f29e9
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb50f2b25
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb543936b
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5484cbb
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5510b3d
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb5521084
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb557abd0
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb63227eb
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffb6346b2c
+     0.00%  cuda-EvtHandlr  [unknown]                  [k] 0xffffffffc1c022ec
+     0.00%  llama-server    libc.so.6                  [.] __condvar_cancel_waiting
+     0.00%  llama-server    libcuda.so.620.70.10       [.] 0x00000000002e0697
+     0.00%  llama-server    libcudart.so.13.5.37       [.] 0x0000000000048603
+     0.00%  llama-server    libgomp.so.1.0.0           [.] 0x0000000000023b6c
+     0.00%  llama-server    libgomp.so.1.0.0           [.] 0x0000000000026cc7
+     0.00%  llama-server    libllama-common.so.1.1.1   [.] common_log_entry::print(_IO_FILE*) const@plt
+     0.00%  llama-server    libllama-server-impl.so    [.] bool httplib::detail::read_content<httplib::Request>(httplib::Stream&, httplib::Request&, unsigned long, int&, std::function<bool (unsigned long, unsigned long)>, std::function<bool (char const*, unsigned long, unsigned long, unsigned long)>, bool)
+     0.00%  llama-server    libllama-server-impl.so    [.] common_params_sampling::~common_params_sampling()@plt
+     0.00%  llama-server    libllama-server-impl.so    [.] httplib::Server::accept_loop(httplib::TaskQueue&)
+     0.00%  llama-server    libllama-server-impl.so    [.] httplib::Server::process_request(httplib::Stream&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int, bool, bool&, std::function<void (httplib::Request&)> const&, bool*)
+     0.00%  llama-server    libllama-server-impl.so    [.] std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::basic_string(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >&&)@plt
+     0.00%  llama-server    libllama-server-impl.so    [.] std::condition_variable::notify_all()@plt
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb4c001c4
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb4fba43a
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb509c5d1
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb509d3dc
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50a2065
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50aae93
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50ab09a
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50ab0ce
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50acd62
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50ace5b
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50b22ec
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50b2ba4
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50ba195
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bae71
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bafd6
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bb556
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bc628
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bcbbb
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50be523
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50dba68
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50f2a1d
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50f2ad7
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb5100917
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb510098b
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb5147b64
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb517ca40
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb519c30a
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb519cb40
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb519cb54
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb519cbc6
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb519def9
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb519e5f0
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb51a15a5
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb51a1d58
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb51a269b
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb51e262b
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb51e5a93
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb5207c84
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb536b0bf
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb536d68c
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb53f42ef
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb544efa4
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb54547a1
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb54c053d
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb54c0ac3
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb58ee77c
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb59d815c
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb5ffe172
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb631b918
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb6336bc0
+     0.00%  llama-server    libcuda.so.620.70.10       [.] free@plt
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50baca5
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb55109db
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb631f053
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bc504
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb635216a
+     0.00%  llama-server    [unknown]                  [k] 0xffffffffb50bad21
+     0.00%  llama-server    libllama.so.1.1.1          [.] llama_kv_cache::get_has_shift() const@plt
+     0.00%  llama-server    libgomp.so.1.0.0           [.] GOMP_barrier
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
+DONE

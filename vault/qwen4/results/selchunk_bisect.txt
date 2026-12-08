@@ -1,0 +1,16 @@
+records 751 751
+  DIFF linear_attn_out-16 rec 1 shape (2048, 256, 1, 1): 513769/524288 values differ, max abs 1.891e-03, max rel 8.998e+01, rms 5.448e-02
+  DIFF linear_attn_out-16 rec 2 shape (2048, 256, 1, 1): 523779/524288 values differ, max abs 3.096e-03, max rel 1.340e+02, rms 5.993e-02
+  DIFF linear_attn_out-17 rec 1 shape (2048, 256, 1, 1): 519987/524288 values differ, max abs 2.286e-02, max rel 1.979e+03, rms 4.435e-02
+  DIFF linear_attn_out-17 rec 2 shape (2048, 256, 1, 1): 524285/524288 values differ, max abs 2.531e-02, max rel 1.972e+03, rms 4.510e-02
+  DIFF linear_attn_out-18 rec 1 shape (2048, 256, 1, 1): 520191/524288 values differ, max abs 3.868e-02, max rel 4.732e+03, rms 6.944e-02
+  DIFF linear_attn_out-18 rec 2 shape (2048, 256, 1, 1): 524288/524288 values differ, max abs 4.108e-02, max rel 4.769e+03, rms 7.090e-02
+  DIFF linear_attn_out-20 rec 1 shape (2048, 256, 1, 1): 520192/524288 values differ, max abs 7.494e-02, max rel 1.158e+04, rms 8.149e-02
+  DIFF linear_attn_out-20 rec 2 shape (2048, 256, 1, 1): 524288/524288 values differ, max abs 7.947e-02, max rel 5.664e+03, rms 8.693e-02
+  DIFF linear_attn_out-21 rec 1 shape (2048, 256, 1, 1): 520192/524288 values differ, max abs 5.506e-02, max rel 4.327e+04, rms 5.706e-02
+  DIFF linear_attn_out-21 rec 2 shape (2048, 256, 1, 1): 524288/524288 values differ, max abs 5.777e-02, max rel 4.448e+03, rms 6.067e-02
+  DIFF linear_attn_out-22 rec 1 shape (2048, 256, 1, 1): 520191/524288 values differ, max abs 7.393e-02, max rel 1.213e+04, rms 1.033e-01
+  DIFF linear_attn_out-22 rec 2 shape (2048, 256, 1, 1): 524288/524288 values differ, max abs 5.148e-02, max rel 1.897e+06, rms 1.073e-01
+  DIFF linear_attn_out-24 rec 1 shape (2048, 256, 1, 1): 520192/524288 values differ, max abs 3.901e-01, max rel 9.090e+04, rms 1.277e-01
+  DIFF linear_attn_out-24 rec 2 shape (2048, 256, 1, 1): 524287/524288 values differ, max abs 2.469e-01, max rel 3.900e+04, rms 1.262e-01
+tensors that differ: 432 of 751 | missing or other shape in b: 0

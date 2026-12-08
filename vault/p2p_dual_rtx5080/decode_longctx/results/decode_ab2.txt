@@ -1,0 +1,458 @@
+[2026-12-03 01:40:29] fused_kvu load ok=1 after 4s
+[2026-12-03 01:41:26] fused_kvu p128k prompt_n=121531 pp=2265.2 gen_n=128 tg=45.56 md5=45886db2
+[2026-12-03 01:45:13] fused_kvu p300k prompt_n=307122 pp=1375.7 gen_n=128 tg=32.82 md5=5c8c9f04
+[2026-12-03 01:45:17] vec_kvu load ok=1 after 4s
+[2026-12-03 01:46:11] vec_kvu p128k prompt_n=121531 pp=2388.6 gen_n=128 tg=35.94 md5=6d2bc152
+[2026-12-03 01:49:42] vec_kvu p300k prompt_n=307122 pp=1502.0 gen_n=128 tg=21.76 md5=5c8c9f04
+[2026-12-03 01:49:43] DECODE AB DONE
+[2026-12-03 01:55:01] --- rebuild: fused path gated to Q->ne[1] <= 32 (GGML_CUDA_FATTN_MMA_FUSED_MAX_BATCH) ---
+[2026-12-03 01:55:04] fused_kvu load ok=1 after 4s
+[2026-12-03 01:55:58] fused_kvu p128k prompt_n=121531 pp=2406.1 gen_n=128 tg=45.53 md5=45886db2
+[2026-12-03 01:59:26] fused_kvu p300k prompt_n=307122 pp=1505.3 gen_n=128 tg=32.76 md5=5c8c9f04
+[2026-12-03 01:59:27] DECODE AB DONE
+[2026-12-03 01:59:59] fused_kvu load ok=1 after 4s
+[2026-12-03 02:11:53] fused_kvu p637k prompt_n=637695 pp=901.0 gen_n=128 tg=21.67 md5=b0c1bcd8
+[2026-12-03 02:11:54] DECODE AB DONE
+[2026-12-03 08:33:42] --- tensor (all patches) vs layer fused, same session ---
+[2026-12-03 08:33:46] tensor_fused load ok=1 after 4s
+[2026-12-03 08:33:46] tensor_fused p128k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_fused_p128k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-03 08:33:46] tensor_fused p300k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_fused_p300k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-03 08:33:46] tensor_fused p637k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_fused_p637k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-03 08:33:50] fused_kvu load ok=1 after 4s
+[2026-12-03 08:34:43] fused_kvu p128k prompt_n=121531 pp=2404.0 gen_n=128 tg=45.57 md5=45886db2
+[2026-12-03 08:38:11] fused_kvu p300k prompt_n=307122 pp=1507.6 gen_n=128 tg=32.88 md5=5c8c9f04
+[2026-12-03 08:50:04] fused_kvu p637k prompt_n=637695 pp=902.0 gen_n=128 tg=21.75 md5=b0c1bcd8
+[2026-12-03 08:51:45] DECODE AB DONE (layer) / --- bisect OOM tensor (p128k) ---
+[2026-12-03 08:51:48] tensor_plain load ok=1 after 4s
+[2026-12-03 08:53:18] tensor_plain p128k prompt_n=121531 pp=1381.2 gen_n=128 tg=65.69 md5=45886db2
+[2026-12-03 08:53:22] tensor_plain_vec load ok=1 after 4s
+[2026-12-03 08:54:52] tensor_plain_vec p128k prompt_n=121531 pp=1381.2 gen_n=128 tg=56.01 md5=45886db2
+[2026-12-03 08:54:56] tensor_noov load ok=1 after 4s
+[2026-12-03 08:54:57] tensor_noov p128k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_noov_p128k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-03 08:55:01] tensor_vec load ok=1 after 4s
+[2026-12-03 08:55:01] tensor_vec p128k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_vec_p128k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-03 08:55:02] DECODE AB DONE
+[2026-12-03 08:59:32] bisect: OOM = P2P flags (+38 MiB: ov_bf16 2x16 + p2p_rx). plain tensor fits (peak 15892 MiB). fix: copy_bytes 16 MB when P2P copy/hybrid -> all patches peak 15894 MiB
+[2026-12-03 08:59:32] --- tensor all patches (memfix) + tensor plain, layer fused of 08:33 is the baseline ---
+[2026-12-03 08:59:35] tensor_fused load ok=1 after 4s
+[2026-12-03 09:00:37] tensor_fused p128k prompt_n=121531 pp=2057.9 gen_n=128 tg=66.67 md5=45886db2
+[2026-12-03 09:04:14] tensor_fused p300k prompt_n=307122 pp=1432.7 gen_n=128 tg=51.35 md5=5c8c9f04
+[2026-12-03 09:15:47] tensor_fused p637k prompt_n=637695 pp=924.5 gen_n=128 tg=35.78 md5=e7df2273
+[2026-12-03 09:15:51] tensor_plain load ok=1 after 4s
+[2026-12-03 09:17:21] tensor_plain p128k prompt_n=121531 pp=1380.6 gen_n=128 tg=65.75 md5=45886db2
+[2026-12-03 09:22:11] tensor_plain p300k prompt_n=307122 pp=1070.3 gen_n=128 tg=50.82 md5=5c8c9f04
+[2026-12-03 09:36:13] tensor_plain p637k prompt_n=637695 pp=761.1 gen_n=128 tg=35.53 md5=bdddd5a4
+[2026-12-03 09:36:14] DECODE AB DONE
+[2026-12-03 11:43:32] --- full ctx fit: fused FA for all batch sizes (no f16 scratch, compute 3.4->0.8 GB/GPU) + MTP n-max 3 ---
+[2026-12-03 11:43:35] tensor_fa load ok=1 after 4s
+[2026-12-03 11:44:39] tensor_fa p128k prompt_n=121531 pp=1968.5 gen_n=128 tg=66.70 md5=45886db2
+[2026-12-03 11:48:33] tensor_fa p300k prompt_n=307122 pp=1323.3 gen_n=128 tg=51.44 md5=5c8c9f04
+[2026-12-03 12:01:33] tensor_fa p637k prompt_n=637695 pp=822.2 gen_n=128 tg=35.74 md5=e7df2273
+[2026-12-03 12:01:37] tensor_fa_mtp3 load ok=1 after 4s
+[2026-12-03 12:02:50] tensor_fa_mtp3 p128k prompt_n=121531 pp=1699.9 gen_n=128 tg=119.70 md5=25b5c510
+[2026-12-03 12:07:29] tensor_fa_mtp3 p300k prompt_n=307122 pp=1107.0 gen_n=128 tg=104.93 md5=5c8c9f04
+[2026-12-03 12:23:05] tensor_fa_mtp3 p637k prompt_n=637695 pp=682.8 gen_n=128 tg=72.56 md5=e7df2273
+[2026-12-03 12:23:09] layer_fa_mtp3 load ok=1 after 4s
+[2026-12-03 12:24:18] layer_fa_mtp3 p128k prompt_n=121531 pp=1796.1 gen_n=128 tg=98.62 md5=25b5c510
+[2026-12-03 12:29:09] layer_fa_mtp3 p300k prompt_n=307122 pp=1061.6 gen_n=128 tg=77.19 md5=7f251d2d
+[2026-12-03 12:46:33] layer_fa_mtp3 p637k prompt_n=637695 pp=612.1 gen_n=128 tg=54.19 md5=b0c1bcd8
+[2026-12-03 12:46:34] DECODE AB DONE
+[2026-12-03 12:46:40] --- gather compact kv_rows f16 conversion (build_gather), gated fused ---
+[2026-12-03 12:46:43] tensor_fused load ok=1 after 4s
+[2026-12-03 12:47:45] tensor_fused p128k prompt_n=121531 pp=2024.7 gen_n=128 tg=66.68 md5=45886db2
+[2026-12-03 12:51:27] tensor_fused p300k prompt_n=307122 pp=1403.4 gen_n=128 tg=51.31 md5=5c8c9f04
+[2026-12-03 13:03:15] tensor_fused p637k prompt_n=637695 pp=905.7 gen_n=128 tg=35.65 md5=e7df2273
+[2026-12-03 13:03:19] fused_kvu load ok=1 after 4s
+[2026-12-03 13:04:14] fused_kvu p128k prompt_n=121531 pp=2350.1 gen_n=128 tg=45.58 md5=45886db2
+[2026-12-03 13:07:46] fused_kvu p300k prompt_n=307122 pp=1471.5 gen_n=128 tg=32.88 md5=5c8c9f04
+[2026-12-03 13:19:59] fused_kvu p637k prompt_n=637695 pp=877.8 gen_n=128 tg=21.71 md5=b0c1bcd8
+[2026-12-03 13:20:00] DECODE AB DONE
+[2026-12-03 13:30:40] --- start() without host sync (acquire_slot_start), gather off ---
+[2026-12-03 13:30:44] tensor_fused load ok=1 after 4s
+[2026-12-03 13:31:43] tensor_fused p128k prompt_n=121531 pp=2102.9 gen_n=128 tg=66.55 md5=45886db2
+[2026-12-03 13:35:17] tensor_fused p300k prompt_n=307122 pp=1454.9 gen_n=128 tg=51.18 md5=5c8c9f04
+[2026-12-03 13:35:21] tensor_fa_mtp3 load ok=1 after 4s
+[2026-12-03 13:36:31] tensor_fa_mtp3 p128k prompt_n=121531 pp=1765.0 gen_n=128 tg=119.01 md5=25b5c510
+[2026-12-03 13:40:57] tensor_fa_mtp3 p300k prompt_n=307122 pp=1160.5 gen_n=128 tg=104.16 md5=5c8c9f04
+[2026-12-03 13:40:58] DECODE AB DONE
+[2026-12-03 14:03:36] --- device-built KQ mask (GGML_OP_KQ_MASK_POS, per layer, prefill only) ---
+[2026-12-03 14:03:39] fused_kvu load ok=1 after 4s
+[2026-12-03 14:04:57] fused_kvu p128k prompt_n=121531 pp=1619.9 gen_n=128 tg=45.66 md5=45886db2
+[2026-12-03 14:10:03] fused_kvu p300k prompt_n=307122 pp=1016.7 gen_n=128 tg=32.95 md5=5c8c9f04
+[2026-12-03 14:10:07] tensor_fused load ok=1 after 4s
+[2026-12-03 14:13:14] --- A/B same binary: host mask (LLAMA_KQ_MASK_POS_MIN=0) vs device mask ---
+[2026-12-03 14:13:17] layer_hostmask load ok=1 after 4s
+[2026-12-03 14:14:11] layer_hostmask p128k prompt_n=121531 pp=2395.6 gen_n=128 tg=45.49 md5=45886db2
+[2026-12-03 14:14:15] fused_kvu load ok=1 after 4s
+[2026-12-03 14:15:33] fused_kvu p128k prompt_n=121531 pp=1614.3 gen_n=128 tg=45.57 md5=45886db2
+[2026-12-03 14:15:34] DECODE AB DONE
+[2026-12-03 14:18:48] --- device mask v2: reserve ubatch eligible (no per-ubatch realloc) ---
+[2026-12-03 14:18:52] layer_hostmask load ok=1 after 4s
+[2026-12-03 14:19:45] layer_hostmask p128k prompt_n=121531 pp=2400.6 gen_n=128 tg=45.62 md5=45886db2
+[2026-12-03 14:19:49] fused_kvu load ok=1 after 4s
+[2026-12-03 14:21:08] fused_kvu p128k prompt_n=121531 pp=1615.4 gen_n=128 tg=45.61 md5=45886db2
+[2026-12-03 14:21:12] tensor_fused load ok=1 after 4s
+[2026-12-03 14:22:10] tensor_fused p128k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_fused_p128k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-03 14:22:11] DECODE AB DONE
+[2026-12-03 14:23:02] --- device mask OFF by default; validation of the default build ---
+[2026-12-03 14:23:05] fused_kvu load ok=1 after 4s
+[2026-12-03 14:23:59] fused_kvu p128k prompt_n=121531 pp=2397.1 gen_n=128 tg=45.63 md5=45886db2
+[2026-12-03 14:24:03] tensor_fused load ok=1 after 4s
+[2026-12-03 14:25:03] tensor_fused p128k prompt_n=121531 pp=2099.8 gen_n=128 tg=66.64 md5=45886db2
+[2026-12-03 14:25:07] tensor_fa_mtp3 load ok=1 after 4s
+[2026-12-03 14:26:17] tensor_fa_mtp3 p128k prompt_n=121531 pp=1765.2 gen_n=128 tg=119.51 md5=25b5c510
+[2026-12-03 14:26:18] DECODE AB DONE
+[2026-12-03 16:33:46] === UB SWEEP (cold prefill, -ub 512/1024/2048) ===
+[2026-12-03 16:33:49] layer load ok=1 after 4s
+[2026-12-03 16:34:42] layer p128k prompt_n=121531 pp=2398.1 gen_n=128 tg=45.44 md5=45886db2
+[2026-12-03 16:38:11] layer p300k prompt_n=307122 pp=1498.9 gen_n=128 tg=32.68 md5=5c8c9f04
+[2026-12-03 16:38:15] layer_ub1024 load ok=0 after 4s
+[2026-12-03 16:38:18] layer_ub2048 load ok=0 after 4s
+[2026-12-03 16:38:22] tensor_fa load ok=1 after 4s
+[2026-12-03 16:39:25] tensor_fa p128k prompt_n=121531 pp=1990.1 gen_n=128 tg=66.17 md5=45886db2
+[2026-12-03 16:41:05] UB SWEEP interrompido: ub>512 no layer OOM (compute 4,17 GB GPU0); refazer com mascara posicional
+[2026-12-03 16:47:22] === POSMASK (LLAMA_FA_POS_MASK_MIN=32) sanity p128k, binario novo ===
+[2026-12-03 16:47:26] tensor_fa_pm load ok=1 after 4s
+[2026-12-03 16:48:26] tensor_fa_pm p128k prompt_n=121531 pp=2068.8 gen_n=128 tg=66.67 md5=45886db2
+[2026-12-03 16:48:31] tensor_fa load ok=1 after 4s
+[2026-12-03 16:49:33] tensor_fa p128k prompt_n=121531 pp=2007.0 gen_n=128 tg=66.40 md5=45886db2
+[2026-12-03 16:49:37] layer_pm load ok=1 after 4s
+[2026-12-03 16:50:29] layer_pm p128k prompt_n=121531 pp=2492.3 gen_n=128 tg=45.31 md5=45886db2
+[2026-12-03 16:50:33] layer load ok=1 after 4s
+[2026-12-03 16:51:26] layer p128k prompt_n=121531 pp=2429.2 gen_n=128 tg=45.57 md5=45886db2
+[2026-12-03 16:51:27] DECODE AB DONE
+[2026-12-03 16:59:15] === LANES (LLAMA_SPLIT_OVERLAP=1, port PR #17 Piggidragon) + posmask, p128k ===
+[2026-12-03 16:59:21] tensor_fa_pm_so load ok=1 after 4s
+[2026-12-03 17:00:07] tensor_fa_pm_so p128k prompt_n=121531 pp=2723.4 gen_n=128 tg=66.35 md5=45886db2
+[2026-12-03 17:00:11] tensor_fa_pm_so_ub256 load ok=1 after 4s
+[2026-12-03 17:01:00] tensor_fa_pm_so_ub256 p128k prompt_n=121531 pp=2485.9 gen_n=1 tg=0.00 md5=d41d8cd9
+[2026-12-03 17:01:01] DECODE AB DONE
+[2026-12-03 17:01:20] tensor_fa_pm_ub256 load ok=1 after 4s
+[2026-12-03 17:02:29] tensor_fa_pm_ub256 p128k prompt_n=121531 pp=1765.9 gen_n=1 tg=0.00 md5=d41d8cd9
+[2026-12-03 17:02:30] DECODE AB DONE
+[2026-12-03 17:02:38] tensor_fa_ub256 load ok=1 after 4s
+[2026-12-03 17:03:49] tensor_fa_ub256 p128k prompt_n=121531 pp=1735.8 gen_n=1 tg=0.00 md5=d41d8cd9
+[2026-12-03 17:03:53] layer_ub256 load ok=1 after 4s
+[2026-12-03 17:04:48] layer_ub256 p128k prompt_n=121531 pp=2338.7 gen_n=128 tg=45.47 md5=1b0ddd28
+[2026-12-03 17:04:49] DECODE AB DONE
+[2026-12-03 17:04:59] tensor_noov_ub256 load ok=1 after 4s
+[2026-12-03 17:06:06] tensor_noov_ub256 p128k prompt_n=121531 pp=1841.1 gen_n=1 tg=0.00 md5=d41d8cd9
+[2026-12-03 17:06:10] tensor_plain_ub256 load ok=1 after 4s
+[2026-12-03 17:07:47] tensor_plain_ub256 p128k prompt_n=121531 pp=1279.3 gen_n=128 tg=65.50 md5=1b0ddd28
+[2026-12-03 17:07:48] DECODE AB DONE
+[2026-12-03 17:08:07] tensor_customA_ub256 load ok=1 after 4s
+[2026-12-03 17:09:31] tensor_customA_ub256 p128k prompt_n=121531 pp=1490.1 gen_n=128 tg=66.52 md5=1b0ddd28
+[2026-12-03 17:09:35] tensor_customB_ub256 load ok=1 after 4s
+[2026-12-03 17:11:16] tensor_customB_ub256 p128k prompt_n=121531 pp=1232.1 gen_n=128 tg=65.41 md5=1b0ddd28
+[2026-12-03 17:11:20] tensor_customC_ub256 load ok=1 after 4s
+[2026-12-03 17:12:30] tensor_customC_ub256 p128k prompt_n=121531 pp=1735.6 gen_n=1 tg=0.00 md5=d41d8cd9
+[2026-12-03 17:12:31] DECODE AB DONE
+[2026-12-03 17:15:14] ub256 EOS: KLD c32768 ub256 BF16 0,002555 / Q8o1 0,002568 (= ub512): empate numerico no 1o token, nao bug (llama_p2p_ar/results_ub256)
+[2026-12-03 17:15:18] tensor_fa_mtp3_pm_so load ok=1 after 5s
+[2026-12-03 17:16:13] tensor_fa_mtp3_pm_so p128k prompt_n=121531 pp=2261.4 gen_n=128 tg=117.00 md5=25b5c510
+[2026-12-03 17:16:17] tensor_fa_mtp3_pm load ok=1 after 4s
+[2026-12-03 17:17:23] tensor_fa_mtp3_pm p128k prompt_n=121531 pp=1887.4 gen_n=128 tg=117.96 md5=25b5c510
+[2026-12-03 17:17:24] DECODE AB DONE
+[2026-12-03 17:17:32] === MATRIZ contexto cheio: layer / layer_pm / tensor_fa_pm_so / tensor_fa_mtp3_pm_so, p300k p637k ===
+[2026-12-03 17:17:35] layer load ok=1 after 4s
+[2026-12-03 17:20:59] layer p300k prompt_n=307122 pp=1538.5 gen_n=128 tg=32.66 md5=5c8c9f04
+[2026-12-03 17:32:41] layer p637k prompt_n=637695 pp=916.3 gen_n=128 tg=21.67 md5=b0c1bcd8
+[2026-12-03 17:32:45] layer_pm load ok=1 after 4s
+[2026-12-03 17:35:59] layer_pm p300k prompt_n=307122 pp=1613.8 gen_n=128 tg=32.57 md5=5c8c9f04
+[2026-12-03 17:46:50] layer_pm p637k prompt_n=637695 pp=989.2 gen_n=128 tg=21.68 md5=b0c1bcd8
+[2026-12-03 17:46:54] tensor_fa_pm_so load ok=1 after 4s
+[2026-12-03 17:50:02] tensor_fa_pm_so p300k prompt_n=307122 pp=1659.1 gen_n=128 tg=50.37 md5=5c8c9f04
+[2026-12-03 18:01:08] tensor_fa_pm_so p637k prompt_n=637695 pp=964.1 gen_n=128 tg=34.62 md5=e7df2273
+[2026-12-03 18:01:13] tensor_fa_mtp3_pm_so load ok=1 after 5s
+[2026-12-03 18:04:47] tensor_fa_mtp3_pm_so p300k prompt_n=307122 pp=1446.8 gen_n=128 tg=99.09 md5=5c8c9f04
+[2026-12-03 18:16:55] tensor_fa_mtp3_pm_so p637k prompt_n=637695 pp=877.6 gen_n=128 tg=71.93 md5=e7df2273
+[2026-12-03 18:16:56] DECODE AB DONE
+=== ab4 GQA ncols2 2026-12-03 22:30:15
+[2026-12-03 22:30:19] tensor_fa_pm_so_g2 load ok=1 after 4s
+[2026-12-03 22:31:02] tensor_fa_pm_so_g2 p128k prompt_n=121531 pp=2942.3 gen_n=128 tg=68.39 md5=25b5c510
+[2026-12-03 22:33:43] tensor_fa_pm_so_g2 p300k prompt_n=307122 pp=1936.0 gen_n=128 tg=52.54 md5=164986c5
+[2026-12-03 22:33:47] tensor_fa_pm_so load ok=1 after 4s
+[2026-12-03 22:34:34] tensor_fa_pm_so p128k prompt_n=121531 pp=2709.9 gen_n=128 tg=68.88 md5=45886db2
+[2026-12-03 22:37:41] tensor_fa_pm_so p300k prompt_n=307122 pp=1661.8 gen_n=128 tg=52.69 md5=5c8c9f04
+[2026-12-03 22:37:45] layer_pm_g2 load ok=1 after 4s
+[2026-12-03 22:38:33] layer_pm_g2 p128k prompt_n=121531 pp=2731.6 gen_n=128 tg=45.73 md5=45886db2
+[2026-12-03 22:41:20] layer_pm_g2 p300k prompt_n=307122 pp=1878.1 gen_n=128 tg=32.90 md5=5c8c9f04
+[2026-12-03 22:41:24] layer_pm load ok=1 after 4s
+[2026-12-03 22:42:16] layer_pm p128k prompt_n=121531 pp=2495.3 gen_n=128 tg=45.71 md5=45886db2
+[2026-12-03 22:45:30] layer_pm p300k prompt_n=307122 pp=1617.4 gen_n=128 tg=32.98 md5=5c8c9f04
+[2026-12-03 22:45:34] tensor_fa_mtp3_pm_so_g2 load ok=1 after 4s
+[2026-12-03 22:46:25] tensor_fa_mtp3_pm_so_g2 p128k prompt_n=121531 pp=2445.5 gen_n=128 tg=124.67 md5=25b5c510
+[2026-12-03 22:49:28] tensor_fa_mtp3_pm_so_g2 p300k prompt_n=307122 pp=1687.1 gen_n=128 tg=99.49 md5=e359a554
+[2026-12-03 22:49:32] tensor_fa_mtp3_pm_so load ok=1 after 4s
+[2026-12-03 22:50:27] tensor_fa_mtp3_pm_so p128k prompt_n=121531 pp=2270.2 gen_n=128 tg=120.20 md5=25b5c510
+[2026-12-03 22:53:58] tensor_fa_mtp3_pm_so p300k prompt_n=307122 pp=1469.1 gen_n=128 tg=106.89 md5=5c8c9f04
+[2026-12-03 22:53:59] DECODE AB DONE
+=== ab4 layer base 2026-12-03
+[2026-12-03 23:25:10] layer load ok=1 after 82s
+[2026-12-03 23:26:02] layer p128k prompt_n=121531 pp=2451.9 gen_n=128 tg=45.60 md5=45886db2
+[2026-12-03 23:29:25] layer p300k prompt_n=307122 pp=1548.1 gen_n=128 tg=32.98 md5=5c8c9f04
+[2026-12-03 23:29:26] DECODE AB DONE
+=== ab5 smoke meta events
+[2026-12-03 23:29:30] tensor_fa_mtp3_pm_so_g2_ev_dw load ok=1 after 4s
+[2026-12-03 23:30:20] tensor_fa_mtp3_pm_so_g2_ev_dw p128k prompt_n=121531 pp=2510.2 gen_n=128 tg=123.61 md5=25b5c510
+[2026-12-03 23:30:24] tensor_fa_mtp3_pm_so_g2_ev load ok=1 after 4s
+[2026-12-03 23:31:13] tensor_fa_mtp3_pm_so_g2_ev p128k prompt_n=121531 pp=2505.6 gen_n=128 tg=124.26 md5=25b5c510
+[2026-12-03 23:31:14] DECODE AB DONE
+=== ab5 meta events 300K
+[2026-12-03 23:36:19] tensor_fa_mtp3_pm_so_g2_ev_dw load ok=1 after 4s
+[2026-12-03 23:39:19] tensor_fa_mtp3_pm_so_g2_ev_dw p300k prompt_n=307122 pp=1717.7 gen_n=128 tg=91.48 md5=e359a554
+[2026-12-03 23:39:24] tensor_fa_mtp3_pm_so_g2 load ok=1 after 5s
+[2026-12-03 23:42:29] tensor_fa_mtp3_pm_so_g2 p300k prompt_n=307122 pp=1677.4 gen_n=128 tg=94.03 md5=e359a554
+[2026-12-03 23:42:30] DECODE AB DONE
+=== fa256 variant 1 (src/build/bin)
+[2026-12-03 23:59:07] tensor_fa_pm_so_g2 load ok=1 after 4s
+[2026-12-03 23:59:57] tensor_fa_pm_so_g2 p128k prompt_n=121531 pp=2548.2 gen_n=128 tg=68.63 md5=1b0ddd28
+[2026-12-04 00:03:16] tensor_fa_pm_so_g2 p300k prompt_n=307122 pp=1564.9 gen_n=128 tg=52.61 md5=5c8c9f04
+[2026-12-04 00:03:20] tensor_fa_mtp3_pm_so_g2_ev_dw load ok=1 after 4s
+[2026-12-04 00:04:16] tensor_fa_mtp3_pm_so_g2_ev_dw p128k prompt_n=121531 pp=2201.0 gen_n=128 tg=117.54 md5=45886db2
+[2026-12-04 00:07:57] tensor_fa_mtp3_pm_so_g2_ev_dw p300k prompt_n=307122 pp=1399.4 gen_n=128 tg=106.92 md5=def37622
+[2026-12-04 00:07:58] DECODE AB DONE
+=== fa256 variant 0 (bin_v9ev)
+[2026-12-04 00:08:01] tensor_fa_pm_so_g2 load ok=1 after 4s
+[2026-12-04 00:08:45] tensor_fa_pm_so_g2 p128k prompt_n=121531 pp=2939.7 gen_n=128 tg=69.00 md5=25b5c510
+[2026-12-04 00:11:26] tensor_fa_pm_so_g2 p300k prompt_n=307122 pp=1937.6 gen_n=128 tg=52.67 md5=164986c5
+[2026-12-04 00:11:30] tensor_fa_mtp3_pm_so_g2_ev_dw load ok=1 after 4s
+[2026-12-04 00:12:19] tensor_fa_mtp3_pm_so_g2_ev_dw p128k prompt_n=121531 pp=2505.3 gen_n=128 tg=124.07 md5=25b5c510
+[2026-12-04 00:15:19] tensor_fa_mtp3_pm_so_g2_ev_dw p300k prompt_n=307122 pp=1719.8 gen_n=128 tg=99.13 md5=e359a554
+[2026-12-04 00:15:20] DECODE AB DONE
+=== gdn relax A/B (src/build/bin)
+[2026-12-04 00:23:45] tensor_fa_pm_so_g2_gr load ok=1 after 4s
+[2026-12-04 00:24:27] tensor_fa_pm_so_g2_gr p128k prompt_n=121531 pp=3011.3 gen_n=128 tg=68.96 md5=45886db2
+[2026-12-04 00:27:06] tensor_fa_pm_so_g2_gr p300k prompt_n=307122 pp=1968.7 gen_n=128 tg=52.65 md5=81367f15
+[2026-12-04 00:27:10] tensor_fa_pm_so_g2 load ok=1 after 4s
+[2026-12-04 00:27:53] tensor_fa_pm_so_g2 p128k prompt_n=121531 pp=2938.4 gen_n=128 tg=69.05 md5=25b5c510
+[2026-12-04 00:30:34] tensor_fa_pm_so_g2 p300k prompt_n=307122 pp=1936.2 gen_n=128 tg=52.70 md5=164986c5
+[2026-12-04 00:30:38] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 4s
+[2026-12-04 00:31:27] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2560.1 gen_n=128 tg=117.29 md5=45886db2
+[2026-12-04 00:34:24] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1748.3 gen_n=128 tg=106.42 md5=5c8c9f04
+[2026-12-04 00:34:28] tensor_fa_mtp3_pm_so_g2_ev_dw load ok=1 after 4s
+[2026-12-04 00:35:18] tensor_fa_mtp3_pm_so_g2_ev_dw p128k prompt_n=121531 pp=2508.2 gen_n=128 tg=123.84 md5=25b5c510
+[2026-12-04 00:38:17] tensor_fa_mtp3_pm_so_g2_ev_dw p300k prompt_n=307122 pp=1721.7 gen_n=128 tg=99.07 md5=e359a554
+[2026-12-04 00:38:18] DECODE AB DONE
+=== kq f16acc=4 (src/build/bin)
+[2026-12-04 00:55:18] tensor_fa_pm_so_g2_gr load ok=1 after 25s
+[2026-12-04 00:56:01] tensor_fa_pm_so_g2_gr p128k prompt_n=121531 pp=3000.7 gen_n=128 tg=68.97 md5=45886db2
+[2026-12-04 00:58:38] tensor_fa_pm_so_g2_gr p300k prompt_n=307122 pp=1954.4 gen_n=18 tg=51.13 md5=b1122f62
+[2026-12-04 00:58:42] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 4s
+[2026-12-04 00:59:31] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2551.5 gen_n=128 tg=120.05 md5=45886db2
+[2026-12-04 01:02:29] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1735.6 gen_n=128 tg=108.95 md5=786fbf2c
+[2026-12-04 01:02:30] DECODE AB DONE
+=== kq f32 base (bin_v10)
+[2026-12-04 01:02:34] tensor_fa_pm_so_g2_gr load ok=1 after 4s
+[2026-12-04 01:03:16] tensor_fa_pm_so_g2_gr p128k prompt_n=121531 pp=2993.6 gen_n=128 tg=68.97 md5=45886db2
+[2026-12-04 01:05:55] tensor_fa_pm_so_g2_gr p300k prompt_n=307122 pp=1965.2 gen_n=128 tg=52.64 md5=81367f15
+[2026-12-04 01:05:59] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 4s
+[2026-12-04 01:06:48] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2562.0 gen_n=128 tg=117.18 md5=45886db2
+[2026-12-04 01:09:45] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1748.9 gen_n=128 tg=106.57 md5=5c8c9f04
+[2026-12-04 01:09:46] DECODE AB DONE
+=== batch sweep (bin_v10)
+[2026-12-04 01:25:21] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b4096 load ok=1 after 5s
+[2026-12-04 01:26:08] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b4096 p128k prompt_n=121531 pp=2658.9 gen_n=128 tg=115.21 md5=45886db2
+[2026-12-04 01:29:09] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b4096 p300k prompt_n=307122 pp=1711.3 gen_n=128 tg=92.25 md5=5c8c9f04
+[2026-12-04 01:29:14] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 load ok=1 after 5s
+[2026-12-04 01:30:01] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p128k prompt_n=121531 pp=2667.8 gen_n=128 tg=109.56 md5=45886db2
+[2026-12-04 01:32:51] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p300k prompt_n=307122 pp=1812.9 gen_n=128 tg=105.69 md5=5c8c9f04
+[2026-12-04 01:32:56] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_ub1024 load ok=0 after 5s
+[2026-12-04 01:32:59] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 4s
+[2026-12-04 01:33:48] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2561.4 gen_n=128 tg=117.46 md5=45886db2
+[2026-12-04 01:36:45] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1748.3 gen_n=128 tg=106.36 md5=5c8c9f04
+[2026-12-04 01:36:46] DECODE AB DONE
+=== q4_0 dequant chunked (src/build/bin)
+[2026-12-04 01:36:52] tensor_fa_pm_so_g2_gr load ok=1 after 4s
+[2026-12-04 01:37:35] tensor_fa_pm_so_g2_gr p128k prompt_n=121531 pp=2936.6 gen_n=128 tg=67.31 md5=45886db2
+[2026-12-04 01:40:20] tensor_fa_pm_so_g2_gr p300k prompt_n=307122 pp=1889.7 gen_n=128 tg=50.77 md5=81367f15
+[2026-12-04 01:40:24] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 4s
+[2026-12-04 01:41:14] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2507.6 gen_n=128 tg=115.99 md5=45886db2
+[2026-12-04 01:44:18] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1685.5 gen_n=128 tg=104.90 md5=5c8c9f04
+[2026-12-04 01:44:19] DECODE AB DONE
+=== q4_0 dequant old (bin_v10)
+[2026-12-04 01:44:22] tensor_fa_pm_so_g2_gr load ok=1 after 4s
+[2026-12-04 01:45:05] tensor_fa_pm_so_g2_gr p128k prompt_n=121531 pp=2990.5 gen_n=128 tg=68.93 md5=45886db2
+[2026-12-04 01:47:44] tensor_fa_pm_so_g2_gr p300k prompt_n=307122 pp=1958.1 gen_n=128 tg=49.48 md5=81367f15
+[2026-12-04 01:47:51] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 7s
+[2026-12-04 01:48:45] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2322.2 gen_n=128 tg=96.84 md5=45886db2
+[2026-12-04 01:51:47] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1700.5 gen_n=128 tg=103.79 md5=5c8c9f04
+[2026-12-04 01:51:48] DECODE AB DONE
+=== batch sweep 2 clean (bin_v10)
+[2026-12-04 01:51:55] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 load ok=1 after 5s
+[2026-12-04 01:52:41] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p128k prompt_n=121531 pp=2709.2 gen_n=128 tg=113.24 md5=45886db2
+[2026-12-04 01:55:31] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p300k prompt_n=307122 pp=1815.6 gen_n=128 tg=103.96 md5=5c8c9f04
+[2026-12-04 01:55:36] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b16384 load ok=1 after 5s
+[2026-12-04 01:55:41] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b16384 p128k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b16384_p128k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-04 01:55:42] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b16384 p300k Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+    import json,sys,hashlib; d=json.load(open('$MODELS_DIR/p2p_dual_rtx5080/decode_longctx/results/resp_tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b16384_p300k.json')); t=d['timings']
+                               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "python3", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "python3", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+[2026-12-04 01:55:46] tensor_fa_mtp3_pm_so_g2_ev_dw_gr load ok=1 after 4s
+[2026-12-04 01:56:34] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p128k prompt_n=121531 pp=2556.3 gen_n=128 tg=113.21 md5=45886db2
+[2026-12-04 01:59:32] tensor_fa_mtp3_pm_so_g2_ev_dw_gr p300k prompt_n=307122 pp=1741.8 gen_n=128 tg=104.65 md5=5c8c9f04
+[2026-12-04 01:59:36] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 load ok=1 after 4s
+[2026-12-04 02:00:22] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p128k prompt_n=121531 pp=2705.6 gen_n=128 tg=113.47 md5=45886db2
+[2026-12-04 02:03:13] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p300k prompt_n=307122 pp=1813.1 gen_n=128 tg=105.89 md5=5c8c9f04
+[2026-12-04 02:03:14] DECODE AB DONE
+=== c32 A/B + layer base (src/build/bin) 2026-12-04 08:50:27 pl=400.00 W 400.00 W 
+[2026-12-04 08:50:31] layer load ok=1 after 4s
+[2026-12-04 08:51:23] layer p128k prompt_n=121531 pp=2455.3 gen_n=128 tg=45.72 md5=45886db2
+[2026-12-04 08:54:46] layer p300k prompt_n=307122 pp=1543.2 gen_n=128 tg=33.01 md5=5c8c9f04
+[2026-12-04 08:54:50] tensor_fa_pm_so_g2_gr_c32 load ok=1 after 4s
+[2026-12-04 08:55:41] tensor_fa_pm_so_g2_gr_c32 p128k prompt_n=121531 pp=2468.6 gen_n=128 tg=69.01 md5=1b0ddd28
+[2026-12-04 08:59:13] tensor_fa_pm_so_g2_gr_c32 p300k prompt_n=307122 pp=1469.7 gen_n=128 tg=52.59 md5=5c8c9f04
+[2026-12-04 08:59:17] tensor_fa_pm_so_g2_gr load ok=1 after 4s
+[2026-12-04 08:59:59] tensor_fa_pm_so_g2_gr p128k prompt_n=121531 pp=2996.5 gen_n=128 tg=69.02 md5=45886db2
+[2026-12-04 09:02:38] tensor_fa_pm_so_g2_gr p300k prompt_n=307122 pp=1967.8 gen_n=128 tg=52.56 md5=81367f15
+[2026-12-04 09:02:42] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192_c32 load ok=1 after 4s
+[2026-12-04 09:03:37] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192_c32 p128k prompt_n=121531 pp=2250.3 gen_n=128 tg=123.81 md5=1b0ddd28
+[2026-12-04 09:07:24] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192_c32 p300k prompt_n=307122 pp=1363.2 gen_n=128 tg=103.01 md5=622c5ea4
+[2026-12-04 09:07:28] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 load ok=1 after 4s
+[2026-12-04 09:08:14] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p128k prompt_n=121531 pp=2718.8 gen_n=128 tg=117.28 md5=45886db2
+[2026-12-04 09:11:04] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p300k prompt_n=307122 pp=1819.7 gen_n=128 tg=106.35 md5=5c8c9f04
+[2026-12-04 09:11:05] DECODE AB DONE
+=== fast host input A/B (src/build/bin) 2026-12-04 11:05:58
+[2026-12-04 11:06:01] layer load ok=1 after 4s
+[2026-12-04 11:06:54] layer p128k prompt_n=121531 pp=2448.9 gen_n=128 tg=45.71 md5=45886db2
+[2026-12-04 11:10:17] layer p300k prompt_n=307122 pp=1541.3 gen_n=128 tg=32.94 md5=5c8c9f04
+[2026-12-04 11:10:21] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 load ok=1 after 4s
+[2026-12-04 11:11:07] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192 p128k prompt_n=121531 pp=2720.2 gen_n=128 tg=115.90 md5=45886db2
+=== fast host input A/B cut to essential pair 2026-12-04 11:14:12
+[2026-12-04 11:14:15] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192_fh load ok=1 after 4s
+[2026-12-04 11:15:01] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192_fh p128k prompt_n=121531 pp=2729.5 gen_n=128 tg=119.49 md5=45886db2
+[2026-12-04 11:17:51] tensor_fa_mtp3_pm_so_g2_ev_dw_gr_b8192_fh p300k prompt_n=307122 pp=1822.6 gen_n=128 tg=108.93 md5=5c8c9f04
+[2026-12-04 11:17:52] DECODE AB DONE

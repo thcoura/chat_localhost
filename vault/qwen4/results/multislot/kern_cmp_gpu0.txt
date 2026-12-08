@@ -1,0 +1,29 @@
+GPU0: total us/step 6817 -> 10970 (+4153)
+  N=1 us      n   N=4 us      n   delta  kernel
+    12.1    1.0   2182.6  312.0 +2170.5  mul_mat_q_few<
+   803.5   82.6   2024.3   84.5 +1220.8  mul_mat_vec_q_moe<
+   580.3   82.6   1355.4   84.5  +775.1  ggml_cuda_ar_kernel<float, __nv_bfloat16>
+     0.9    1.0    542.6  311.6  +541.7  quantize_mmq_few_q8_1<float, 
+     0.0    0.0    406.4   42.2  +406.4  mul_mat_f<float, 
+   127.6   28.2    298.7   30.2  +171.2  gated_delta_net_cuda<
+   156.6   11.1    288.7   12.1  +132.2  flash_attn_ext_f16<
+     0.0    0.0     93.7   10.5   +93.7  lightning_indexer_kernel_tile<
+   108.6   13.1    181.5   25.1   +72.9  mul_mat_f<__nv_bfloat162, 
+    78.8   31.2    141.0   31.2   +62.2  cpy_scalar_transpose<float>
+     0.0    0.0     45.4   42.2   +45.4  dot_kernel<float, 
+   330.6  187.5    370.9  196.0   +40.3  rms_norm_f32<float, 
+     0.0    0.0     33.2   42.2   +33.2  reduce_1Block_kernel<float, 
+   107.4   11.0    139.4   12.1   +32.1  flash_attn_mask_to_KV_max<
+     0.8    1.0     32.8   42.2   +31.9  unary_gated_op_kernel<&op_silu, float>
+   108.5   11.0    140.1   12.1   +31.6  top_k_rows_sorted_kernel<int, 
+    31.6   38.3     59.4   48.2   +27.8  top_k_radix_select<
+    95.1   81.6    120.8   84.5   +25.8  dsv4_hc_post_f32<
+     8.4    1.0     32.3    1.0   +23.9  mul_mat_vec_f<__half, __half, 
+    38.6   40.2     59.2   48.2   +20.7  k_set_rows_quant<float, long, block_q4_0, 
+    54.2   11.1     72.7   12.1   +18.5  top_k_rows_sorted_kernel<__half, 
+   219.3  125.0    237.2  126.6   +18.0  k_get_rows_float<float, float>
+   124.0  134.0    101.2   83.5   -22.7  quantize_q8_1<float>
+    27.3   41.3      0.0    0.0   -27.3  k_copy_bytes_u4
+    42.1   10.1      0.0    0.0   -42.1  lightning_indexer_kernel_key<
+   223.2   80.6      0.0    0.0  -223.2  mul_mat_vec_f<float, float, 
+  2385.8  382.9    755.6  125.7 -1630.2  mul_mat_vec_q<

@@ -1,0 +1,5 @@
+[2026-12-04 19:00:15] forkbs load ok=1 mem 15070 MiB 14990 MiB 
+[2026-12-04 19:00:43] forkbs code_121k prompt_n=118693 pp=4509.3 gen_n=256 tg=174.2 acc=113/141 md5=11718b8f
+[2026-12-04 19:00:48] fork load ok=1 mem 15070 MiB 14990 MiB 
+[2026-12-04 19:01:16] fork code_121k prompt_n=118693 pp=4514.4 gen_n=256 tg=165.9 acc=113/141 md5=11718b8f
+[2026-12-04 19:01:17] BSAMP T1 DONE

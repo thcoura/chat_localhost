@@ -1,0 +1,9 @@
+scheme                        bytes blocks |     loop us/AR       GB/s |   launch us/AR       GB/s | verify
+HOST (llama.cpp style)        20480      1 |          27.99       0.73 |          28.98       0.71 | ok
+P2P write                     20480      1 |           7.64       2.68 |           8.20       2.50 | ok
+HOST (llama.cpp style)       262144      8 |          78.25       3.35 |          91.49       2.87 | ok
+P2P write                    262144      8 |          59.91       4.38 |          64.58       4.06 | ok
+HOST (llama.cpp style)      1048576     32 |         225.43       4.65 |         324.05       3.24 | ok
+P2P write                   1048576     32 |         241.14       4.35 |         255.66       4.10 | ok
+HOST (llama.cpp style)     10485760    128 |        1947.76       5.38 |        2906.30       3.61 | ok
+P2P write                  10485760    128 |        2457.64       4.27 |        2578.59       4.07 | ok

@@ -1,0 +1,18 @@
+Opening GPU coredump: prompts/gpucore/gpucore_1383844_1796524880
+[Current focus set to CUDA kernel 0, grid 264224, block (48,0,0), thread (0,0,0), device 0, sm 8, warp 0, lane 0]
+CUDA Exception: Warp MMU Fault
+The exception was triggered at PC 0x78ad1c836070  void mul_mat_q<(ggml_type)8, 128, true, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, g
+#0  0x000078ad1c836160 in void mul_mat_q<(ggml_type)8, 128, true, (ggml_prec)30, false, false>(char const*, char const*, int const*, int const*, ggml_cuda_mm_id_tile_spec
+  SM  Active Warps Mask 
+Device 0
+*  8 0x00000000000000ff 
+  Wp Active Lanes Mask Divergent Lanes Mask          Active PC Kernel BlockIdx First Active ThreadIdx 
+Device 0 SM 8
+*  0        0xffffffff           0x00000000 0x000078ad1c836160      0 (48,0,0)                (0,0,0) 
+   1        0xffffffff           0x00000000 0x000078ad1c8360c0      0 (48,0,0)                (0,1,0) 
+   2        0xffffffff           0x00000000 0x000078ad1c836180      0 (48,0,0)                (0,2,0) 
+   3        0xffffffff           0x00000000 0x000078ad1c8360e0      0 (48,0,0)                (0,3,0) 
+   4        0xffffffff           0x00000000 0x000078ad1c8360f0      0 (48,0,0)                (0,4,0) 
+   5        0xffffffff           0x00000000 0x000078ad1c836190      0 (48,0,0)                (0,5,0) 
+   6        0xffffffff           0x00000000 0x000078ad1c8360c0      0 (48,0,0)                (0,6,0) 
+   7        0xffffffff           0x00000000 0x000078ad1c836170      0 (48,0,0)                (0,7,0) 

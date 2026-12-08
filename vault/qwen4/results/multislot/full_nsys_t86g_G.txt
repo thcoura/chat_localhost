@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "$MODELS_DIR/qwen4/nsys/gen_cycle.py", line 22, in <module>
+    print(f"== GPU{dev}: window {W/1e3:.0f} ms, graph records {len(g)}, all-reduce kernels {len(ar)}, busy (union) {busy/1e3/W*100:.1f}%, graph time sum {gb/W*100:.1f}%, all-reduce kernel {ab/W*100:.1f}% (avg {ab/len(ar):.1f} us)")
+                                                                                                                                                                                                                  ~~^~~~~~~~
+ZeroDivisionError: float division by zero

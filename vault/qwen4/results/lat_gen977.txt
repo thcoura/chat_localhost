@@ -1,0 +1,54 @@
+== GPU0: kernels 307684  busy 84%  idle small 6% mid 1% big 9%
+   big gap   40.2 ms n=129 avg   311 us  after k_get_rows_float           before k_bin_bcast
+   big gap   37.2 ms n=129 avg   288 us  after k_get_rows_float           before rms_norm_f32
+   big gap   10.2 ms n=123 avg    83 us  after dsv4_hc_post_f32           before rms_norm_f32
+   big gap    0.7 ms n= 10 avg    65 us  after k_set_rows                 before top_k_sample_pivot
+   big gap    0.5 ms n=  4 avg   135 us  after mul_mat_vec_q              before ggml_cuda_ar_kernel
+   kernel time 990 ms; top by time:
+    313.2 ms 31.6%  n= 50898 avg   6.15 us  mul_mat_vec_q
+    103.2 ms 10.4%  n= 10651 avg   9.69 us  mul_mat_vec_q_moe
+     77.3 ms  7.8%  n= 10909 avg   7.08 us  ggml_cuda_ar_kernel
+     48.5 ms  4.9%  n=  1557 avg  31.14 us  lightning_indexer_kernel_key
+     44.2 ms  4.5%  n= 24928 avg   1.77 us  rms_norm_f32
+     34.0 ms  3.4%  n= 12682 avg   2.68 us  mul_mat_vec_f
+     30.2 ms  3.1%  n= 25225 avg   1.20 us  k_bin_bcast
+     28.9 ms  2.9%  n= 16362 avg   1.77 us  k_get_rows_float
+     27.9 ms  2.8%  n=  1427 avg  19.57 us  top_k_sample_finish
+     22.9 ms  2.3%  n=  3114 avg   7.34 us  top_k_rows_sorted_kernel
+     22.6 ms  2.3%  n=  1557 avg  14.49 us  top_k_sample_pivot
+     21.0 ms  2.1%  n=  1557 avg  13.52 us  flash_attn_ext_f16
+     19.1 ms  1.9%  n=  3897 avg   4.91 us  gated_delta_net_cuda
+     17.9 ms  1.8%  n= 19348 avg   0.92 us  quantize_q8_1
+== GPU1: kernels 306509  busy 82%  idle small 7% mid 1% big 10%
+   big gap   34.8 ms n=129 avg   270 us  after k_get_rows_float           before k_bin_bcast
+   big gap   25.0 ms n=129 avg   194 us  after k_get_rows_float           before rms_norm_f32
+   big gap   19.9 ms n=129 avg   155 us  after k_set_rows                 before top_k_sample_pivot
+   big gap   13.2 ms n=129 avg   102 us  after dsv4_hc_post_f32           before rms_norm_f32
+   big gap   10.3 ms n=129 avg    80 us  after mul_mat_vec_q              before top_k_sample_pivot
+   kernel time 965 ms; top by time:
+    310.7 ms 32.2%  n= 50640 avg   6.13 us  mul_mat_vec_q
+    103.0 ms 10.7%  n= 10651 avg   9.67 us  mul_mat_vec_q_moe
+     60.9 ms  6.3%  n= 10909 avg   5.58 us  ggml_cuda_ar_kernel
+     48.9 ms  5.1%  n=  1557 avg  31.44 us  lightning_indexer_kernel_key
+     44.4 ms  4.6%  n= 24928 avg   1.78 us  rms_norm_f32
+     33.0 ms  3.4%  n= 12334 avg   2.68 us  mul_mat_vec_f
+     30.0 ms  3.1%  n= 25179 avg   1.19 us  k_bin_bcast
+     27.9 ms  2.9%  n= 15974 avg   1.75 us  k_get_rows_float
+     27.7 ms  2.9%  n=  1428 avg  19.39 us  top_k_sample_finish
+     22.8 ms  2.4%  n=  3114 avg   7.33 us  top_k_rows_sorted_kernel
+     22.5 ms  2.3%  n=  1557 avg  14.44 us  top_k_sample_pivot
+     19.1 ms  2.0%  n=  1427 avg  13.41 us  flash_attn_ext_f16
+     17.9 ms  1.9%  n= 19478 avg   0.92 us  quantize_q8_1
+     17.6 ms  1.8%  n=  3897 avg   4.51 us  gated_delta_net_cuda
+== host CUDA API (all threads, 1 s):
+     499.6 ms n= 22849 avg   21.9 us  cudaEventSynchronize_v3020
+     169.7 ms n= 23103 avg    7.3 us  cudaGraphLaunch_v10000
+     145.3 ms n= 12259 avg   11.8 us  cudaStreamSynchronize_v3020
+      38.7 ms n= 21990 avg    1.8 us  cudaLaunchKernel_v7000
+      22.6 ms n= 12126 avg    1.9 us  cudaMemcpyAsync_v3020
+      14.7 ms n= 43635 avg    0.3 us  cudaEventRecord_v3020
+       4.8 ms n= 12200 avg    0.4 us  cudaStreamWaitEvent_v3020
+       1.4 ms n= 21990 avg    0.1 us  cuKernelGetName
+       1.1 ms n=   258 avg    4.4 us  cudaMemcpy2DAsync_v3020
+       0.5 ms n=   312 avg    1.6 us  cudaLaunchKernelExC_v11060
+exit=0

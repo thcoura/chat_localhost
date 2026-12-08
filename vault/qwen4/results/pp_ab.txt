@@ -1,0 +1,9 @@
+[2026-12-04 19:36:35] forkpp load ok=1 mem 15070 MiB 14990 MiB 
+--- rerun 19:36:50
+[2026-12-04 19:36:54] forkpp load ok=1 mem 14066 MiB 13010 MiB 
+[2026-12-04 19:38:35] forkpp code_121k prompt_n=118693 pp=4573.9 gen_n=256 tg=182.1 acc=122/132 md5=5438c7a8
+[2026-12-04 19:38:35] forkpp code_300k prompt_n=294841 pp=4105.4 gen_n=256 tg=151.7 acc=118/137 md5=17333dc3
+[2026-12-04 19:38:40] fork load ok=1 mem 13766 MiB 12370 MiB 
+[2026-12-04 19:40:25] fork code_121k prompt_n=118693 pp=4497.1 gen_n=256 tg=187.0 acc=122/132 md5=5438c7a8
+[2026-12-04 19:40:25] fork code_300k prompt_n=294841 pp=3924.1 gen_n=256 tg=153.9 acc=118/137 md5=17333dc3
+[2026-12-04 19:40:26] PP AB DONE

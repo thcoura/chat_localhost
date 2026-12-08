@@ -1,0 +1,28 @@
+GPU0 step segments 138
+steps 133 with MTP 130
+|segment (ms per target step)|median|mean|share of cycle (mean)|
+|-|-|-|-|
+|GPU0 target span|4.768|4.747|42.5%|
+|GPU0 target kernel busy|4.327|4.251|38.0%|
+|handoff GPU0 end -> GPU1 start|0.215|0.244|2.2%|
+|GPU1 target span|3.417|3.539|31.7%|
+|GPU1 target kernel busy|3.257|3.267|29.2%|
+|GPU1 target end -> first MTP kernel (logits D2H, sampling, MTP inputs)|0.679|0.690|6.2%|
+|MTP span on GPU1 (both graphs, incl. gap between)|1.558|1.540|13.8%|
+|MTP kernel busy|0.814|0.794|7.1%|
+|MTP end -> next GPU0 start|0.336|0.419|3.8%|
+|step cycle|10.968|11.180|100.0%|
+sum steps 1.487 s of window 1.513 s; tokens 256 -> 1.92 tok/step
+host during handoff GPU0->GPU1 (0.244 ms/step): sync 0.169, memcpy 0.029, cpu 0.015, launch 0.015, graph mgmt 0.014, otherapi 0.002
+host during target end -> MTP start (0.690 ms/step): sync 0.344, cpu 0.297, memcpy 0.030, launch 0.011, graph mgmt 0.006, eventsync 0.002, otherapi 0.001
+host during MTP span (1.540 ms/step): cpu 0.817, sync 0.664, memcpy 0.048, launch 0.010, otherapi 0.001, eventsync 0.000
+host during MTP end -> next GPU0 (0.419 ms/step): cpu 0.296, sync 0.062, memcpy 0.032, launch 0.017, graph mgmt 0.011, otherapi 0.001
+D2H GPU1: n 5.1/step, 0.287 ms/step, 2.05 MB/step
+H2D GPU1: n 46.1/step, 0.207 ms/step, 1.29 MB/step
+D2H GPU0: n 2.0/step, 0.003 ms/step, 0.13 MB/step
+H2D GPU0: n 0.0/step, 0.000 ms/step, 0.00 MB/step
+P2P->GPU0: n 17.0/step, 0.041 ms/step, 0.75 MB/step
+graph 98 kernels 11481 busy 27.2 ms
+graph 50 kernels 13260 busy 78.5 ms
+eager kernels (graph 0): 11591 span 25.528-1512.971
+first step start offset ms 11.5994

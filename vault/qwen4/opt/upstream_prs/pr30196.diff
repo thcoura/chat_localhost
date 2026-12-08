@@ -1,0 +1,533 @@
+diff --git a/common/sampling.cpp b/common/sampling.cpp
+index 0fe1c7405e14..7ef757d9d5a1 100644
+--- a/common/sampling.cpp
++++ b/common/sampling.cpp
+@@ -1,4 +1,5 @@
+ #include "sampling.h"
++#include "../src/llama-context.h"
+ 
+ #include "common.h"
+ #include "fit.h"
+@@ -131,30 +132,25 @@ struct common_sampler {
+         llama_sampler_reset(chain);
+     }
+ 
+-    void set_logits(struct llama_context * ctx, int idx) {
+-        const float *       sampled_probs  = llama_get_sampled_probs_ith     (ctx, idx);
+-        const float *       sampled_logits = llama_get_sampled_logits_ith    (ctx, idx);
+-        const llama_token * sampled_ids    = llama_get_sampled_candidates_ith(ctx, idx);
+-
+-        const llama_model * model = llama_get_model(ctx);
+-        const llama_vocab * vocab = llama_model_get_vocab(model);
+-
+-        const int n_vocab = llama_vocab_n_tokens(vocab);
++    void set_logits(int n_vocab, const llama_sampling_output_view & output) {
++        const float *       sampled_probs  = output.probs;
++        const float *       sampled_logits = output.sampled_logits;
++        const llama_token * sampled_ids    = output.candidates;
+ 
+         if (sampled_probs) {
+-            const uint32_t sampled_probs_count = llama_get_sampled_probs_count_ith(ctx, idx);
++            const uint32_t sampled_probs_count = output.n_probs;
+             cur.resize(sampled_probs_count);
+             for (uint32_t i = 0; i < sampled_probs_count; ++i) {
+                 cur[i] = llama_token_data{sampled_ids[i], sampled_logits[i], sampled_probs[i]};
+             }
+         } else if (sampled_logits) {
+-            const uint32_t sampled_logits_count = llama_get_sampled_logits_count_ith(ctx, idx);
++            const uint32_t sampled_logits_count = output.n_logits;
+             cur.resize(sampled_logits_count);
+             for (uint32_t i = 0; i < sampled_logits_count; i++) {
+                 cur[i] = llama_token_data{sampled_ids[i], sampled_logits[i], 0.0f};
+             }
+         } else {
+-            const auto * logits = llama_get_logits_ith(ctx, idx);
++            const auto * logits = output.logits;
+             GGML_ASSERT(logits != nullptr);
+             cur.resize(n_vocab);
+             for (llama_token token_id = 0; token_id < n_vocab; token_id++) {
+@@ -604,11 +600,10 @@ struct llama_sampler * common_sampler_get(const struct common_sampler * gsmpl) {
+     return gsmpl->chain;
+ }
+ 
+-llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_context * ctx, int idx, bool grammar_first) {
+-    llama_synchronize(ctx);
+-
+-    // start measuring sampling time after the llama_context synchronization in order to not measure any ongoing async operations
++llama_token common_sampler_sample_from_outputs(common_sampler * gsmpl, const llama_sampling_outputs * outputs, int idx, bool grammar_first) {
+     const auto tm = gsmpl->tm();
++    const int n_vocab = llama_vocab_n_tokens(outputs->vocab);
++    const auto output = outputs->get_sampling_ith(idx);
+ 
+     llama_token id = LLAMA_TOKEN_NULL;
+ 
+@@ -617,12 +612,12 @@ llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_co
+     auto & chain = gsmpl->chain;
+     auto & cur_p = gsmpl->cur_p; // initialized by set_logits
+ 
+-    gsmpl->set_logits(ctx, idx);
++    gsmpl->set_logits(n_vocab, output);
+ 
+     // Check if a backend sampler has already sampled a token in which case we
+     // return that token id directly.
+     {
+-        id = llama_get_sampled_token_ith(ctx, idx);
++        id = output.token;
+ 
+         if (id != LLAMA_TOKEN_NULL) {
+             LOG_DBG("%s: Backend sampler selected token: '%d'. Will not run any CPU samplers\n", __func__, id);
+@@ -671,7 +666,7 @@ llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_co
+ 
+     // resampling:
+     // if the token is not valid, sample again, but first apply the grammar sampler and then the sampling chain
+-    gsmpl->set_logits(ctx, idx);
++    gsmpl->set_logits(n_vocab, output);
+ 
+     llama_sampler_apply(rbudget,  &cur_p);
+ 
+@@ -688,17 +683,26 @@ llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_co
+     return id;
+ }
+ 
++llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_context * ctx, int idx, bool grammar_first) {
++    const auto * outputs = llama_get_sampling_outputs(ctx);
++    return common_sampler_sample_from_outputs(gsmpl, outputs, idx, grammar_first);
++}
++
+ std::vector<llama_token> common_sampler_sample_and_accept_n(struct common_sampler * gsmpl, struct llama_context * ctx, const std::vector<int> & idxs, const llama_tokens & draft, bool grammar_first) {
++    return common_sampler_sample_and_accept_n(gsmpl, llama_get_sampling_outputs(ctx), idxs, draft, grammar_first);
++}
++
++std::vector<llama_token> common_sampler_sample_and_accept_n(common_sampler * gsmpl, const llama_sampling_outputs * outputs, const std::vector<int> & idxs, const llama_tokens & draft, bool grammar_first) {
+     GGML_ASSERT(idxs.size() == draft.size() + 1 && "idxs.size() must be draft.size() + 1");
+ 
+     std::vector<llama_token> result;
+     result.reserve(idxs.size());
+ 
+-    const llama_vocab * vocab = llama_model_get_vocab(llama_get_model(ctx));
++    const llama_vocab * vocab = outputs->vocab;
+ 
+     size_t i = 0;
+     for (; i < draft.size(); i++) {
+-        const llama_token id = common_sampler_sample(gsmpl, ctx, idxs[i], grammar_first);
++        const llama_token id = common_sampler_sample_from_outputs(gsmpl, outputs, idxs[i], grammar_first);
+ 
+         common_sampler_accept(gsmpl, id, true);
+ 
+@@ -712,7 +716,7 @@ std::vector<llama_token> common_sampler_sample_and_accept_n(struct common_sample
+     }
+ 
+     if (i == draft.size()) {
+-        const llama_token id = common_sampler_sample(gsmpl, ctx, idxs[i], grammar_first);
++        const llama_token id = common_sampler_sample_from_outputs(gsmpl, outputs, idxs[i], grammar_first);
+ 
+         common_sampler_accept(gsmpl, id, true);
+ 
+@@ -735,6 +739,10 @@ static float prob_of(const llama_token_data * data, size_t n, llama_token id) {
+ // Preserves the target distribution exactly, and accepts more often than matching does when the
+ // draft samples instead of taking its argmax.
+ std::vector<llama_token> common_sampler_sample_and_accept_n_rejection(struct common_sampler * gsmpl, struct llama_context * ctx, const std::vector<int> & idxs, const llama_tokens & draft, const std::vector<std::vector<llama_token_data>> & draft_q, bool grammar_first) {
++    return common_sampler_sample_and_accept_n_rejection(gsmpl, llama_get_sampling_outputs(ctx), idxs, draft, draft_q, grammar_first);
++}
++
++std::vector<llama_token> common_sampler_sample_and_accept_n_rejection(common_sampler * gsmpl, const llama_sampling_outputs * outputs, const std::vector<int> & idxs, const llama_tokens & draft, const std::vector<std::vector<llama_token_data>> & draft_q, bool grammar_first) {
+     GGML_ASSERT(idxs.size()    == draft.size() + 1 && "idxs.size() must be draft.size() + 1");
+     GGML_ASSERT(draft_q.size() == draft.size() && "draft_q must have one entry per draft token");
+ 
+@@ -751,7 +759,7 @@ std::vector<llama_token> common_sampler_sample_and_accept_n_rejection(struct com
+     size_t i = 0;
+     for (; i < draft.size(); i++) {
+         // leaves the target distribution in the candidate array
+-        const llama_token id_tgt = common_sampler_sample(gsmpl, ctx, idxs[i], grammar_first);
++        const llama_token id_tgt = common_sampler_sample_from_outputs(gsmpl, outputs, idxs[i], grammar_first);
+ 
+         const auto * cur_p = common_sampler_get_candidates(gsmpl, true);
+         const auto & q     = draft_q[i];
+@@ -830,7 +838,7 @@ std::vector<llama_token> common_sampler_sample_and_accept_n_rejection(struct com
+     }
+ 
+     if (i == draft.size()) {
+-        const llama_token id = common_sampler_sample(gsmpl, ctx, idxs[i], grammar_first);
++        const llama_token id = common_sampler_sample_from_outputs(gsmpl, outputs, idxs[i], grammar_first);
+ 
+         common_sampler_accept(gsmpl, id, true);
+ 
+diff --git a/common/sampling.h b/common/sampling.h
+index f19bd27c40f8..3b1bd6316478 100644
+--- a/common/sampling.h
++++ b/common/sampling.h
+@@ -67,6 +67,10 @@ struct llama_sampler * common_sampler_get(const struct common_sampler * gsmpl);
+ //
+ llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_context * ctx, int idx, bool grammar_first = false);
+ 
++struct llama_sampling_outputs;
++// Sample from an acquired batch view without synchronizing again.
++llama_token common_sampler_sample_from_outputs(common_sampler * gsmpl, const llama_sampling_outputs * outputs, int idx, bool grammar_first = false);
++
+ // generalized version of common_sampler_sample
+ //
+ // will cross-reference the sampled tokens with a batch of draft tokens and accept those that match
+@@ -84,9 +88,11 @@ llama_token common_sampler_sample(struct common_sampler * gsmpl, struct llama_co
+ // returns at least 1 token, up to idxs.size()
+ //
+ std::vector<llama_token> common_sampler_sample_and_accept_n(struct common_sampler * gsmpl, struct llama_context * ctx, const std::vector<int> & idxs, const llama_tokens & draft, bool grammar_first = false);
++std::vector<llama_token> common_sampler_sample_and_accept_n(common_sampler * gsmpl, const llama_sampling_outputs * outputs, const std::vector<int> & idxs, const llama_tokens & draft, bool grammar_first = false);
+ 
+ // as above, but verifies by rejection sampling; draft_q holds the draft's candidates per token
+ std::vector<llama_token> common_sampler_sample_and_accept_n_rejection(struct common_sampler * gsmpl, struct llama_context * ctx, const std::vector<int> & idxs, const llama_tokens & draft, const std::vector<std::vector<llama_token_data>> & draft_q, bool grammar_first = false);
++std::vector<llama_token> common_sampler_sample_and_accept_n_rejection(common_sampler * gsmpl, const llama_sampling_outputs * outputs, const std::vector<int> & idxs, const llama_tokens & draft, const std::vector<std::vector<llama_token_data>> & draft_q, bool grammar_first = false);
+ 
+ // assume idxs == [ 0, 1, 2, ..., draft.size() ]
+ std::vector<llama_token> common_sampler_sample_and_accept_n(struct common_sampler * gsmpl, struct llama_context * ctx, const llama_tokens & draft, bool grammar_first = false);
+diff --git a/common/speculative.cpp b/common/speculative.cpp
+index b40eb5535f73..6ce75a9fdb18 100644
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -10,6 +10,8 @@
+ #include "ngram-mod.h"
+ #include "sampling.h"
+ 
++#include "../src/llama-ext.h"
++
+ #include <algorithm>
+ #include <cassert>
+ #include <cmath>
+@@ -394,6 +396,7 @@ struct common_speculative_impl_draft_simple : public common_speculative_impl {
+         int i = 0;
+ 
+         while (n_drafting > 0) {
++            const auto * outputs = llama_get_sampling_outputs(ctx_dft);
+             int i_batch = 0;
+ 
+             batch.clear();
+@@ -405,7 +408,7 @@ struct common_speculative_impl_draft_simple : public common_speculative_impl {
+ 
+                 auto * smpl = smpls[seq_id].get();
+ 
+-                const llama_token id_sampled = common_sampler_sample(smpl, ctx_dft, i_batch, true);
++                const llama_token id_sampled = common_sampler_sample_from_outputs(smpl, outputs, i_batch, true);
+                 ++i_batch;
+ 
+                 const auto * cur_p = common_sampler_get_candidates(smpl, true);
+@@ -842,6 +845,7 @@ struct common_speculative_impl_draft_eagle3 : public common_speculative_impl {
+         int i = 0;
+ 
+         while (n_drafting > 0) {
++            const auto * outputs = llama_get_sampling_outputs(ctx_dft);
+             int i_batch = 0;
+ 
+             batch.clear();
+@@ -853,7 +857,7 @@ struct common_speculative_impl_draft_eagle3 : public common_speculative_impl {
+ 
+                 auto * smpl = smpls[seq_id].get();
+ 
+-                common_sampler_sample(smpl, ctx_dft, i_batch, true);
++                common_sampler_sample_from_outputs(smpl, outputs, i_batch, true);
+                 // pre-norm hidden state of this position becomes g_embd for the next step
+                 const float * prenorm = llama_get_embeddings_nextn_ith(ctx_dft, i_batch);
+                 ++i_batch;
+@@ -1322,6 +1326,8 @@ struct common_speculative_impl_draft_dflash : public common_speculative_impl {
+             return;
+         }
+ 
++        const auto * outputs = llama_get_sampling_outputs(ctx_dft);
++
+         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
+             if (i_block_beg[seq_id] < 0) {
+                 continue;
+@@ -1337,7 +1343,7 @@ struct common_speculative_impl_draft_dflash : public common_speculative_impl {
+ 
+             // greedily read the predicted block at this sequence's noise positions 1..n_block_tokens-1
+             for (int32_t i = 1; i < n_block_tokens; ++i) {
+-                common_sampler_sample(smpl, ctx_dft, beg + i, true);
++                common_sampler_sample_from_outputs(smpl, outputs, beg + i, true);
+ 
+                 const auto * cur_p = common_sampler_get_candidates(smpl, true);
+ 
+@@ -1447,6 +1453,8 @@ struct common_speculative_impl_draft_dspark final : public common_speculative_im
+             return;
+         }
+ 
++        const auto * outputs = llama_get_sampling_outputs(ctx_dft);
++
+         for (llama_seq_id seq_id = 0; seq_id < (llama_seq_id) n_seq; ++seq_id) {
+             if (i_block_beg[seq_id] < 0) {
+                 continue;
+@@ -1471,7 +1479,7 @@ struct common_speculative_impl_draft_dspark final : public common_speculative_im
+                     break;
+                 }
+ 
+-                common_sampler_sample(smpl, ctx_dft, idx, true);
++                common_sampler_sample_from_outputs(smpl, outputs, idx, true);
+ 
+                 const auto * cur_p = common_sampler_get_candidates(smpl, true);
+ 
+@@ -2178,6 +2186,8 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+                 break;
+             }
+ 
++            const auto * outputs = llama_get_sampling_outputs(ctx_dft);
++
+             // rebuild the batch for the next step: the growing-KV paths re-add only the
+             // new token (the KV already holds the prefix), while chained heads re-add the
+             // whole prefix at the next head. dropped sequences are simply not re-added.
+@@ -2190,7 +2200,7 @@ struct common_speculative_impl_draft_mtp : public common_speculative_impl {
+ 
+                 auto * smpl = smpls[seq_id].get();
+ 
+-                const llama_token id_sampled = common_sampler_sample(smpl, ctx_dft, i_last[seq_id], true);
++                const llama_token id_sampled = common_sampler_sample_from_outputs(smpl, outputs, i_last[seq_id], true);
+                 const float * h_row = llama_get_embeddings_nextn_ith(ctx_dft, i_last[seq_id]);
+ 
+                 const auto * cur_p = common_sampler_get_candidates(smpl, true);
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index b66092b17c41..8787bc338cb0 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -23,6 +23,23 @@
+ #include <string>
+ #include <unordered_map>
+ 
++//
++// llama_sampling_outputs
++//
++
++llama_sampling_output_view llama_sampling_outputs::get_sampling_ith(int32_t i) const {
++    int64_t row = i;
++    if (i < 0) {
++        row += (int64_t) sampling.size();
++    } else {
++        if (!output_ids || (size_t) i >= output_ids->size()) {
++            return {};
++        }
++        row = (*output_ids)[i];
++    }
++    return row >= 0 && (size_t) row < sampling.size() ? sampling[row] : llama_sampling_output_view{};
++}
++
+ //
+ // llama_context
+ //
+@@ -1092,6 +1109,29 @@ enum llama_pooling_type llama_context::pooling_type() const {
+     return cparams.pooling_type;
+ }
+ 
++const llama_sampling_outputs * llama_context::get_sampling_outputs() {
++    synchronize();
++    output_reorder();
++
++    sampling_outputs.vocab = &model.vocab;
++    sampling_outputs.output_ids = &output_ids;
++
++    sampling_outputs.sampling.resize(n_outputs);
++    for (uint32_t row = 0; row < n_outputs; ++row) {
++        const int32_t idx = (int32_t) row - (int32_t) n_outputs;
++        auto & output = sampling_outputs.sampling[row];
++        output.token = get_sampled_token_ith(idx);
++        output.probs = get_sampled_probs_ith(idx);
++        output.sampled_logits = get_sampled_logits_ith(idx);
++        output.candidates = get_sampled_candidates_ith(idx);
++        output.n_probs = (uint32_t) get_sampled_probs_count(idx);
++        output.n_logits = (uint32_t) get_sampled_logits_count(idx);
++        output.logits = !output.sampled_logits && logits.has_data() ? get_logits_ith(idx) : nullptr;
++    }
++
++    return &sampling_outputs;
++}
++
+ float * llama_context::get_logits() {
+     output_reorder();
+ 
+@@ -4791,6 +4831,10 @@ bool llama_set_sampler(llama_context * ctx, llama_seq_id seq_id, llama_sampler *
+     return ctx->set_sampler(seq_id, smpl);
+ }
+ 
++const llama_sampling_outputs * llama_get_sampling_outputs(llama_context * ctx) {
++    return ctx->get_sampling_outputs();
++}
++
+ llama_token llama_get_sampled_token_ith(llama_context * ctx, int32_t i) {
+     ctx->synchronize();
+ 
+diff --git a/src/llama-context.h b/src/llama-context.h
+index 45eca4566116..83168d0edaa8 100644
+--- a/src/llama-context.h
++++ b/src/llama-context.h
+@@ -42,6 +42,31 @@ struct llama_memory_buffer {
+ 
+ using llama_memory_buffers = std::map<ggml_backend_buffer_type_t, llama_memory_buffer>;
+ 
++// Borrowed sampling outputs for one row.
++struct llama_sampling_output_view {
++    llama_token token = LLAMA_TOKEN_NULL;
++    const float * probs = nullptr;
++    const float * sampled_logits = nullptr;
++    const llama_token * candidates = nullptr;
++    const float * logits = nullptr;
++    uint32_t n_probs = 0;
++    uint32_t n_logits = 0;
++};
++
++struct llama_sampling_outputs {
++    const llama_vocab * vocab = nullptr;
++
++    // Positive indices are batch token positions; negative indices count from the last output row.
++    // An invalid index returns an empty row.
++    LLAMA_API llama_sampling_output_view get_sampling_ith(int32_t i) const;
++
++private:
++    friend struct llama_context;
++
++    std::vector<llama_sampling_output_view> sampling;
++    const std::vector<int32_t> * output_ids = nullptr;
++};
++
+ struct llama_context {
+     // init scheduler and compute buffers, reserve worst-case graphs
+     llama_context(
+@@ -81,6 +106,8 @@ struct llama_context {
+ 
+     enum llama_pooling_type pooling_type() const;
+ 
++    const llama_sampling_outputs * get_sampling_outputs();
++
+     float * get_logits();
+     float * get_logits_ith(int32_t i);
+ 
+@@ -346,6 +373,8 @@ struct llama_context {
+     llama_memory_ptr memory;
+     llama_moe_cache_ptr moe_cache;
+ 
++    llama_sampling_outputs sampling_outputs;
++
+     // decode output (2-dimensional array: [n_outputs][n_vocab])
+     buffer_view<float> logits = {nullptr, 0};
+ 
+diff --git a/src/llama-ext.h b/src/llama-ext.h
+index 3ac617b0fa03..dd6e74c81b90 100644
+--- a/src/llama-ext.h
++++ b/src/llama-ext.h
+@@ -159,3 +159,9 @@ LLAMA_API uint32_t llama_model_n_tokens_delay(const struct llama_model * model);
+ 
+ // each sequence is paired with an unconditional one at n_seq_max / 2 + seq_id, in a unified KV cache
+ LLAMA_API bool llama_model_classifier_free_guidance(const struct llama_model * model);
++
++struct llama_sampling_outputs;
++
++// Borrowed sampling outputs from the last successful encode/decode. Do not use after the context outputs change or the context is freed.
++// Wait for the current batch and prepare its sampling outputs once. Does not copy output tensors.
++LLAMA_API const llama_sampling_outputs * llama_get_sampling_outputs(llama_context * ctx);
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index 28e01c69b8a9..f90ae8bd8fe4 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -17,6 +17,7 @@
+ #include "common.h"
+ #include "fit.h"
+ #include "llama.h"
++#include "../../src/llama-ext.h"
+ #include "log.h"
+ #include "sampling.h"
+ #include "speculative.h"
+@@ -71,7 +72,7 @@ static common_speculative_output_limits server_output_limits(const common_params
+ // a checkpoint restore dropped tokens the target had accepted - re-accept them rather than verify again
+ static std::vector<llama_token> server_accept_replay(
+         common_sampler * smpl,
+-        llama_context * ctx,
++        const llama_sampling_outputs * outputs,
+         const std::vector<int32_t> & idxs,
+         const llama_tokens & draft) {
+     GGML_ASSERT(idxs.size() == draft.size() + 1);
+@@ -81,12 +82,12 @@ static std::vector<llama_token> server_accept_replay(
+ 
+     for (size_t i = 0; i < draft.size(); ++i) {
+         // the token is discarded - the call is what advances the sampler over this position
+-        common_sampler_sample(smpl, ctx, idxs[i]);
++        common_sampler_sample_from_outputs(smpl, outputs, idxs[i]);
+         common_sampler_accept(smpl, draft[i], true);
+         result.push_back(draft[i]);
+     }
+ 
+-    const llama_token id = common_sampler_sample(smpl, ctx, idxs[draft.size()]);
++    const llama_token id = common_sampler_sample_from_outputs(smpl, outputs, idxs[draft.size()]);
+     common_sampler_accept(smpl, id, true);
+     result.push_back(id);
+ 
+@@ -97,7 +98,8 @@ static std::vector<llama_token> server_accept_replay(
+ // on replay the draft was already accepted before a context checkpoint restore, so repeat the same decisions
+ static std::vector<llama_token> server_sample_and_accept_synth(
+         common_sampler * smpl,
+-        llama_context * ctx,
++        const llama_vocab * vocab,
++        const llama_sampling_outputs * outputs,
+         const std::vector<int32_t> & idxs,
+         const llama_tokens & draft,
+         const std::vector<double> & synth_probs,
+@@ -109,10 +111,9 @@ static std::vector<llama_token> server_sample_and_accept_synth(
+     std::vector<llama_token> result;
+     result.reserve(idxs.size());
+ 
+-    const llama_vocab * vocab = llama_model_get_vocab(llama_get_model(ctx));
+     std::uniform_real_distribution<double> dist(0.0, 1.0);
+     for (size_t i = 0; i < draft.size(); ++i) {
+-        const llama_token id = common_sampler_sample(smpl, ctx, idxs[i]);
++        const llama_token id = common_sampler_sample_from_outputs(smpl, outputs, idxs[i]);
+         const bool accept = is_replay || dist(rng) < synth_probs[i];
+         // do not accept a drafted EOG token - it would end the generation early
+         // on replay the last token is from the target and can be EOG, so skip this check
+@@ -130,7 +131,7 @@ static std::vector<llama_token> server_sample_and_accept_synth(
+         return result;
+     }
+ 
+-    const llama_token id = common_sampler_sample(smpl, ctx, idxs[draft.size()]);
++    const llama_token id = common_sampler_sample_from_outputs(smpl, outputs, idxs[draft.size()]);
+     common_sampler_accept(smpl, id, true);
+     result.push_back(id);
+ 
+@@ -4730,6 +4731,7 @@ struct server_context_impl {
+                 slot.task->params.sampling.preserved_tokens.find(token) != slot.task->params.sampling.preserved_tokens.end();
+         };
+ 
++        const llama_sampling_outputs * outputs = nullptr;
+         iterate(slots, [&](server_slot & slot) {
+             // optionally send prompt processing progress
+             if (slot.state == SLOT_STATE_PROCESSING_PROMPT || slot.state == SLOT_STATE_DONE_PROMPT) {
+@@ -4788,7 +4790,10 @@ struct server_context_impl {
+             llama_token id;
+             {
+                 scoped_timer timer(t_sampl, n_sampl);
+-                id = common_sampler_sample(slot.smpl.get(), slot.ctx_tgt, tok_idx);
++                if (!outputs) {
++                    outputs = llama_get_sampling_outputs(ctx_tgt);
++                }
++                id = common_sampler_sample_from_outputs(slot.smpl.get(), outputs, tok_idx);
+             }
+ 
+             slot.i_batch = -1;
+@@ -4855,18 +4860,22 @@ struct server_context_impl {
+                 // drafters that fill no distribution fall back here
+                 const bool use_rejection = slot.use_spec_rejection() && !slot.spec_draft_q.empty();
+ 
++                if (!outputs) {
++                    outputs = llama_get_sampling_outputs(ctx_tgt);
++                }
++
+                 std::vector<llama_token> accepted;
+                 if (!synth_probs.empty()) {
+                     // synthetic acceptance replaces verification entirely, so it comes first
+                     accepted = server_sample_and_accept_synth(
+-                            slot.smpl.get(), slot.ctx_tgt, spec_i_batch, slot.spec_draft,
++                            slot.smpl.get(), vocab, outputs, spec_i_batch, slot.spec_draft,
+                             synth_probs, slot.spec_synth_rng, slot.spec_is_replay);
+                 } else if (slot.spec_is_replay && slot.use_spec_rejection()) {
+-                    accepted = server_accept_replay(slot.smpl.get(), slot.ctx_tgt, spec_i_batch, slot.spec_draft);
++                    accepted = server_accept_replay(slot.smpl.get(), outputs, spec_i_batch, slot.spec_draft);
+                 } else if (use_rejection) {
+-                    accepted = common_sampler_sample_and_accept_n_rejection(slot.smpl.get(), slot.ctx_tgt, spec_i_batch, slot.spec_draft, slot.spec_draft_q);
++                    accepted = common_sampler_sample_and_accept_n_rejection(slot.smpl.get(), outputs, spec_i_batch, slot.spec_draft, slot.spec_draft_q);
+                 } else {
+-                    accepted = common_sampler_sample_and_accept_n(slot.smpl.get(), slot.ctx_tgt, spec_i_batch, slot.spec_draft);
++                    accepted = common_sampler_sample_and_accept_n(slot.smpl.get(), outputs, spec_i_batch, slot.spec_draft);
+                 }
+ 
+                 GGML_ASSERT(accepted.size() >= 1);

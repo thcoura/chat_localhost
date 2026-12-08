@@ -1,0 +1,23 @@
+server, speculative, llama-context: fixed losses of the mixed batch (prompt + generating slots)
+
+Three switches, all off by default; with them off nothing changes.
+
+- LLAMA_LANE_MIXED=1 (llama_context::decode): a batch whose first ubatch is small and has outputs (the generated
+  tokens of several slots, then the ubatches of a prompt) keeps lane 0 for the small ubatch; the prompt ubatches go
+  round lanes 1..n-1. Lane 0 no longer swaps between its graph with outputs and a prompt graph (both were rebuilt
+  every batch), and the lazy logits of lane 0 are fetched only when a ubatch is about to run on lane 0 again, so the
+  blocking copy no longer sits between the small ubatch and the prompt ubatches.
+- LLAMA_MTP_PROMPT_TAIL_SEQ=1 (common_speculative MTP process, server decode): the LLAMA_MTP_PROMPT_TAIL skip is
+  decided per sequence (common/speculative-tail.h). Before, any generating slot made the minimum 0 and the slot in
+  prefill paid the MTP catch-up of the last 512 prompt tokens of every batch; now only that sequence skips, as when
+  it is alone.
+- LLAMA_SERVER_GEN_PROMPT_UB=k (server pre_decode): while a slot generates, at most k*n_ubatch + c prompt tokens per
+  iteration (c = the prompt tokens that share the first ubatch with the generated ones), in whole ubatches. With
+  4 lanes and LLAMA_LANE_MIXED, k=3 gives one 512-token ubatch per prompt lane and no 504-token remainder.
+
+Measured, F1.4 scenario (3 agents at ~240K tokens generating, a 4th arrives with 227517 prompt tokens), t51 base
+-> these three on (k=3): 4th agent prefill 6022 -> 6591 tok/s, generating agents during it 5.6-6.1 -> 8.0-8.8
+tok/s, longest gap 0.406 -> 0.320 s, GPU0 88 % / 266 W -> 79 % / 281 W, GPU1 74 % / 245 W -> 95 % / 263 W, VRAM
+peak 15548 -> 15546 MiB. The 4th agent's answer md5 is the same in every run with the switches on.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

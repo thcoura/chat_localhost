@@ -1,0 +1,26 @@
+[2026-12-04 15:56:31] patched load ok=1
+[2026-12-04 16:03:34] patched cold 4x121K wall=171.6s
+[2026-12-04 16:03:34] patched round1 wall=12.0s prompt=19996
+[2026-12-04 16:03:34] patched round2 wall=12.7s prompt=20810
+[2026-12-04 16:03:34] patched round3 wall=12.3s prompt=19750
+[2026-12-04 16:03:34] patched big session prompt_n=307127 wall=162.5s
+[2026-12-04 16:03:34] patched agent0 returns prompt_n=138246 cache_n=0 wall=51.6s
+[2026-12-04 16:03:34] patched purges=2
+[2026-12-04 16:03:38] base load ok=1
+[2026-12-04 16:10:39] base cold 4x121K wall=172.0s
+[2026-12-04 16:10:39] base round1 wall=12.1s prompt=19996
+[2026-12-04 16:10:39] base round2 wall=12.6s prompt=20810
+[2026-12-04 16:10:39] base round3 wall=12.5s prompt=19750
+[2026-12-04 16:10:39] base big session prompt_n=307127 wall=161.3s
+[2026-12-04 16:10:39] base agent0 returns prompt_n=138246 cache_n=0 wall=50.4s
+[2026-12-04 16:10:39] base purges=2
+[2026-12-04 16:10:40] LAZY DONE
+[2026-12-04 16:11:47] patched load ok=1
+[2026-12-04 16:18:02] patched cold 4x121K wall=171.7s
+[2026-12-04 16:18:02] patched round1 wall=11.7s prompt=19996
+[2026-12-04 16:18:02] patched round2 wall=12.8s prompt=20810
+[2026-12-04 16:18:02] patched round3 wall=12.1s prompt=19751
+[2026-12-04 16:18:02] patched big session prompt_n=307127 wall=162.6s
+[2026-12-04 16:18:02] patched agent0 returns prompt_n=1537 cache_n=136709 wall=4.7s
+[2026-12-04 16:18:02] patched purges=2
+[2026-12-04 16:18:03] LAZY DONE

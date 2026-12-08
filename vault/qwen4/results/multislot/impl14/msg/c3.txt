@@ -1,0 +1,13 @@
+qwen4exp: LLAMA_PLE_PREFETCH_SKIP_SMALL skips the page-prefetch hint of the PLE table for small ubatches
+
+The per-layer embedding table (10.7 GiB, read lazily from the mapped file) gets one madvise(MADV_WILLNEED) per page range
+of the 16 rows of each token before the CPU get_rows reads them: 128 rows per target decode with four agents, ~0.05 ms
+per decode by a micro-test with warm pages. With LLAMA_PLE_PREFETCH_SKIP_SMALL=N a ubatch of N tokens or fewer skips the
+hint; prompt ubatches keep it. The rows read are the same; a row whose page left the page cache then faults inside the
+graph's CPU part instead of being read ahead here. The MTP draft graph does not read this table. Counters at WARN and at
+exit. Off by default.
+
+Measured only inside the kept bundle of implementation14 (bin_wip_t85_ur, four warm agents at ~977K in all): 605.8 ->
+620.2 tok/s, the same 8 md5s, 1920 hints and 2686 skips in the run.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

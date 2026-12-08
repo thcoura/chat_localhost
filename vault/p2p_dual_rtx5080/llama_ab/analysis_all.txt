@@ -1,0 +1,105 @@
+block      config    test    depth   mean t/s       sd    cv%   n
+B1_p2p     L         pp512       0    2613.00    16.20   0.62   5
+B1_p2p     L         pp512   32768    1909.40     9.04   0.47   5
+B1_p2p     L         tg128       0      63.85     0.00   0.00   5
+B1_p2p     L         tg128   32768      54.32     0.02   0.04   5
+B1_p2p     L_again   pp512       0    2607.88    15.52   0.60   5
+B1_p2p     L_again   pp512   32768    1902.90    10.49   0.55   5
+B1_p2p     L_again   tg128       0      63.83     0.01   0.02   5
+B1_p2p     L_again   tg128   32768      54.32     0.03   0.05   5
+B1_p2p     T_int     pp512       0    1748.80     2.64   0.15   5
+B1_p2p     T_int     pp512   32768    1530.74    23.24   1.52   5
+B1_p2p     T_int     tg128       0      89.75     0.21   0.24   5
+B1_p2p     T_int     tg128   32768      80.63     0.33   0.41   5
+B1_p2p     T_nccl    pp512       0    1881.38     4.96   0.26   5
+B1_p2p     T_nccl    pp512   32768    1627.88    25.78   1.58   5
+B1_p2p     T_nccl    tg128       0      78.11     0.14   0.18   5
+B1_p2p     T_nccl    tg128   32768      72.83     0.26   0.35   5
+B2_stock   L         pp512       0    2613.28    15.97   0.61   5
+B2_stock   L         pp512   32768    1908.89     9.24   0.48   5
+B2_stock   L         tg128       0      63.87     0.01   0.01   5
+B2_stock   L         tg128   32768      54.35     0.03   0.05   5
+B2_stock   L_again   pp512       0    2608.94    15.64   0.60   5
+B2_stock   L_again   pp512   32768    1903.61     8.56   0.45   5
+B2_stock   L_again   tg128       0      63.87     0.00   0.01   5
+B2_stock   L_again   tg128   32768      54.34     0.03   0.05   5
+B2_stock   T_int     pp512       0    1748.44     2.58   0.15   5
+B2_stock   T_int     pp512   32768    1529.89    24.09   1.57   5
+B2_stock   T_int     tg128       0      89.76     0.23   0.26   5
+B2_stock   T_int     tg128   32768      80.65     0.33   0.40   5
+B2_stock   T_nccl    pp512       0    1883.41     4.32   0.23   5
+B2_stock   T_nccl    pp512   32768    1630.86    26.74   1.64   5
+B2_stock   T_nccl    tg128       0      78.08     0.03   0.04   5
+B2_stock   T_nccl    tg128   32768      72.84     0.26   0.35   5
+B3_p2p     L         pp512       0    2611.30    16.93   0.65   5
+B3_p2p     L         pp512   32768    1905.18     9.26   0.49   5
+B3_p2p     L         tg128       0      63.87     0.01   0.02   5
+B3_p2p     L         tg128   32768      54.34     0.03   0.05   5
+B3_p2p     L_again   pp512       0    2606.96    15.11   0.58   5
+B3_p2p     L_again   pp512   32768    1902.24     8.72   0.46   5
+B3_p2p     L_again   tg128       0      63.87     0.01   0.02   5
+B3_p2p     L_again   tg128   32768      54.33     0.03   0.05   5
+B3_p2p     T_int     pp512       0    1748.60     2.29   0.13   5
+B3_p2p     T_int     pp512   32768    1530.67    23.68   1.55   5
+B3_p2p     T_int     tg128       0      89.83     0.21   0.24   5
+B3_p2p     T_int     tg128   32768      80.67     0.34   0.42   5
+B3_p2p     T_nccl    pp512       0    1880.83     3.78   0.20   5
+B3_p2p     T_nccl    pp512   32768    1631.17    26.48   1.62   5
+B3_p2p     T_nccl    tg128       0      78.16     0.16   0.20   5
+B3_p2p     T_nccl    tg128   32768      72.86     0.26   0.35   5
+
+relative to L in the same block (mean ratio; |diff| < 2 sd of L counted as noise):
+  B1_p2p     L_again   pp512  d=0       0.998x  (2607.88 vs 2613.00)  noise
+  B1_p2p     L_again   pp512  d=32768   0.997x  (1902.90 vs 1909.40)  noise
+  B1_p2p     L_again   tg128  d=0       1.000x  (63.83 vs 63.85)  slower
+  B1_p2p     L_again   tg128  d=32768   1.000x  (54.32 vs 54.32)  noise
+  B1_p2p     T_int     pp512  d=0       0.669x  (1748.80 vs 2613.00)  slower
+  B1_p2p     T_int     pp512  d=32768   0.802x  (1530.74 vs 1909.40)  slower
+  B1_p2p     T_int     tg128  d=0       1.405x  (89.75 vs 63.85)  FASTER
+  B1_p2p     T_int     tg128  d=32768   1.484x  (80.63 vs 54.32)  FASTER
+  B1_p2p     T_nccl    pp512  d=0       0.720x  (1881.38 vs 2613.00)  slower
+  B1_p2p     T_nccl    pp512  d=32768   0.853x  (1627.88 vs 1909.40)  slower
+  B1_p2p     T_nccl    tg128  d=0       1.223x  (78.11 vs 63.85)  FASTER
+  B1_p2p     T_nccl    tg128  d=32768   1.341x  (72.83 vs 54.32)  FASTER
+  B2_stock   L_again   pp512  d=0       0.998x  (2608.94 vs 2613.28)  noise
+  B2_stock   L_again   pp512  d=32768   0.997x  (1903.61 vs 1908.89)  noise
+  B2_stock   L_again   tg128  d=0       1.000x  (63.87 vs 63.87)  noise
+  B2_stock   L_again   tg128  d=32768   1.000x  (54.34 vs 54.35)  noise
+  B2_stock   T_int     pp512  d=0       0.669x  (1748.44 vs 2613.28)  slower
+  B2_stock   T_int     pp512  d=32768   0.801x  (1529.89 vs 1908.89)  slower
+  B2_stock   T_int     tg128  d=0       1.405x  (89.76 vs 63.87)  FASTER
+  B2_stock   T_int     tg128  d=32768   1.484x  (80.65 vs 54.35)  FASTER
+  B2_stock   T_nccl    pp512  d=0       0.721x  (1883.41 vs 2613.28)  slower
+  B2_stock   T_nccl    pp512  d=32768   0.854x  (1630.86 vs 1908.89)  slower
+  B2_stock   T_nccl    tg128  d=0       1.222x  (78.08 vs 63.87)  FASTER
+  B2_stock   T_nccl    tg128  d=32768   1.340x  (72.84 vs 54.35)  FASTER
+  B3_p2p     L_again   pp512  d=0       0.998x  (2606.96 vs 2611.30)  noise
+  B3_p2p     L_again   pp512  d=32768   0.998x  (1902.24 vs 1905.18)  noise
+  B3_p2p     L_again   tg128  d=0       1.000x  (63.87 vs 63.87)  noise
+  B3_p2p     L_again   tg128  d=32768   1.000x  (54.33 vs 54.34)  noise
+  B3_p2p     T_int     pp512  d=0       0.670x  (1748.60 vs 2611.30)  slower
+  B3_p2p     T_int     pp512  d=32768   0.803x  (1530.67 vs 1905.18)  slower
+  B3_p2p     T_int     tg128  d=0       1.407x  (89.83 vs 63.87)  FASTER
+  B3_p2p     T_int     tg128  d=32768   1.485x  (80.67 vs 54.34)  FASTER
+  B3_p2p     T_nccl    pp512  d=0       0.720x  (1880.83 vs 2611.30)  slower
+  B3_p2p     T_nccl    pp512  d=32768   0.856x  (1631.17 vs 1905.18)  slower
+  B3_p2p     T_nccl    tg128  d=0       1.224x  (78.16 vs 63.87)  FASTER
+  B3_p2p     T_nccl    tg128  d=32768   1.341x  (72.86 vs 54.34)  FASTER
+
+across blocks, same config (vs first block listed):
+  L         pp512  d=0      B1_p2p=2613.00 (1.000x)  B2_stock=2613.28 (1.000x)  B3_p2p=2611.30 (0.999x)
+  L         pp512  d=32768  B1_p2p=1909.40 (1.000x)  B2_stock=1908.89 (1.000x)  B3_p2p=1905.18 (0.998x)
+  L         tg128  d=0      B1_p2p=63.85 (1.000x)  B2_stock=63.87 (1.000x)  B3_p2p=63.87 (1.000x)
+  L         tg128  d=32768  B1_p2p=54.32 (1.000x)  B2_stock=54.35 (1.001x)  B3_p2p=54.34 (1.000x)
+  L_again   pp512  d=0      B1_p2p=2607.88 (1.000x)  B2_stock=2608.94 (1.000x)  B3_p2p=2606.96 (1.000x)
+  L_again   pp512  d=32768  B1_p2p=1902.90 (1.000x)  B2_stock=1903.61 (1.000x)  B3_p2p=1902.24 (1.000x)
+  L_again   tg128  d=0      B1_p2p=63.83 (1.000x)  B2_stock=63.87 (1.001x)  B3_p2p=63.87 (1.001x)
+  L_again   tg128  d=32768  B1_p2p=54.32 (1.000x)  B2_stock=54.34 (1.000x)  B3_p2p=54.33 (1.000x)
+  T_int     pp512  d=0      B1_p2p=1748.80 (1.000x)  B2_stock=1748.44 (1.000x)  B3_p2p=1748.60 (1.000x)
+  T_int     pp512  d=32768  B1_p2p=1530.74 (1.000x)  B2_stock=1529.89 (0.999x)  B3_p2p=1530.67 (1.000x)
+  T_int     tg128  d=0      B1_p2p=89.75 (1.000x)  B2_stock=89.76 (1.000x)  B3_p2p=89.83 (1.001x)
+  T_int     tg128  d=32768  B1_p2p=80.63 (1.000x)  B2_stock=80.65 (1.000x)  B3_p2p=80.67 (1.001x)
+  T_nccl    pp512  d=0      B1_p2p=1881.38 (1.000x)  B2_stock=1883.41 (1.001x)  B3_p2p=1880.83 (1.000x)
+  T_nccl    pp512  d=32768  B1_p2p=1627.88 (1.000x)  B2_stock=1630.86 (1.002x)  B3_p2p=1631.17 (1.002x)
+  T_nccl    tg128  d=0      B1_p2p=78.11 (1.000x)  B2_stock=78.08 (1.000x)  B3_p2p=78.16 (1.001x)
+  T_nccl    tg128  d=32768  B1_p2p=72.83 (1.000x)  B2_stock=72.84 (1.000x)  B3_p2p=72.86 (1.000x)

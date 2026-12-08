@@ -1,0 +1,25 @@
+[2026-12-04 19:50:53] server base  ok=1
+[2026-12-04 19:50:53] c0_base no slot to restore <HTTPError 400: 'Bad Request'>
+[2026-12-04 19:57:42] c0_base F2 seed=2001 ok_quick=True gen=1722 409.8s
+[2026-12-04 19:57:45] c0_base saved slot 979095
+[2026-12-04 19:58:46] c0_base H2 seed=2001 ok_quick=False gen=5255 61.9s
+[2026-12-04 19:59:05] c0_base F2 seed=2002 ok_quick=True gen=1564 18.7s
+[2026-12-04 20:00:36] c0_base H2 seed=2002 ok_quick=False gen=7749 90.8s
+[2026-12-04 20:00:57] c0_base F2 seed=2003 ok_quick=True gen=1767 21.4s
+[2026-12-04 20:01:17] c0_base H2 seed=2003 ok_quick=False gen=1642 19.8s
+[2026-12-04 20:01:20] c1_xhigh restored 979095
+[2026-12-04 20:08:33] c1_xhigh F2 seed=2001 ok_quick=True gen=3330 433.1s
+[2026-12-04 20:08:46] c1_xhigh H2 seed=2001 ok_quick=False gen=1132 13.4s
+[2026-12-04 20:09:13] c1_xhigh F2 seed=2002 ok_quick=True gen=2239 26.9s
+[2026-12-04 20:10:36] c1_xhigh H2 seed=2002 ok_quick=False gen=7112 82.8s
+[2026-12-04 20:10:58] c1_xhigh F2 seed=2003 ok_quick=True gen=1861 21.9s
+[2026-12-04 20:12:52] c1_xhigh H2 seed=2003 ok_quick=False gen=9705 114.6s
+[2026-12-04 20:12:57] server topk4096 --override-kv qwen4exp.attention.indexer.top_k=int:4096 ok=1
+[2026-12-04 20:13:00] c2_topk4096 restored 979095
+[2026-12-04 20:13:16] c2_topk4096 F2 seed=2001 ok_quick=False gen=1295 15.8s
+[2026-12-04 20:13:46] c2_topk4096 H2 seed=2001 ok_quick=False gen=2493 30.0s
+[2026-12-04 20:13:57] c2_topk4096 F2 seed=2002 ok_quick=True gen=938 11.7s
+[2026-12-04 20:14:05] c2_topk4096 H2 seed=2002 ok_quick=False gen=621 8.0s
+[2026-12-04 20:14:21] c2_topk4096 F2 seed=2003 ok_quick=True gen=1211 15.5s
+[2026-12-04 20:14:39] c2_topk4096 H2 seed=2003 ok_quick=False gen=1433 18.0s
+[2026-12-04 20:14:40] PROBE DONE

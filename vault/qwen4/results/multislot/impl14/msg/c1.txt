@@ -1,0 +1,19 @@
+sched, meta, cuda: GGML_SCHED_INPUT_PACK uploads the small host inputs of a meta split in one kernel per device
+
+With four agents generating at full context each decode (target, MTP catch-up and draft) uploaded ~16 small host inputs
+per device with one cudaMemcpyAsync each, ~100 us of host time per decode inside the device pause (trace of
+implementation13). With GGML_SCHED_INPUT_PACK=1 the scheduler collects the inputs of up to 4096 B of a split on a meta
+backend and flushes them before the split computes: ggml_backend_meta_set_tensors_packed (own header
+ggml-meta-input-pack.h) sends the mirrored contiguous ones with ggml_backend_cuda_set_tensors_packed (proc address,
+ggml-cuda/input-pack.cuh): a copy into a slot of a pinned mapped ring (8 x 64 KiB per CUDA context) and one kernel on
+the backend stream that writes each input to its address. A slot is reused only after the event recorded behind the
+kernel that read it. Every device accepts the batch in a dry run before any is queued; otherwise every input takes the
+per-tensor path as before. Same bytes, same stream order. Counters at WARN (calls, packed, not mirrored, refused, the
+first refused batches). Off by default.
+
+Measured alone (implementation13, bin_wip_t77_ur, four warm agents at ~977K in all): 605.8 -> 610.8 tok/s, the same 8
+md5s. In the kept bundle of implementation14 (with GGML_BACKEND_SYNC_SKIP_IDLE, LLAMA_PLE_PREFETCH_SKIP_SMALL,
+LLAMA_HOST_READ_EVENT_SMALL_UBATCH and -t 1 -tb 1, bin_wip_t85_ur): 605.8 -> 620.2 tok/s, step 12.33 -> 12.03 ms, GPU0
+88 -> 96 % at 204 -> 212 W, GPU1 96 -> 89 % at 186 -> 189 W, VRAM peak 15556 MiB, the same 8 md5s.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

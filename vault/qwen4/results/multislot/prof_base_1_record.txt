@@ -1,0 +1,2 @@
+[ perf record: Woken up 30 times to write data ]
+[ perf record: Captured and wrote 7.303 MB $MODELS_DIR/qwen4/results/multislot/prof_base_1.data (47772 samples) ]

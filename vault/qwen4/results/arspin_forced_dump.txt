@@ -1,0 +1,10 @@
+Opening GPU coredump: $MODELS_DIR/qwen4/prompts/gpucore/gpucore_3083357_1796568256
+[Current focus set to CUDA kernel 0, grid 42, block (0,0,0), thread (0,0,0), device 0, sm 0, warp 1, lane 0]
+
+CUDA Exception: Warp MMU Fault
+The exception was triggered at PC 0x1000573d690  void ggml_cuda_ar_kernel<float, __nv_bfloat16>(float const*, float*, __nv_bfloat16*, __nv_bfloat16 const*, int, int*, int*, int, long, int*)
+#0  0x000001000573d6e0 in void ggml_cuda_ar_kernel<float, __nv_bfloat16>(float const*, float*, __nv_bfloat16*, __nv_bfloat16 const*, int, int*, int*, int, long, int*)<<<(8,1,1),(256,1,1)>>> ()
+  Kernel Dev Grid Status                 SMs Mask GridDim  BlockDim Invocation                                  
+*      0   0   42 Active 0x00000000000000000000ff (8,1,1) (256,1,1) ggml_cuda_ar_kernel<float, __nv_bfloat16>() 
+#0  0x000001000573d6e0 in void ggml_cuda_ar_kernel<float, __nv_bfloat16>(float const*, float*, __nv_bfloat16*, __nv_bfloat16 const*, int, int*, int*, int, long, int*)<<<(8,1,1),(256,1,1)>>> ()
+exit=0

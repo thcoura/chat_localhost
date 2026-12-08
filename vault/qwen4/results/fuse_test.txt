@@ -1,0 +1,16 @@
+== perf, fuse 0
+  LIGHTNING_INDEXER(hsk=128,nh=4,kv=245760,nb=256,ns=1,nm=1,type_K=q4_0):               1720 runs -   581.88 us/run -  64.99 GFLOP/run - 111.69 TFLOPS
+  LIGHTNING_INDEXER(hsk=128,nh=4,kv=245760,nb=128,ns=1,nm=1,type_K=q4_0):               3344 runs -   299.37 us/run -  32.50 GFLOP/run - 108.55 TFLOPS
+  LIGHTNING_INDEXER_TOP_K(hsk=128,nh=4,kv=245760,nb=128,ns=1,nm=1,type_K=q4_0):                 3420 runs -   292.58 us/run -  32.50 GFLOP/run - 111.07 TFLOPS
+  TOP_K(type=f32,ne=[245760,256,1,1],k=512,ties=0):                     2466 runs -   406.97 us/run -   246272 kB/run -  577.10 GB/s
+== perf, fuse 1
+  LIGHTNING_INDEXER(hsk=128,nh=4,kv=245760,nb=256,ns=1,nm=1,type_K=q4_0):               1724 runs -   580.25 us/run -  64.99 GFLOP/run - 112.01 TFLOPS
+  LIGHTNING_INDEXER(hsk=128,nh=4,kv=245760,nb=128,ns=1,nm=1,type_K=q4_0):               3344 runs -   299.22 us/run -  32.50 GFLOP/run - 108.60 TFLOPS
+  LIGHTNING_INDEXER_TOP_K(hsk=128,nh=4,kv=245760,nb=128,ns=1,nm=1,type_K=q4_0):                 3728 runs -   268.26 us/run -  32.50 GFLOP/run - 121.14 TFLOPS
+  TOP_K(type=f32,ne=[245760,256,1,1],k=512,ties=0):                     2466 runs -   405.88 us/run -   246272 kB/run -  578.66 GB/s
+== perf, fuse 1, slow rows every 7
+  LIGHTNING_INDEXER_TOP_K(hsk=128,nh=4,kv=245760,nb=128,ns=1,nm=1,type_K=q4_0):                  796 runs -  1257.64 us/run -  32.50 GFLOP/run -  25.84 TFLOPS
+== test LIGHTNING_INDEXER:       1   258/258 tests passed 
+== test LIGHTNING_INDEXER_IDX:       1   53/53 tests passed 
+== test TOP_K:       1   534/534 tests passed 
+FUSE MICRO DONE

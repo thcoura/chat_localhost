@@ -1,0 +1,25 @@
+--- draft sampling and the output distribution 2026-12-07 14:42:45 bin_wip_t42_ur
+greedy samples 400 distinct continuations 29 example [501, 3303, 11, 23327]
+   last request: draft acceptance = 1.00000 (    1 accepted /     1 generated), mean len =  2.00
+probabilistic samples 400 distinct continuations 29 example [501, 3303, 11, 23327]
+   last request: draft acceptance = 1.00000 (    1 accepted /     1 generated), mean len =  2.00
+token 1: distinct greedy 7 / probabilistic 7; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.115, TV(prob half 1, half 2) = 0.115
+token 2: distinct greedy 6 / probabilistic 6; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.115, TV(prob half 1, half 2) = 0.115
+token 3: distinct greedy 7 / probabilistic 7; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.075, TV(prob half 1, half 2) = 0.075
+token 4: distinct greedy 13 / probabilistic 13; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.175, TV(prob half 1, half 2) = 0.175
+SPEC DIST DONE 14:44:58
+--- draft sampling and the output distribution 2026-12-07 14:45:23 bin_wip_t42_ur
+greedy samples 300 distinct continuations 300 example [501, 3303, 11, 23327, 11, 324, 164881, 11, 10197, 69, 4783,
+   last request: draft acceptance = 0.64286 (   18 accepted /    28 generated), mean len =  1.64
+probabilistic samples 300 distinct continuations 300 example [501, 3303, 11, 23327, 11, 324, 164881, 11, 85183, 11, 11751
+   last request: draft acceptance = 0.74074 (   20 accepted /    27 generated), mean len =  1.74
+seeds with the same continuation in both modes: 0 of 300; tokens per sample 48
+token 1: distinct greedy 7 / probabilistic 7; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.127, TV(prob half 1, half 2) = 0.127
+token 2: distinct greedy 6 / probabilistic 6; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.127, TV(prob half 1, half 2) = 0.127
+token 3: distinct greedy 5 / probabilistic 5; TV(greedy, probabilistic) = 0.000; noise floor TV(greedy half 1, half 2) = 0.093, TV(prob half 1, half 2) = 0.093
+token 4: distinct greedy 13 / probabilistic 14; TV(greedy, probabilistic) = 0.050; noise floor TV(greedy half 1, half 2) = 0.167, TV(prob half 1, half 2) = 0.093
+token 13: distinct greedy 51 / probabilistic 55; TV(greedy, probabilistic) = 0.187; noise floor TV(greedy half 1, half 2) = 0.313, TV(prob half 1, half 2) = 0.273
+token 25: distinct greedy 98 / probabilistic 100; TV(greedy, probabilistic) = 0.293; noise floor TV(greedy half 1, half 2) = 0.393, TV(prob half 1, half 2) = 0.367
+token 37: distinct greedy 120 / probabilistic 136; TV(greedy, probabilistic) = 0.383; noise floor TV(greedy half 1, half 2) = 0.460, TV(prob half 1, half 2) = 0.507
+token 48: distinct greedy 142 / probabilistic 147; TV(greedy, probabilistic) = 0.437; noise floor TV(greedy half 1, half 2) = 0.527, TV(prob half 1, half 2) = 0.507
+SPEC DIST DONE 14:49:02

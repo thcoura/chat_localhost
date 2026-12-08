@@ -1,0 +1,125 @@
+[2026-12-05 06:15:13] full load ok=1 env=X=1
+[2026-12-05 06:15:22] full   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=235.3
+[2026-12-05 06:15:22] full   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=229.7
+[2026-12-05 06:15:22] full   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=216.4
+[2026-12-05 06:15:22] full   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=236.3
+[2026-12-05 06:15:22] full   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=237.5
+[2026-12-05 06:15:22] full   translation        pred= 192 draft= 105 acc=  85 rate=0.809 tok/s=237.9
+[2026-12-05 06:15:22] full   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=215.0
+[2026-12-05 06:15:22] full   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=237.3
+[2026-12-05 06:15:22] full   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=234.5
+[2026-12-05 06:15:22] full 
+[2026-12-05 06:15:22] full Aggregate: {
+[2026-12-05 06:15:22] full   "n_requests": 9,
+[2026-12-05 06:15:22] full   "total_predicted": 1629,
+[2026-12-05 06:15:22] full   "total_draft": 915,
+[2026-12-05 06:15:22] full   "total_draft_accepted": 700,
+[2026-12-05 06:15:22] full   "aggregate_accept_rate": 0.765,
+[2026-12-05 06:15:22] full   "wall_s_total": 8.41
+[2026-12-05 06:15:22] full }
+[2026-12-05 06:15:22] full Wrote $MODELS_DIR/qwen4/results/prefix_bench_full.json
+[2026-12-05 06:15:27] p124160 load ok=1 env=LLAMA_MTP_DRAFT_PREFIX=124160
+[2026-12-05 06:15:35] p124160   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=241.8
+[2026-12-05 06:15:35] p124160   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=236.2
+[2026-12-05 06:15:35] p124160   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=222.3
+[2026-12-05 06:15:35] p124160   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=243.1
+[2026-12-05 06:15:35] p124160   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=244.1
+[2026-12-05 06:15:35] p124160   translation        pred= 192 draft= 110 acc=  80 rate=0.727 tok/s=230.6
+[2026-12-05 06:15:35] p124160   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=220.9
+[2026-12-05 06:15:35] p124160   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=243.8
+[2026-12-05 06:15:35] p124160   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=240.6
+[2026-12-05 06:15:35] p124160 
+[2026-12-05 06:15:35] p124160 Aggregate: {
+[2026-12-05 06:15:35] p124160   "n_requests": 9,
+[2026-12-05 06:15:35] p124160   "total_predicted": 1629,
+[2026-12-05 06:15:35] p124160   "total_draft": 920,
+[2026-12-05 06:15:35] p124160   "total_draft_accepted": 695,
+[2026-12-05 06:15:35] p124160   "aggregate_accept_rate": 0.7554,
+[2026-12-05 06:15:35] p124160   "wall_s_total": 8.27
+[2026-12-05 06:15:35] p124160 }
+[2026-12-05 06:15:35] p124160 Wrote $MODELS_DIR/qwen4/results/prefix_bench_p124160.json
+[2026-12-05 06:15:40] p160000 load ok=1 env=LLAMA_MTP_DRAFT_PREFIX=160000
+[2026-12-05 06:15:49] p160000   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=240.0
+[2026-12-05 06:15:49] p160000   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=234.3
+[2026-12-05 06:15:49] p160000   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=220.5
+[2026-12-05 06:15:49] p160000   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=240.9
+[2026-12-05 06:15:49] p160000   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=242.1
+[2026-12-05 06:15:49] p160000   translation        pred= 192 draft= 110 acc=  80 rate=0.727 tok/s=231.4
+[2026-12-05 06:15:49] p160000   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=219.2
+[2026-12-05 06:15:49] p160000   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=242.0
+[2026-12-05 06:15:49] p160000   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=238.8
+[2026-12-05 06:15:49] p160000 
+[2026-12-05 06:15:49] p160000 Aggregate: {
+[2026-12-05 06:15:49] p160000   "n_requests": 9,
+[2026-12-05 06:15:49] p160000   "total_predicted": 1629,
+[2026-12-05 06:15:49] p160000   "total_draft": 920,
+[2026-12-05 06:15:49] p160000   "total_draft_accepted": 695,
+[2026-12-05 06:15:49] p160000   "aggregate_accept_rate": 0.7554,
+[2026-12-05 06:15:49] p160000   "wall_s_total": 8.31
+[2026-12-05 06:15:49] p160000 }
+[2026-12-05 06:15:49] p160000 Wrote $MODELS_DIR/qwen4/results/prefix_bench_p160000.json
+[2026-12-05 06:15:50] PREFIX BENCH DONE
+[2026-12-05 06:20:03] full load ok=1 env=X=1
+[2026-12-05 06:20:12] full   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=235.3
+[2026-12-05 06:20:12] full   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=229.8
+[2026-12-05 06:20:12] full   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=216.0
+[2026-12-05 06:20:12] full   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=236.0
+[2026-12-05 06:20:12] full   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=237.4
+[2026-12-05 06:20:12] full   translation        pred= 192 draft= 105 acc=  85 rate=0.809 tok/s=237.8
+[2026-12-05 06:20:12] full   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=215.0
+[2026-12-05 06:20:12] full   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=237.3
+[2026-12-05 06:20:12] full   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=234.4
+[2026-12-05 06:20:12] full 
+[2026-12-05 06:20:12] full Aggregate: {
+[2026-12-05 06:20:12] full   "n_requests": 9,
+[2026-12-05 06:20:12] full   "total_predicted": 1629,
+[2026-12-05 06:20:12] full   "total_draft": 915,
+[2026-12-05 06:20:12] full   "total_draft_accepted": 700,
+[2026-12-05 06:20:12] full   "aggregate_accept_rate": 0.765,
+[2026-12-05 06:20:12] full   "wall_s_total": 8.42
+[2026-12-05 06:20:12] full }
+[2026-12-05 06:20:12] full Wrote $MODELS_DIR/qwen4/results/prefix_bench_full.json
+[2026-12-05 06:20:43] full pt {"prompts": 26, "pred": 6597, "draft": 3685, "accepted": 2872, "rate": 0.7794, "wall_s": 31.22} mem 14960 MiB 15824 MiB 
+[2026-12-05 06:20:48] p124160 load ok=1 env=LLAMA_MTP_DRAFT_PREFIX=124160
+[2026-12-05 06:20:57] p124160   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=241.3
+[2026-12-05 06:20:57] p124160   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=235.8
+[2026-12-05 06:20:57] p124160   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=222.1
+[2026-12-05 06:20:57] p124160   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=242.8
+[2026-12-05 06:20:57] p124160   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=243.9
+[2026-12-05 06:20:57] p124160   translation        pred= 192 draft= 110 acc=  80 rate=0.727 tok/s=233.1
+[2026-12-05 06:20:57] p124160   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=220.8
+[2026-12-05 06:20:57] p124160   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=243.6
+[2026-12-05 06:20:57] p124160   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=240.5
+[2026-12-05 06:20:57] p124160 
+[2026-12-05 06:20:57] p124160 Aggregate: {
+[2026-12-05 06:20:57] p124160   "n_requests": 9,
+[2026-12-05 06:20:57] p124160   "total_predicted": 1629,
+[2026-12-05 06:20:57] p124160   "total_draft": 920,
+[2026-12-05 06:20:57] p124160   "total_draft_accepted": 695,
+[2026-12-05 06:20:57] p124160   "aggregate_accept_rate": 0.7554,
+[2026-12-05 06:20:57] p124160   "wall_s_total": 8.28
+[2026-12-05 06:20:57] p124160 }
+[2026-12-05 06:20:57] p124160 Wrote $MODELS_DIR/qwen4/results/prefix_bench_p124160.json
+[2026-12-05 06:21:28] p124160 pt {"prompts": 26, "pred": 6597, "draft": 3838, "accepted": 2717, "rate": 0.7079, "wall_s": 31.26} mem 14960 MiB 15826 MiB 
+[2026-12-05 06:21:33] p124160x load ok=1 env=LLAMA_MTP_DRAFT_PREFIX=124160 LLAMA_MTP_DRAFT_VOCAB=$MODELS_DIR/qwen4/opt/fr_prefix/draft_extra_124160.txt
+[2026-12-05 06:21:42] p124160x   code_python        pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=236.5
+[2026-12-05 06:21:42] p124160x   code_cpp           pred= 192 draft= 108 acc=  82 rate=0.759 tok/s=231.7
+[2026-12-05 06:21:42] p124160x   explain_concept    pred= 192 draft= 115 acc=  75 rate=0.652 tok/s=217.3
+[2026-12-05 06:21:42] p124160x   summarize          pred=  93 draft=  51 acc=  42 rate=0.824 tok/s=238.6
+[2026-12-05 06:21:42] p124160x   qa_factual         pred= 192 draft= 106 acc=  85 rate=0.802 tok/s=238.5
+[2026-12-05 06:21:42] p124160x   translation        pred= 192 draft= 105 acc=  85 rate=0.809 tok/s=239.5
+[2026-12-05 06:21:42] p124160x   creative_short     pred= 192 draft= 116 acc=  74 rate=0.638 tok/s=216.2
+[2026-12-05 06:21:42] p124160x   stepwise_math      pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=239.6
+[2026-12-05 06:21:42] p124160x   long_code_review   pred= 192 draft= 104 acc=  86 rate=0.827 tok/s=233.8
+[2026-12-05 06:21:42] p124160x 
+[2026-12-05 06:21:42] p124160x Aggregate: {
+[2026-12-05 06:21:42] p124160x   "n_requests": 9,
+[2026-12-05 06:21:42] p124160x   "total_predicted": 1629,
+[2026-12-05 06:21:42] p124160x   "total_draft": 915,
+[2026-12-05 06:21:42] p124160x   "total_draft_accepted": 700,
+[2026-12-05 06:21:42] p124160x   "aggregate_accept_rate": 0.765,
+[2026-12-05 06:21:42] p124160x   "wall_s_total": 8.4
+[2026-12-05 06:21:42] p124160x }
+[2026-12-05 06:21:42] p124160x Wrote $MODELS_DIR/qwen4/results/prefix_bench_p124160x.json
+[2026-12-05 06:21:42] p124160x pt  mem 14954 MiB 15900 MiB 
+[2026-12-05 06:21:43] PREFIX BENCH DONE

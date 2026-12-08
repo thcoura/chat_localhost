@@ -1,0 +1,10 @@
+
+O arquivo src/llama-adapter.cpp implementa dois tipos de adaptadores: vetores de controle (llama_adapter_cvec) e LoRA (llama_adapter_lora).
+
+**Carregamento de um adaptador LoRA**
+
+O ponto de entrada é a função llama_adapter_lora_init(model, path_lora), que abre o arquivo com ggml_fopen e delega para llama_adapter_lora_init_from_file_ptr(model, file). Esta cria um objeto llama_adapter_lora e chama a função estática llama_adapter_lora_init_impl(model, file, adapter), que faz o trabalho pesado:
+
+1. Lê os metadados GGUF via gguf_init_from_file_ptr e valida que general.type é "adapter", que adapter.type é "lora", que a arquitetura corresponde ao modelo e extrai o alpha (adapter.lora.alpha). Também parseia o vetor de tokens de invocação aLoRA (adapter.alora.invocation_tokens).
+2. Usa um lambda ctx_for_buft para criar um ggml_context por tipo de buffer (ggml_backend_buffer_type_t), armazenados em adapter.ctxs.
+3. Emparelha os tensores lora_a e lora_b pelo nome (remov

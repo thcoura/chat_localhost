@@ -1,0 +1,18 @@
+server: LLAMA_SERVER_PROMPT_ORDER keeps the batch on the slot in the middle of its prompt
+
+Off by default. Today the lowest slot index with a pending prompt takes the batch every iteration, so a new prompt
+on a lower slot stops a prefill halfway. With the switch the slot in the middle of its prompt goes first until its
+prompt is done; the waiting prompts follow, fewest tokens first (estimated once per task from the cached prefix,
+exact once in progress), and a prompt passed over in 8 turns goes before the others (aging, as in the Piggidragon
+llama.cpp fork, PR 25). A waiting prompt that fits in one batch (an agent turn after a cache hit) goes before the
+slot in the middle of its prompt. Child slots and the other slots keep the index order after them.
+
+Measured, ms_full N=4 (~977K tokens, round 1 arrivals 2 s apart in slot order, --ids2) with all the new switches on
+(LLAMA_LANE_MIXED, LLAMA_MTP_PROMPT_TAIL_SEQ, LLAMA_SERVER_GEN_PROMPT_UB=1, LLAMA_MIXED_ASYNC, this one), against the
+stored base: prompts done in the order 0, 3, 2, 1 (fewest tokens first) instead of 0, 1, 2, 3; time to first token
+26.5 / 67.7 / 113.8 / 161.0 s (base 26.5 / 67.9 / 107.2 / 144.0 s); aggregate prefill 6785 -> 6071 tok/s, which is
+the cost of the k=1 prompt cap (agents that finished their prompt generate at 15.4-18.3 tok/s during the other
+prefills, base 6.1-15.3); round 2 with the 4 agents warm 591.9 -> 592.8 tok/s; VRAM peak 15556 MiB. The rule for
+prompts that fit in one batch was added after this run and does not act in it (all prompts are > 200K tokens).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

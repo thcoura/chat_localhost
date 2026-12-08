@@ -1,0 +1,4 @@
+Explain in three sentences how PCIe peer-to-peer writes differ from reads.
+
+PCIe peer-to-peer writes are initiated by the source device sending a write request directly to the target device, bypassing the host CPU, whereas reads require the source device to request data from the target, which then sends the data back. In peer-to-peer writes, the data flow is unidirectional from the source to the target, while in reads, the data flow is bidirectional, with the target sending the requested data to the source. Additionally, peer-to-peer
+

@@ -1,0 +1,7 @@
+[2026-12-04 18:47:01] tensor load ok=1 mem 13398 MiB 13398 MiB 
+[2026-12-04 18:47:28] tensor code_121k prompt_n=118693 pp=4810.5 gen_n=256 tg=159.4 acc=120/134 md5=5438c7a8
+[2026-12-04 18:47:28] tensor code_300k FAILED <HTTPError 400: 'Bad Request'>
+[2026-12-04 18:47:29] TENSOR P2P DONE
+[2026-12-04 18:50:03] tensor load ok=1 mem 15036 MiB 15036 MiB 
+[2026-12-04 18:51:15] tensor code_300k prompt_n=294841 pp=4169.2 gen_n=256 tg=132.5 acc=114/141 md5=641e583c
+[2026-12-04 18:51:16] TENSOR P2P DONE

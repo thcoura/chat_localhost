@@ -1,0 +1,17 @@
+ggml-backend: GGML_BACKEND_SYNC_SKIP_IDLE returns at once from a synchronize with nothing submitted since the last one
+
+Every public function that can put work on a stream (async get/set/copy and their 2D and _n forms, the blocking buffer
+get/set/memset/clear and copies, graph compute and plan compute, event record and wait, graph optimize, backend init,
+sched reserve, alloc and compute) bumps a process-wide epoch at entry and at exit. ggml_backend_synchronize of a backend
+that is not a meta backend remembers the epoch read before its last real synchronize and returns at once when it did not
+change. Inside a submit scope (backend code that queues work without a public call, e.g. the all-reduce of the meta
+backend) a synchronize is always real. The paths added since the first version are covered: the LLAMA_DECODE_PREP
+prepare and launch go through set_inputs and sched compute, the input pack ring runs inside sched compute and waits on
+its own events, and the batched device-table uploads (ggml_backend_cuda_set_batch) use public tensor_set calls and wait
+on the per-thread stream themselves. Counters at WARN every 100000 skips and at exit. Off by default.
+
+Measured: alone on f3517086a (implementation9) 592.2 -> 596.7 tok/s, the same 8 md5s. In the kept bundle of
+implementation14 (bin_wip_t85_ur): 605.8 -> 620.2 tok/s with four warm agents at ~977K in all, 19526 real and 523466
+skipped synchronizations in the run, the same 8 md5s.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -1,0 +1,978 @@
+[19:38:59] rows prompt_n=977307 pp=4106.4 tg=0.0 md5=5058f1af | 50-300K: GPU0 78% 237W GPU1 96% 218W | 300-700K: GPU0 83% 257W GPU1 98% 232W | 700-977K: GPU0 85% 270W GPU1 99% 241W
+[19:39:00] PP977 rows DONE
+[19:46:21] t5_base prompt_n=977307 pp=4941.9 tg=169.0 md5=ad3aa1a1 | 50-300K: GPU0 91% 290W GPU1 98% 259W | 300-700K: GPU0 95% 312W GPU1 99% 277W | 700-977K: GPU0 94% 316W GPU1 99% 283W
+[19:46:22] PP977 t5_base DONE
+[19:49:35] t5_sample prompt_n=977307 pp=5425.5 tg=168.2 md5=ad3aa1a1 | 50-300K: GPU0 89% 294W GPU1 97% 258W | 300-700K: GPU0 94% 312W GPU1 99% 278W | 700-977K: GPU0 94% 319W GPU1 98% 287W
+[19:49:36] PP977 t5_sample DONE
+[19:49:36] SAMPLE TESTS DONE
+[20:14:31] ub512_c256_ev1s FAILED RemoteDisconnected('Remote end closed connection without response')
+[20:14:32] PP977 ub512_c256_ev1s DONE
+[20:17:19] ub512_c128_ev1s prompt_n=977307 pp=6379.9 tg=153.1 md5=f5dfdcb4 | 50-300K: GPU0 83% 275W GPU1 94% 249W | 300-700K: GPU0 91% 315W GPU1 99% 283W | 700-977K: GPU0 91% 325W GPU1 99% 294W | VRAM max 15664/15664 MiB
+[20:17:20] PP977 ub512_c128_ev1s DONE
+[20:17:20] UB512 1M DONE
+[20:33:55] dump_single prompt_n=294841 pp=5527.3 tg=81.8 md5=754753cc | 50-300K: GPU0 73% 240W GPU1 96% 215W | 300-700K: - | 700-977K: - | VRAM max 12942/12942 MiB
+[20:33:57] PP977 dump_single DONE
+[20:35:05] dump_chunk prompt_n=294841 pp=5248.7 tg=79.6 md5=33ec9da1 | 50-300K: GPU0 70% 234W GPU1 95% 209W | 300-700K: - | 700-977K: - | VRAM max 12712/12712 MiB
+[20:35:06] PP977 dump_chunk DONE
+[20:35:13] SELCHUNK DIFF DONE
+[20:37:05] bis_single prompt_n=5576 pp=2759.6 tg=46.6 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:37:06] PP977 bis_single DONE
+[20:37:21] bis_chunk prompt_n=5576 pp=2425.2 tg=48.1 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:37:22] PP977 bis_chunk DONE
+[20:37:23] BISECT DONE
+[20:38:19] bis_noov_single prompt_n=5576 pp=2282.8 tg=47.2 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:38:20] PP977 bis_noov_single DONE
+[20:38:35] bis_noov_chunk prompt_n=5576 pp=2253.6 tg=46.0 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:38:36] PP977 bis_noov_chunk DONE
+[20:38:36] OV BISECT DONE
+[20:41:34] fb_s prompt_n=5576 pp=2488.1 tg=46.2 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:41:35] PP977 fb_s DONE
+[20:41:50] fb_c prompt_n=5576 pp=2555.6 tg=45.9 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:41:51] PP977 fb_c DONE
+[20:42:06] fb_s prompt_n=5576 pp=2729.3 tg=46.9 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:42:07] PP977 fb_s DONE
+[20:42:22] fb_c prompt_n=5576 pp=2705.6 tg=47.0 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:42:23] PP977 fb_c DONE
+[20:42:38] fb_s prompt_n=5576 pp=2750.7 tg=47.9 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:42:40] PP977 fb_s DONE
+[20:42:54] fb_c prompt_n=5576 pp=2689.4 tg=46.4 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:42:55] PP977 fb_c DONE
+[20:43:11] fb_s prompt_n=5576 pp=2746.8 tg=48.2 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:43:12] PP977 fb_s DONE
+[20:43:26] fb_c prompt_n=5576 pp=2681.5 tg=46.5 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:43:28] PP977 fb_c DONE
+[20:43:43] fb_s prompt_n=5576 pp=2788.2 tg=48.2 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:43:44] PP977 fb_s DONE
+[20:43:59] fb_c prompt_n=5576 pp=2761.8 tg=46.6 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:44:01] PP977 fb_c DONE
+[20:44:02] FLAG BISECT DONE
+[20:45:00] lb_s prompt_n=5576 pp=3579.6 tg=53.0 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:45:01] PP977 lb_s DONE
+[20:45:15] lb_c prompt_n=5576 pp=3504.2 tg=51.5 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:45:16] PP977 lb_c DONE
+[20:45:17] LAYER BISECT DONE
+[20:46:30] d1_s prompt_n=5576 pp=3613.7 tg=52.2 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:46:31] PP977 d1_s DONE
+[20:46:45] d1_c prompt_n=5576 pp=3388.0 tg=44.6 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[20:46:46] PP977 d1_c DONE
+[20:46:46] DEV1 BISECT DONE
+[21:40:14] t7_geom16 prompt_n=977307 pp=6440.8 tg=188.5 md5=59d6493d | 50-300K: GPU0 84% 278W GPU1 95% 252W | 300-700K: GPU0 91% 316W GPU1 99% 285W | 700-977K: GPU0 92% 324W GPU1 99% 292W | VRAM max 15652/15652 MiB
+[21:40:15] PP977 t7_geom16 DONE
+[21:42:55] t7_geom4 prompt_n=977307 pp=6650.2 tg=201.4 md5=7a8d4b1a | 50-300K: GPU0 90% 309W GPU1 99% 275W | 300-700K: GPU0 93% 323W GPU1 99% 291W | 700-977K: GPU0 92% 328W GPU1 99% 297W | VRAM max 15702/15702 MiB
+[21:42:57] PP977 t7_geom4 DONE
+[21:45:37] t7_geom2 prompt_n=977307 pp=6648.8 tg=166.1 md5=edaf4ebe | 50-300K: GPU0 91% 313W GPU1 100% 279W | 300-700K: GPU0 93% 324W GPU1 99% 292W | 700-977K: GPU0 94% 330W GPU1 99% 299W | VRAM max 15774/15774 MiB
+[21:45:38] PP977 t7_geom2 DONE
+[21:45:38] GEOM 977 DONE
+[21:47:20] t7_geom16_r2 FAILED RemoteDisconnected('Remote end closed connection without response')
+[21:47:21] PP977 t7_geom16_r2 DONE
+[21:47:21] GEOM16 REPEAT DONE
+[21:51:37] hunt_ev100 prompt_n=977307 pp=6358.3 tg=189.3 md5=59d6493d | 50-300K: GPU0 84% 266W GPU1 97% 249W | 300-700K: GPU0 91% 301W GPU1 98% 280W | 700-977K: GPU0 92% 317W GPU1 99% 292W | VRAM max 15644/15644 MiB
+[21:51:38] PP977 hunt_ev100 DONE
+[21:54:24] hunt_noev_1 prompt_n=977307 pp=6424.5 tg=189.5 md5=59d6493d | 50-300K: GPU0 84% 278W GPU1 97% 254W | 300-700K: GPU0 91% 310W GPU1 98% 285W | 700-977K: GPU0 91% 316W GPU1 99% 294W | VRAM max 15726/15726 MiB
+[21:54:25] PP977 hunt_noev_1 DONE
+[21:57:10] hunt_noev_2 prompt_n=977307 pp=6439.1 tg=194.3 md5=59d6493d | 50-300K: GPU0 84% 280W GPU1 98% 255W | 300-700K: GPU0 91% 311W GPU1 98% 287W | 700-977K: GPU0 91% 316W GPU1 99% 294W | VRAM max 15726/15726 MiB
+[21:57:11] PP977 hunt_noev_2 DONE
+[21:59:56] hunt_noev_3 prompt_n=977307 pp=6438.1 tg=192.9 md5=59d6493d | 50-300K: GPU0 84% 281W GPU1 97% 256W | 300-700K: GPU0 90% 311W GPU1 99% 287W | 700-977K: GPU0 92% 317W GPU1 99% 294W | VRAM max 15720/15720 MiB
+[21:59:57] PP977 hunt_noev_3 DONE
+[21:59:57] CRASH HUNT DONE xid31 in the last 20 min: 1
+[22:00:28] d2d prompt_n=5576 pp=3793.0 tg=43.7 md5=15efd9b7 | 50-300K: - | 300-700K: - | 700-977K: - | VRAM max 0/0 MiB
+[22:00:29] PP977 d2d DONE
+[22:00:29] D2D TRACE DONE lines=3
+[22:06:42] ubt prompt_n=294841 pp=6385.9 tg=36.9 md5=c1702a59 | 50-300K: GPU0 85% 271W GPU1 97% 253W | 300-700K: - | 700-977K: - | VRAM max 12824/12824 MiB
+[22:06:43] PP977 ubt DONE
+[22:06:43] UBTRACE DONE lines=721
+[22:08:53] mtp_on prompt_n=294841 pp=6386.0 tg=39.3 md5=c1702a59 | 50-300K: GPU0 84% 267W GPU1 97% 251W | 300-700K: - | 700-977K: - | VRAM max 12820/12820 MiB
+[22:08:54] PP977 mtp_on DONE
+[22:09:50] mtp_off prompt_n=294841 pp=6754.7 tg=58.0 md5=44a50820 | 50-300K: GPU0 87% 277W GPU1 98% 259W | 300-700K: - | 700-977K: - | VRAM max 12774/12774 MiB
+[22:09:51] PP977 mtp_off DONE
+[22:09:51] MTP COST DONE
+[22:23:37] t6_capture prompt_n=977307 pp=5500.6 tg=129.1 md5=ad3aa1a1 | 50-300K: GPU0 89% 282W GPU1 95% 259W | 300-700K: GPU0 94% 306W GPU1 99% 279W | 700-977K: GPU0 95% 313W GPU1 99% 287W | VRAM max 15746/15746 MiB
+[22:23:38] PP977 t6_capture DONE
+[22:26:10] t7_capture_tail prompt_n=977307 pp=7040.4 tg=193.5 md5=59d6493d | 50-300K: GPU0 90% 309W GPU1 100% 282W | 300-700K: GPU0 95% 323W GPU1 100% 299W | 700-977K: GPU0 94% 329W GPU1 100% 306W | VRAM max 15674/15676 MiB
+[22:26:11] PP977 t7_capture_tail DONE
+[22:26:11] CAPTURE 977 DONE
+[23:06:56] load before t8_256_j200: 1.83 2.77 4.29
+[23:09:57] t8_256_j200 prompt_n=977307 pp=5812.5 tg=165.6 md5=ad3aa1a1 | 50-300K: GPU0 91% 286W GPU1 98% 261W | 300-700K: GPU0 91% 300W GPU1 97% 274W | 700-977K: GPU0 93% 306W GPU1 98% 283W | VRAM max 15752/15752 MiB
+[23:09:58] PP977 t8_256_j200 DONE
+[23:09:58] load before t8_512_j200: 1.53 2.20 3.79
+[23:12:25] t8_512_j200 prompt_n=977307 pp=7301.7 tg=188.4 md5=59d6493d | 50-300K: GPU0 92% 311W GPU1 100% 285W | 300-700K: GPU0 96% 326W GPU1 100% 303W | 700-977K: GPU0 94% 334W GPU1 100% 311W | VRAM max 15680/15680 MiB
+[23:12:26] PP977 t8_512_j200 DONE
+[23:12:26] MOE J 977 DONE load 1.96 2.08 3.50
+[23:30:57] SOAK soak512 start, up up 2 days, 1 hour, 53 minutes
+[23:33:24] soak512_1 prompt_n=977307 pp=7289.4 tg=192.9 md5=59d6493d | 50-300K: GPU0 92% 288W GPU1 100% 275W | 300-700K: GPU0 95% 317W GPU1 100% 299W | 700-977K: GPU0 95% 333W GPU1 100% 309W | VRAM max 15674/15674 MiB
+[23:33:25] PP977 soak512_1 DONE
+[23:35:52] soak512_2 prompt_n=977307 pp=7311.3 tg=193.5 md5=59d6493d | 50-300K: GPU0 92% 310W GPU1 100% 284W | 300-700K: GPU0 94% 325W GPU1 100% 301W | 700-977K: GPU0 93% 332W GPU1 98% 309W | VRAM max 15676/15676 MiB
+[23:35:53] PP977 soak512_2 DONE
+[23:36:13] soak512_3 FAILED <HTTPError 503: 'Service Unavailable'>
+[23:36:21] soak512 stopped by hand after 2 clean runs (soak512_3 FAILED above = my own stop), restarted as soakcd with GPU core dumps
+[23:36:21] SOAK soakcd start, up up 2 days, 1 hour, 58 minutes
+[23:38:49] soakcd_1 prompt_n=977307 pp=7205.7 tg=191.4 md5=59d6493d | 50-300K: GPU0 92% 304W GPU1 100% 279W | 300-700K: GPU0 95% 323W GPU1 100% 299W | 700-977K: GPU0 94% 330W GPU1 100% 307W | VRAM max 15676/15676 MiB
+[23:38:50] PP977 soakcd_1 DONE
+[23:41:19] soakcd_2 prompt_n=977307 pp=7216.8 tg=169.8 md5=59d6493d | 50-300K: GPU0 93% 310W GPU1 100% 283W | 300-700K: GPU0 95% 324W GPU1 100% 301W | 700-977K: GPU0 94% 330W GPU1 99% 307W | VRAM max 15676/15676 MiB
+[23:41:20] PP977 soakcd_2 DONE
+[23:43:32] soakcd_3 FAILED RemoteDisconnected('Remote end closed connection without response')
+[23:43:32] PP977 soakcd_3 DONE
+[23:43:35] SOAK soakcd FAILURE at run 3 load 20.12 11.15 5.80: Xid (PCI:0000:01:00): 13, pid=1383844, name=llama-server, Graphics Exception: ESR 0x545730=0x8000017 0x545734=0x24 0x545728=0x1c81fb60 0x54572c=0x1174
+[23:43:37] SOAK soakcd   server: 
+[23:43:37] SOAK soakcd END after 3 runs
+[23:50:44] MQ start, up up 2 days, 2 hours, 12 minutes
+[23:50:44] MQ mq_soak_1 start load 33.16 25.35 14.68
+[23:54:02] mq_soak_1 prompt_n=977307 pp=7098.9 tg=80.3 md5=59d6493d | 50-300K: GPU0 94% 287W GPU1 100% 267W | 300-700K: GPU0 95% 319W GPU1 100% 293W | 700-977K: GPU0 91% 329W GPU1 97% 298W | VRAM max 15676/15676 MiB
+[23:54:04] PP977 mq_soak_1 DONE
+[23:54:04] MQ mq_soak_2 start load 26.82 26.51 17.41
+[23:56:43] mq_soak_2 prompt_n=977307 pp=6865.5 tg=163.5 md5=59d6493d | 50-300K: GPU0 85% 284W GPU1 93% 255W | 300-700K: GPU0 95% 324W GPU1 100% 291W | 700-977K: GPU0 94% 337W GPU1 100% 306W | VRAM max 15674/15674 MiB
+[23:56:44] PP977 mq_soak_2 DONE
+[23:56:44] MQ mq_soak_3 start load 24.07 27.42 19.35
+[23:59:20] mq_soak_3 prompt_n=977307 pp=6927.9 tg=110.2 md5=59d6493d | 50-300K: GPU0 85% 295W GPU1 95% 261W | 300-700K: GPU0 94% 325W GPU1 100% 294W | 700-977K: GPU0 92% 332W GPU1 98% 301W | VRAM max 15680/15674 MiB
+[23:59:22] PP977 mq_soak_3 DONE
+[23:59:22] MQ mq_soak_4 start load 38.57 31.41 22.02
+[00:01:53] mq_soak_4 prompt_n=977307 pp=7120.0 tg=187.8 md5=59d6493d | 50-300K: GPU0 89% 314W GPU1 100% 279W | 300-700K: GPU0 95% 329W GPU1 100% 297W | 700-977K: GPU0 94% 338W GPU1 100% 306W | VRAM max 15680/15680 MiB
+[00:01:54] PP977 mq_soak_4 DONE
+[00:01:54] MQ mq_soak_5 start load 26.30 28.92 22.51
+[00:04:30] mq_soak_5 prompt_n=977307 pp=6868.4 tg=177.4 md5=59d6493d | 50-300K: GPU0 81% 289W GPU1 94% 256W | 300-700K: GPU0 93% 329W GPU1 100% 297W | 700-977K: GPU0 94% 338W GPU1 100% 305W | VRAM max 15670/15670 MiB
+[00:04:31] PP977 mq_soak_5 DONE
+[00:04:31] MQ mq_soak_6 start load 25.54 28.53 23.42
+[00:07:08] mq_soak_6 prompt_n=977307 pp=6938.8 tg=164.6 md5=59d6493d | 50-300K: GPU0 83% 307W GPU1 98% 272W | 300-700K: GPU0 93% 330W GPU1 100% 298W | 700-977K: GPU0 93% 338W GPU1 99% 305W | VRAM max 15674/15670 MiB
+[00:07:09] PP977 mq_soak_6 DONE
+[00:07:09] MQ mq_soak_7 start load 26.29 28.23 24.14
+[00:09:45] mq_soak_7 prompt_n=977307 pp=6889.5 tg=190.1 md5=59d6493d | 50-300K: GPU0 89% 302W GPU1 99% 269W | 300-700K: GPU0 91% 314W GPU1 96% 283W | 700-977K: GPU0 92% 334W GPU1 100% 303W | VRAM max 15674/15674 MiB
+[00:09:46] PP977 mq_soak_7 DONE
+[00:09:46] MQ mq_soak_8 start load 36.98 33.06 26.56
+[00:12:15] mq_soak_8 prompt_n=977307 pp=7204.0 tg=188.0 md5=59d6493d | 50-300K: GPU0 93% 318W GPU1 100% 284W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 94% 340W GPU1 99% 306W | VRAM max 15682/15682 MiB
+[00:12:16] PP977 mq_soak_8 DONE
+[00:12:16] MQ mq_soak_9 start load 4.84 20.84 22.92
+[00:14:44] mq_soak_9 prompt_n=977307 pp=7236.1 tg=191.5 md5=59d6493d | 50-300K: GPU0 93% 319W GPU1 100% 284W | 300-700K: GPU0 96% 335W GPU1 100% 302W | 700-977K: GPU0 95% 342W GPU1 98% 308W | VRAM max 15678/15678 MiB
+[00:14:45] PP977 mq_soak_9 DONE
+[00:18:11] MQ mq_soak_10 start load 3.36 8.23 16.45
+[00:20:39] mq_soak_10 prompt_n=977307 pp=7237.1 tg=190.4 md5=59d6493d | 50-300K: GPU0 94% 319W GPU1 100% 284W | 300-700K: GPU0 96% 333W GPU1 100% 300W | 700-977K: GPU0 94% 341W GPU1 100% 308W | VRAM max 15676/15676 MiB
+[00:20:40] PP977 mq_soak_10 DONE
+[00:25:18] MQ stopped by hand: 10 clean soak runs, 0 faults
+[00:38:04] AB start, up up 2 days, 3 hours, 0 minutes
+[00:39:01] ab_base_1 FAILED <HTTPError 503: 'Service Unavailable'>
+[00:39:02] AB stopped by hand: the o1 variant did not contain the kernel (it is compiled in template-instances/mmq-instance-q8_0.cu); runs so far count as base
+[00:43:32] AB start, up up 2 days, 3 hours, 5 minutes
+[00:44:53] ab_base_1 FAILED RemoteDisconnected('Remote end closed connection without response')
+[00:44:54] PP977 ab_base_1 DONE
+[00:44:56] AB FAULT variant base run 1 (load 4.40): tokens 512000 | Device: 0 SM: 8 Warp: 2 Error PC 0x73145c836070 (mul_mat_q)  | GPC 4, TPC 0, SM 0 | dump gpucore_1625404_1796528612 (31G in the folder)
+[00:47:29] ab_o1_1 prompt_n=977307 pp=6952.4 tg=190.9 md5=59d6493d | 50-300K: GPU0 93% 312W GPU1 100% 277W | 300-700K: GPU0 94% 322W GPU1 100% 290W | 700-977K: GPU0 94% 332W GPU1 100% 301W | VRAM max 15678/15676 MiB
+[00:47:31] PP977 ab_o1_1 DONE
+[00:50:01] ab_ur_1 prompt_n=977307 pp=7132.6 tg=187.4 md5=59d6493d | 50-300K: GPU0 92% 315W GPU1 99% 278W | 300-700K: GPU0 95% 326W GPU1 99% 294W | 700-977K: GPU0 95% 339W GPU1 98% 306W | VRAM max 15682/15682 MiB
+[00:50:02] PP977 ab_ur_1 DONE
+[00:50:07] AB start, up up 2 days, 3 hours, 12 minutes
+[00:52:36] ab_base_2 prompt_n=977307 pp=7196.3 tg=189.3 md5=59d6493d | 50-300K: GPU0 92% 317W GPU1 100% 282W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 94% 339W GPU1 99% 306W | VRAM max 15678/15678 MiB
+[00:52:37] PP977 ab_base_2 DONE
+[00:55:11] ab_o1_2 prompt_n=977307 pp=6946.9 tg=190.8 md5=59d6493d | 50-300K: GPU0 94% 312W GPU1 100% 277W | 300-700K: GPU0 94% 322W GPU1 100% 290W | 700-977K: GPU0 95% 333W GPU1 100% 301W | VRAM max 15674/15676 MiB
+[00:55:12] PP977 ab_o1_2 DONE
+[00:57:41] ab_ur_2 prompt_n=977307 pp=7203.0 tg=191.2 md5=59d6493d | 50-300K: GPU0 93% 318W GPU1 100% 283W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 95% 341W GPU1 100% 308W | VRAM max 15676/15676 MiB
+[00:57:42] PP977 ab_ur_2 DONE
+[01:00:21] ab_swap_2 prompt_n=977307 pp=6731.2 tg=190.7 md5=59d6493d | 50-300K: GPU0 98% 298W GPU1 100% 263W | 300-700K: GPU0 99% 311W GPU1 100% 280W | 700-977K: GPU0 98% 325W GPU1 100% 297W | VRAM max 15674/15674 MiB
+[01:00:22] PP977 ab_swap_2 DONE
+[01:02:50] ab_base_3 prompt_n=977307 pp=7229.8 tg=190.2 md5=59d6493d | 50-300K: GPU0 93% 318W GPU1 100% 284W | 300-700K: GPU0 96% 333W GPU1 100% 301W | 700-977K: GPU0 94% 342W GPU1 100% 309W | VRAM max 15676/15676 MiB
+[01:02:51] PP977 ab_base_3 DONE
+[01:05:25] ab_o1_3 prompt_n=977307 pp=6952.9 tg=191.1 md5=59d6493d | 50-300K: GPU0 94% 313W GPU1 100% 278W | 300-700K: GPU0 94% 323W GPU1 100% 291W | 700-977K: GPU0 96% 334W GPU1 100% 302W | VRAM max 15674/15676 MiB
+[01:05:26] PP977 ab_o1_3 DONE
+[01:07:55] ab_ur_3 prompt_n=977307 pp=7187.1 tg=191.1 md5=59d6493d | 50-300K: GPU0 92% 316W GPU1 100% 282W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 95% 341W GPU1 99% 308W | VRAM max 15676/15676 MiB
+[01:07:56] PP977 ab_ur_3 DONE
+[01:10:34] ab_swap_3 prompt_n=977307 pp=6738.9 tg=189.8 md5=59d6493d | 50-300K: GPU0 98% 298W GPU1 100% 264W | 300-700K: GPU0 99% 312W GPU1 100% 281W | 700-977K: GPU0 97% 323W GPU1 98% 295W | VRAM max 15676/15676 MiB
+[01:10:35] PP977 ab_swap_3 DONE
+[01:13:04] ab_base_4 prompt_n=977307 pp=7214.7 tg=189.2 md5=59d6493d | 50-300K: GPU0 92% 318W GPU1 100% 283W | 300-700K: GPU0 96% 333W GPU1 100% 301W | 700-977K: GPU0 95% 340W GPU1 100% 308W | VRAM max 15674/15674 MiB
+[01:13:05] PP977 ab_base_4 DONE
+[01:15:39] ab_o1_4 prompt_n=977307 pp=6948.9 tg=187.6 md5=59d6493d | 50-300K: GPU0 94% 312W GPU1 100% 277W | 300-700K: GPU0 95% 323W GPU1 100% 292W | 700-977K: GPU0 95% 333W GPU1 100% 301W | VRAM max 15674/15676 MiB
+[01:15:40] PP977 ab_o1_4 DONE
+[01:18:09] ab_ur_4 prompt_n=977307 pp=7187.9 tg=189.9 md5=59d6493d | 50-300K: GPU0 93% 316W GPU1 100% 282W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 95% 342W GPU1 100% 309W | VRAM max 15674/15676 MiB
+[01:18:10] PP977 ab_ur_4 DONE
+[01:20:48] ab_swap_4 prompt_n=977307 pp=6731.6 tg=190.0 md5=59d6493d | 50-300K: GPU0 98% 300W GPU1 100% 265W | 300-700K: GPU0 99% 310W GPU1 100% 279W | 700-977K: GPU0 99% 325W GPU1 100% 296W | VRAM max 15674/15674 MiB
+[01:20:50] PP977 ab_swap_4 DONE
+[01:22:23] ab_base_5 FAILED RemoteDisconnected('Remote end closed connection without response')
+[01:22:24] PP977 ab_base_5 DONE
+[01:22:26] AB FAULT variant base run 5 (load 2.74): tokens 610304 | Device: 0 SM: 8 Warp: 6 Error PC 0x760c1c836070 (mul_mat_q)  | PCI:0000:01:00 GPC 4, TPC 0, SM 0 | dump gpucore_1727648_1796530850 (32G in the folder)
+[01:25:00] ab_o1_5 prompt_n=977307 pp=6966.0 tg=192.4 md5=59d6493d | 50-300K: GPU0 94% 313W GPU1 100% 277W | 300-700K: GPU0 94% 323W GPU1 100% 292W | 700-977K: GPU0 94% 334W GPU1 100% 302W | VRAM max 15674/15676 MiB
+[01:25:01] PP977 ab_o1_5 DONE
+[01:27:30] ab_ur_5 prompt_n=977307 pp=7186.3 tg=190.6 md5=59d6493d | 50-300K: GPU0 92% 315W GPU1 100% 281W | 300-700K: GPU0 95% 331W GPU1 100% 300W | 700-977K: GPU0 94% 340W GPU1 100% 308W | VRAM max 15676/15676 MiB
+[01:27:31] PP977 ab_ur_5 DONE
+[01:30:09] ab_swap_5 prompt_n=977307 pp=6730.3 tg=190.4 md5=59d6493d | 50-300K: GPU0 98% 299W GPU1 100% 264W | 300-700K: GPU0 99% 312W GPU1 100% 281W | 700-977K: GPU0 99% 325W GPU1 100% 295W | VRAM max 15674/15674 MiB
+[01:30:11] PP977 ab_swap_5 DONE
+[01:32:39] ab_base_6 prompt_n=977307 pp=7233.1 tg=190.1 md5=59d6493d | 50-300K: GPU0 93% 319W GPU1 100% 285W | 300-700K: GPU0 95% 333W GPU1 100% 301W | 700-977K: GPU0 95% 342W GPU1 100% 309W | VRAM max 15676/15676 MiB
+[01:32:40] PP977 ab_base_6 DONE
+[01:35:14] ab_o1_6 prompt_n=977307 pp=6953.9 tg=191.0 md5=59d6493d | 50-300K: GPU0 94% 312W GPU1 100% 278W | 300-700K: GPU0 94% 322W GPU1 100% 291W | 700-977K: GPU0 96% 334W GPU1 100% 302W | VRAM max 15674/15676 MiB
+[01:35:15] PP977 ab_o1_6 DONE
+[01:37:43] ab_ur_6 prompt_n=977307 pp=7199.5 tg=191.0 md5=59d6493d | 50-300K: GPU0 93% 317W GPU1 100% 283W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 93% 339W GPU1 98% 307W | VRAM max 15678/15678 MiB
+[01:37:45] PP977 ab_ur_6 DONE
+[01:40:23] ab_swap_6 prompt_n=977307 pp=6733.2 tg=191.4 md5=59d6493d | 50-300K: GPU0 98% 299W GPU1 100% 265W | 300-700K: GPU0 99% 311W GPU1 100% 280W | 700-977K: GPU0 99% 325W GPU1 100% 296W | VRAM max 15674/15674 MiB
+[01:40:24] PP977 ab_swap_6 DONE
+[01:42:52] ab_base_7 prompt_n=977307 pp=7218.6 tg=188.5 md5=59d6493d | 50-300K: GPU0 93% 318W GPU1 100% 284W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 95% 342W GPU1 100% 309W | VRAM max 15676/15676 MiB
+[01:42:53] PP977 ab_base_7 DONE
+[01:45:27] ab_o1_7 prompt_n=977307 pp=6951.9 tg=190.7 md5=59d6493d | 50-300K: GPU0 95% 312W GPU1 100% 278W | 300-700K: GPU0 95% 323W GPU1 100% 292W | 700-977K: GPU0 95% 333W GPU1 99% 300W | VRAM max 15674/15676 MiB
+[01:45:28] PP977 ab_o1_7 DONE
+[01:47:57] ab_ur_7 prompt_n=977307 pp=7200.5 tg=185.3 md5=59d6493d | 50-300K: GPU0 93% 317W GPU1 100% 283W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 95% 341W GPU1 100% 308W | VRAM max 15674/15676 MiB
+[01:47:58] PP977 ab_ur_7 DONE
+[01:50:37] ab_swap_7 prompt_n=977307 pp=6703.4 tg=189.8 md5=59d6493d | 50-300K: GPU0 98% 297W GPU1 100% 263W | 300-700K: GPU0 98% 308W GPU1 100% 277W | 700-977K: GPU0 97% 323W GPU1 98% 295W | VRAM max 15676/15676 MiB
+[01:50:38] PP977 ab_swap_7 DONE
+[01:53:07] ab_base_8 prompt_n=977307 pp=7199.2 tg=190.8 md5=59d6493d | 50-300K: GPU0 93% 317W GPU1 100% 283W | 300-700K: GPU0 95% 331W GPU1 100% 300W | 700-977K: GPU0 93% 338W GPU1 98% 306W | VRAM max 15682/15682 MiB
+[01:53:08] PP977 ab_base_8 DONE
+[01:55:42] ab_o1_8 prompt_n=977307 pp=6955.2 tg=189.8 md5=59d6493d | 50-300K: GPU0 94% 313W GPU1 100% 279W | 300-700K: GPU0 94% 322W GPU1 100% 291W | 700-977K: GPU0 95% 333W GPU1 100% 302W | VRAM max 15674/15676 MiB
+[01:55:43] PP977 ab_o1_8 DONE
+[01:55:59] ab_ur_8 FAILED <HTTPError 503: 'Service Unavailable'>
+[01:56:00] AB stopped by hand for the performance goal:  base 2/8  o1 0/8  ur 0/7  swap 0/6  (faults/runs)
+[01:56:23] GQ g1_ref512 start load 1.82
+[01:58:54] g1_ref512 prompt_n=977307 pp=7213.7 tg=242.4 md5=dd52a3eb | 50-300K: GPU0 93% 314W GPU1 100% 280W | 300-700K: GPU0 95% 331W GPU1 100% 299W | 700-977K: GPU0 95% 334W GPU1 100% 302W | VRAM max 15676/15676 MiB
+[01:58:55] PP977 g1_ref512 DONE
+[01:58:55] GQ g1_ub1024 start load 1.93
+[01:59:08] g1_ub1024 FAILED RemoteDisconnected('Remote end closed connection without response')
+[01:59:09] PP977 g1_ub1024 DONE
+[01:59:09] GQ g1_ub1024 failed: $MODELS_DIR/qwen4/llama-p2p/ggml/src/ggml-cuda/ggml-cuda.cu:122: CUDA error 0.13.269.197 E CUDA error: out of memory 
+[01:59:09] GQ g1_geom4 start load 1.88
+[02:01:40] g1_geom4 prompt_n=977307 pp=7195.4 tg=242.5 md5=dd52a3eb | 50-300K: GPU0 94% 321W GPU1 100% 286W | 300-700K: GPU0 95% 331W GPU1 100% 300W | 700-977K: GPU0 92% 335W GPU1 99% 303W | VRAM max 15724/15726 MiB
+[02:01:41] PP977 g1_geom4 DONE
+[02:01:41] GQ g1_nmax2 start load 2.00
+[02:04:12] g1_nmax2 prompt_n=977307 pp=7198.0 tg=192.7 md5=56e7226a | 50-300K: GPU0 93% 318W GPU1 100% 283W | 300-700K: GPU0 95% 332W GPU1 100% 300W | 700-977K: GPU0 94% 334W GPU1 99% 302W | VRAM max 15682/15682 MiB
+[02:04:13] PP977 g1_nmax2 DONE
+[02:04:13] GQ g1_ref512b start load 1.73
+[02:06:43] g1_ref512b prompt_n=977307 pp=7220.0 tg=244.8 md5=dd52a3eb | 50-300K: GPU0 93% 318W GPU1 100% 283W | 300-700K: GPU0 96% 333W GPU1 100% 300W | 700-977K: GPU0 95% 336W GPU1 100% 303W | VRAM max 15678/15678 MiB
+[02:06:44] PP977 g1_ref512b DONE
+[02:06:44] GQ1 DONE
+[02:06:48] GQ g2_ub768 start load 1.52
+[02:09:19] g2_ub768 FAILED RemoteDisconnected('Remote end closed connection without response')
+[02:09:20] PP977 g2_ub768 DONE
+[02:09:20] GQ g2_ub768 failed: 2.31.016.268 E CUDA error: the resource allocation failed $MODELS_DIR/qwen4/llama-p2p/ggml/src/ggml-cuda/ggml-cuda.cu:122: CUDA error 
+[02:27:43] GMQ start, up up 2 days, 4 hours, 49 minutes
+[02:30:13] gs_ur_1 prompt_n=977307 pp=7159.6 tg=150.9 md5=59d6493d | 50-300K: GPU0 91% 290W GPU1 100% 271W | 300-700K: GPU0 94% 316W GPU1 100% 292W | 700-977K: GPU0 93% 333W GPU1 98% 302W | VRAM max 15676/15676 MiB
+[02:30:14] PP977 gs_ur_1 DONE
+[02:32:51] gs_ur_2 prompt_n=977307 pp=6911.4 tg=141.1 md5=59d6493d | 50-300K: GPU0 90% 297W GPU1 99% 265W | 300-700K: GPU0 92% 321W GPU1 97% 288W | 700-977K: GPU0 94% 337W GPU1 100% 306W | VRAM max 15672/15672 MiB
+[02:32:52] PP977 gs_ur_2 DONE
+[02:35:31] gs_ur_3 prompt_n=977307 pp=6758.8 tg=183.5 md5=59d6493d | 50-300K: GPU0 85% 291W GPU1 96% 259W | 300-700K: GPU0 95% 325W GPU1 100% 293W | 700-977K: GPU0 95% 337W GPU1 99% 305W | VRAM max 15670/15670 MiB
+[02:35:32] PP977 gs_ur_3 DONE
+[02:38:05] gs_ur_4 prompt_n=977307 pp=7076.7 tg=161.6 md5=59d6493d | 50-300K: GPU0 93% 310W GPU1 100% 275W | 300-700K: GPU0 94% 328W GPU1 100% 297W | 700-977K: GPU0 92% 336W GPU1 99% 304W | VRAM max 15676/15676 MiB
+[02:38:06] PP977 gs_ur_4 DONE
+[02:40:38] gs_ur_5 prompt_n=977307 pp=7112.9 tg=187.5 md5=59d6493d | 50-300K: GPU0 91% 314W GPU1 100% 280W | 300-700K: GPU0 93% 328W GPU1 99% 297W | 700-977K: GPU0 95% 336W GPU1 99% 305W | VRAM max 15676/15678 MiB
+[02:40:39] PP977 gs_ur_5 DONE
+[02:43:11] gs_ur_6 prompt_n=977307 pp=7100.2 tg=184.2 md5=59d6493d | 50-300K: GPU0 93% 312W GPU1 99% 278W | 300-700K: GPU0 95% 329W GPU1 100% 298W | 700-977K: GPU0 94% 338W GPU1 100% 306W | VRAM max 15674/15674 MiB
+[02:43:12] PP977 gs_ur_6 DONE
+[02:45:45] gs_ur_7 prompt_n=977307 pp=7057.0 tg=106.0 md5=59d6493d | 50-300K: GPU0 88% 305W GPU1 99% 272W | 300-700K: GPU0 95% 328W GPU1 100% 297W | 700-977K: GPU0 94% 336W GPU1 99% 304W | VRAM max 15676/15678 MiB
+[02:45:47] PP977 gs_ur_7 DONE
+[02:48:18] gs_ur_8 prompt_n=977307 pp=7061.4 tg=156.5 md5=59d6493d | 50-300K: GPU0 92% 309W GPU1 100% 275W | 300-700K: GPU0 95% 328W GPU1 100% 297W | 700-977K: GPU0 94% 337W GPU1 99% 305W | VRAM max 15674/15674 MiB
+[02:48:20] PP977 gs_ur_8 DONE
+[02:50:53] gs_ur_9 prompt_n=977307 pp=7066.0 tg=76.7 md5=59d6493d | 50-300K: GPU0 93% 315W GPU1 100% 281W | 300-700K: GPU0 95% 329W GPU1 100% 298W | 700-977K: GPU0 92% 329W GPU1 98% 299W | VRAM max 15676/15674 MiB
+[02:50:55] PP977 gs_ur_9 DONE
+[02:53:42] gs_ur_10 prompt_n=977307 pp=6526.3 tg=95.3 md5=59d6493d | 50-300K: GPU0 89% 293W GPU1 97% 261W | 300-700K: GPU0 82% 294W GPU1 93% 266W | 700-977K: GPU0 91% 328W GPU1 96% 298W | VRAM max 15670/15670 MiB
+[02:53:46] PP977 gs_ur_10 DONE
+[02:57:09] gs_ur_11 prompt_n=977307 pp=5558.6 tg=96.6 md5=59d6493d | 50-300K: GPU0 55% 202W GPU1 65% 185W | 300-700K: GPU0 95% 318W GPU1 100% 286W | 700-977K: GPU0 91% 324W GPU1 99% 295W | VRAM max 15666/15666 MiB
+[02:57:12] PP977 gs_ur_11 DONE
+[02:59:47] gs_ur_12 prompt_n=977307 pp=6987.5 tg=164.8 md5=59d6493d | 50-300K: GPU0 93% 310W GPU1 100% 276W | 300-700K: GPU0 95% 328W GPU1 100% 297W | 700-977K: GPU0 92% 332W GPU1 100% 302W | VRAM max 15672/15672 MiB
+[02:59:48] PP977 gs_ur_12 DONE
+[03:02:21] gs_ur_13 prompt_n=977307 pp=7068.8 tg=181.1 md5=59d6493d | 50-300K: GPU0 94% 310W GPU1 100% 276W | 300-700K: GPU0 94% 328W GPU1 100% 296W | 700-977K: GPU0 96% 337W GPU1 100% 305W | VRAM max 15670/15670 MiB
+[03:02:22] PP977 gs_ur_13 DONE
+[03:04:56] gs_ur_14 prompt_n=977307 pp=7027.4 tg=158.3 md5=59d6493d | 50-300K: GPU0 89% 310W GPU1 100% 275W | 300-700K: GPU0 94% 326W GPU1 100% 295W | 700-977K: GPU0 92% 335W GPU1 98% 304W | VRAM max 15672/15672 MiB
+[03:04:57] PP977 gs_ur_14 DONE
+[03:07:29] gs_ur_15 prompt_n=977307 pp=7094.6 tg=189.1 md5=59d6493d | 50-300K: GPU0 92% 311W GPU1 100% 278W | 300-700K: GPU0 95% 330W GPU1 100% 298W | 700-977K: GPU0 95% 338W GPU1 100% 307W | VRAM max 15672/15672 MiB
+[03:07:30] PP977 gs_ur_15 DONE
+[03:10:00] gs_ur_16 prompt_n=977307 pp=7168.3 tg=188.5 md5=59d6493d | 50-300K: GPU0 93% 316W GPU1 100% 282W | 300-700K: GPU0 95% 330W GPU1 100% 299W | 700-977K: GPU0 94% 339W GPU1 99% 307W | VRAM max 15676/15676 MiB
+[03:10:01] PP977 gs_ur_16 DONE
+[03:12:30] gs_ur_17 prompt_n=977307 pp=7204.2 tg=190.5 md5=59d6493d | 50-300K: GPU0 93% 317W GPU1 100% 283W | 300-700K: GPU0 95% 331W GPU1 100% 300W | 700-977K: GPU0 95% 341W GPU1 100% 309W | VRAM max 15674/15676 MiB
+[03:12:31] PP977 gs_ur_17 DONE
+[03:12:31] GMQ g2_ub768_c64 start load 2.62
+[03:15:09] g2_ub768_c64 FAILED RemoteDisconnected('Remote end closed connection without response')
+[03:15:10] PP977 g2_ub768_c64 DONE
+[03:15:12] GMQ g2_ub768_c64 failed: tokens 960512 |  | CUDA error: out of memory   current device: 0, in function cublas_handle at $MODELS_DIR/qwen4/llama-p2p/ggml/src/ggml-cuda/../ggml-cuda/common.cuh:1552 |  
+[03:15:12] GMQ g2_ub1024_c64 start load 1.50
+[03:15:25] g2_ub1024_c64 FAILED RemoteDisconnected('Remote end closed connection without response')
+[03:15:26] PP977 g2_ub1024_c64 DONE
+[03:15:28] GMQ g2_ub1024_c64 failed: tokens  |  | CUDA error: out of memory   current device: 0, in function ggml_cuda_graph_launch_chunk at $MODELS_DIR/qwen4/llama-p2p/ggml/src/ggml-cuda/ggml-cuda.cu: |  
+[03:15:28] GMQ g2_ub1024_mtp32 start load 1.74
+[03:15:42] g2_ub1024_mtp32 FAILED RemoteDisconnected('Remote end closed connection without response')
+[03:15:43] PP977 g2_ub1024_mtp32 DONE
+[03:15:45] GMQ g2_ub1024_mtp32 failed: tokens  |  | CUDA error: out of memory   current device: 0, in function ggml_cuda_graph_launch_chunk at $MODELS_DIR/qwen4/llama-p2p/ggml/src/ggml-cuda/ggml-cuda.cu: |  
+[03:15:45] GMQ g2_ub1024_1lane start load 1.82
+[03:19:13] g2_ub1024_1lane prompt_n=977307 pp=5047.3 tg=246.7 md5=fc0144bc | 50-300K: GPU0 70% 224W GPU1 97% 202W | 300-700K: GPU0 72% 241W GPU1 99% 216W | 700-977K: GPU0 74% 253W GPU1 97% 226W | VRAM max 15434/15432 MiB
+[03:19:14] PP977 g2_ub1024_1lane DONE
+[03:19:14] GMQ g2_mtp32 start load 1.69
+[03:21:45] g2_mtp32 prompt_n=977307 pp=7222.5 tg=244.6 md5=dd52a3eb | 50-300K: GPU0 94% 317W GPU1 100% 283W | 300-700K: GPU0 95% 330W GPU1 100% 300W | 700-977K: GPU0 96% 334W GPU1 100% 303W | VRAM max 15672/15672 MiB
+[03:21:46] PP977 g2_mtp32 DONE
+[04:23:08] GMQ PROFILE DONE
+[04:23:09] GMQ g3_b4096 start load 0.55
+[04:23:09] g3_b4096: a llama-server is already running, not started
+[04:23:09] GMQ g3_b8192 start load 0.55
+[04:23:09] g3_b8192: a llama-server is already running, not started
+[04:23:09] GMQ g3_kp8192 start load 0.55
+[04:23:09] g3_kp8192: a llama-server is already running, not started
+[06:24:10] GMQ STEPS DONE
+[06:24:10] gs_ur_18: a llama-server is already running, not started
+[06:24:10] gs_ur_19: a llama-server is already running, not started
+[06:24:10] gs_ur_20: a llama-server is already running, not started
+[06:24:10] gs_ur_21: a llama-server is already running, not started
+[06:24:10] gs_ur_22: a llama-server is already running, not started
+[06:24:10] gs_ur_23: a llama-server is already running, not started
+[06:24:10] gs_ur_24: a llama-server is already running, not started
+[06:24:10] gs_ur_25: a llama-server is already running, not started
+[06:24:10] gs_ur_26: a llama-server is already running, not started
+[06:24:10] gs_ur_27: a llama-server is already running, not started
+[06:24:10] gs_ur_28: a llama-server is already running, not started
+[06:24:11] gs_ur_29: a llama-server is already running, not started
+[06:24:11] gs_ur_30: a llama-server is already running, not started
+[06:24:11] gs_ur_31: a llama-server is already running, not started
+[06:24:11] gs_ur_32: a llama-server is already running, not started
+[06:24:11] gs_ur_33: a llama-server is already running, not started
+[06:24:11] gs_ur_34: a llama-server is already running, not started
+[06:24:11] gs_ur_35: a llama-server is already running, not started
+[06:24:11] gs_ur_36: a llama-server is already running, not started
+[06:24:11] gs_ur_37: a llama-server is already running, not started
+[06:24:11] gs_ur_38: a llama-server is already running, not started
+[06:24:11] gs_ur_39: a llama-server is already running, not started
+[06:24:11] gs_ur_40: a llama-server is already running, not started
+[06:24:11] gs_ur_41: a llama-server is already running, not started
+[06:24:11] gs_ur_42: a llama-server is already running, not started
+[06:24:11] gs_ur_43: a llama-server is already running, not started
+[06:24:11] gs_ur_44: a llama-server is already running, not started
+[06:24:11] gs_ur_45: a llama-server is already running, not started
+[06:24:11] gs_ur_46: a llama-server is already running, not started
+[06:24:11] gs_ur_47: a llama-server is already running, not started
+[06:24:11] gs_ur_48: a llama-server is already running, not started
+[06:24:11] gs_ur_49: a llama-server is already running, not started
+[06:24:11] gs_ur_50: a llama-server is already running, not started
+[06:24:11] gs_ur_51: a llama-server is already running, not started
+[06:24:11] gs_ur_52: a llama-server is already running, not started
+[06:24:11] gs_ur_53: a llama-server is already running, not started
+[06:24:11] gs_ur_54: a llama-server is already running, not started
+[06:24:11] gs_ur_55: a llama-server is already running, not started
+[06:24:11] gs_ur_56: a llama-server is already running, not started
+[06:24:11] gs_ur_57: a llama-server is already running, not started
+[06:24:11] gs_ur_58: a llama-server is already running, not started
+[06:24:11] gs_ur_59: a llama-server is already running, not started
+[06:24:11] gs_ur_60: a llama-server is already running, not started
+[06:24:11] GMQ END: 0 faults in 60 soak runs of the ur variant
+[07:50:35] GMQ start, up up 2 days, 10 hours, 12 minutes
+[07:53:05] gs2_ur_1 prompt_n=977307 pp=7138.0 tg=165.2 md5=59d6493d | 50-300K: GPU0 92% 297W GPU1 100% 275W | 300-700K: GPU0 94% 321W GPU1 100% 293W | 700-977K: GPU0 91% 333W GPU1 99% 302W | VRAM max 15674/15676 MiB
+[07:53:06] PP977 gs2_ur_1 DONE
+[07:56:03] gs2_ur_2 prompt_n=977307 pp=6022.6 tg=164.0 md5=59d6493d | 50-300K: GPU0 74% 244W GPU1 89% 221W | 300-700K: GPU0 91% 304W GPU1 98% 273W | 700-977K: GPU0 93% 333W GPU1 100% 303W | VRAM max 15666/15666 MiB
+[07:56:04] PP977 gs2_ur_2 DONE
+[07:56:31] gs2_ur_3 FAILED <HTTPError 503: 'Service Unavailable'>
+[07:56:32] GMQ2 stopped by hand to test the N-lane build:  0 faults in 2 runs
+[08:00:47] LT lanes3_977 start load 26.47
+[08:01:00] lt_lanes3_977 FAILED RemoteDisconnected('Remote end closed connection without response')
+[08:01:01] PP977 lt_lanes3_977 DONE
+[08:01:01] LT lanes3_977 failed: CUDA error: out of memory   current device: 0, in function cublas_handle at $MODELS_DIR/qwen4/llama-p2p/ggml/src/ggml-cuda/../ggml-cuda/common.cuh:1552 
+[08:01:02] LANES TEST DONE
+[08:02:10] LV lv_l3_c64 start load 21.34
+[08:02:25] lv_l3_c64 FAILED RemoteDisconnected('Remote end closed connection without response')
+[08:02:26] PP977 lv_l3_c64 DONE
+[08:02:26] LV lv_l3_c64 failed at  tokens, VRAM 74,146.17,15900 : CUDA error: out of memory   current device: 0, in function ggml_cuda_graph_launch_chunk at ggml-cuda.cu:3434 
+[08:02:26] LV lv_l3_c32 start load 20.99
+[08:02:41] lv_l3_c32 FAILED RemoteDisconnected('Remote end closed connection without response')
+[08:02:42] PP977 lv_l3_c32 DONE
+[08:02:42] LV lv_l3_c32 failed at  tokens, VRAM 0,120.19,15900 : CUDA error: out of memory   current device: 0, in function ggml_cuda_graph_launch_chunk at ggml-cuda.cu:3434 
+[08:02:42] LV lv_l2_c64 start load 22.41
+[08:05:36] lv_l2_c64 prompt_n=977307 pp=6301.5 tg=102.0 md5=783f0c97 | 50-300K: GPU0 78% 257W GPU1 92% 235W | 300-700K: GPU0 90% 302W GPU1 97% 275W | 700-977K: GPU0 87% 301W GPU1 91% 274W | VRAM max 15592/15592 MiB
+[08:05:37] PP977 lv_l2_c64 DONE
+[08:05:37] LANES VRAM DONE
+[08:06:03] GMQ start, up up 2 days, 10 hours, 28 minutes
+[08:08:29] gs2_ur_1 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:08:32] GMQ2 stopped by hand again (VRAM probes)
+[08:09:09] vp_base FAILED <HTTPError 503: 'Service Unavailable'>
+[08:09:33] vp_nographs FAILED <HTTPError 503: 'Service Unavailable'>
+[08:10:14] vp_np1 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:10:57] vp_nomtp FAILED <HTTPError 503: 'Service Unavailable'>
+[08:11:37] vp_1lane FAILED <HTTPError 503: 'Service Unavailable'>
+[08:12:27] vp_nomtp2 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:22:14] vp_mtpub64 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:22:41] vp_mtpub16 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:22:57] vp_mtpub64_3lanes FAILED RemoteDisconnected('Remote end closed connection without response')
+[08:24:07] vp_mtpub16_3lanes FAILED RemoteDisconnected('Remote end closed connection without response')
+[08:24:31] vp_tr_mtp FAILED <HTTPError 503: 'Service Unavailable'>
+[08:24:52] vp_tr_nomtp FAILED <HTTPError 503: 'Service Unavailable'>
+[08:31:57] vp_shift_2lanes FAILED <HTTPError 503: 'Service Unavailable'>
+[08:32:58] vp_shift_mtp64_2lanes FAILED <HTTPError 503: 'Service Unavailable'>
+[08:33:44] vp_shift_mtp64_3lanes FAILED RemoteDisconnected('Remote end closed connection without response')
+[08:34:13] vp_cbt FAILED <HTTPError 503: 'Service Unavailable'>
+[08:35:38] GMQ start, up up 2 days, 10 hours, 57 minutes
+[08:38:13] gs2_ur_1 prompt_n=977307 pp=7093.5 tg=165.0 md5=59d6493d | 50-300K: GPU0 91% 288W GPU1 100% 267W | 300-700K: GPU0 92% 318W GPU1 99% 290W | 700-977K: GPU0 94% 335W GPU1 98% 304W | VRAM max 15670/15670 MiB
+[08:38:14] PP977 gs2_ur_1 DONE
+[08:41:27] gs2_ur_2 prompt_n=977307 pp=5611.3 tg=55.1 md5=59d6493d | 50-300K: GPU0 70% 240W GPU1 78% 212W | 300-700K: GPU0 89% 313W GPU1 96% 280W | 700-977K: GPU0 63% 251W GPU1 76% 225W | VRAM max 15672/15672 MiB
+[08:41:31] PP977 gs2_ur_2 DONE
+[08:45:08] gs2_ur_3 prompt_n=977307 pp=6601.7 tg=116.4 md5=59d6493d | 50-300K: GPU0 72% 263W GPU1 86% 240W | 300-700K: GPU0 93% 318W GPU1 100% 287W | 700-977K: GPU0 93% 337W GPU1 100% 308W | VRAM max 15660/15660 MiB
+[08:45:10] PP977 gs2_ur_3 DONE
+[08:46:50] gs2_ur_4 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:46:51] GMQ2 stopped by the cuBLAS test:  0 faults in 3 runs
+[08:51:37] vp_t27_base FAILED <HTTPError 503: 'Service Unavailable'>
+[08:52:03] vp_t27_shared FAILED <HTTPError 503: 'Service Unavailable'>
+[08:52:35] vp_t27_shared_ws8_mtp64 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:53:14] vp_t27_shared_ws8_mtp64_3lanes FAILED <HTTPError 503: 'Service Unavailable'>
+[08:53:16] CB lanes3_977 start load 37.62
+[08:55:46] cb_lanes3_977 prompt_n=977307 pp=7518.2 tg=195.5 md5=c6ad86da | 50-300K: GPU0 92% 301W GPU1 96% 275W | 300-700K: GPU0 96% 358W GPU1 100% 327W | 700-977K: GPU0 97% 360W GPU1 99% 328W | VRAM max 15782/15782 MiB
+[08:55:47] PP977 cb_lanes3_977 DONE
+[08:58:18] cb_lanes2_977 prompt_n=977307 pp=7239.3 tg=185.5 md5=c6ad86da | 50-300K: GPU0 90% 315W GPU1 100% 282W | 300-700K: GPU0 95% 332W GPU1 100% 301W | 700-977K: GPU0 93% 332W GPU1 98% 300W | VRAM max 15340/15340 MiB
+[08:58:19] PP977 cb_lanes2_977 DONE
+[08:58:19] GMQ start, up up 2 days, 11 hours, 20 minutes
+[08:58:44] gs2_ur_1 FAILED <HTTPError 503: 'Service Unavailable'>
+[08:58:45] GMQ2 stopped by hand (3-lane tests at 977K)
+[08:58:45] L3 l3_2lanes start load 21.14
+[09:01:16] l3_2lanes prompt_n=977307 pp=7279.3 tg=222.8 md5=dd52a3eb | 50-300K: GPU0 92% 313W GPU1 100% 279W | 300-700K: GPU0 95% 332W GPU1 100% 301W | 700-977K: GPU0 93% 334W GPU1 96% 301W | VRAM max 15412/15412 MiB
+[09:01:17] PP977 l3_2lanes DONE
+[09:01:17] L3 l3_3lanes start load 19.35
+[09:03:38] l3_3lanes prompt_n=977307 pp=7840.2 tg=231.1 md5=dd52a3eb | 50-300K: GPU0 92% 332W GPU1 100% 300W | 300-700K: GPU0 97% 366W GPU1 100% 331W | 700-977K: GPU0 97% 364W GPU1 99% 330W | VRAM max 15880/15880 MiB
+[09:03:39] PP977 l3_3lanes DONE
+[09:03:39] L3 l3_3lanes_ar8 start load 11.51
+[09:06:09] l3_3lanes_ar8 prompt_n=977307 pp=7440.2 tg=232.8 md5=dd52a3eb | 50-300K: GPU0 88% 310W GPU1 99% 278W | 300-700K: GPU0 96% 356W GPU1 100% 323W | 700-977K: GPU0 97% 363W GPU1 100% 329W | VRAM max 15804/15804 MiB
+[09:06:11] PP977 l3_3lanes_ar8 DONE
+[09:06:11] L3 l3_2lanes_ar8 start load 11.02
+[09:08:48] l3_2lanes_ar8 prompt_n=977307 pp=7098.9 tg=234.1 md5=dd52a3eb | 50-300K: GPU0 90% 307W GPU1 100% 273W | 300-700K: GPU0 92% 331W GPU1 100% 299W | 700-977K: GPU0 94% 337W GPU1 99% 302W | VRAM max 15356/15358 MiB
+[09:08:49] PP977 l3_2lanes_ar8 DONE
+[09:08:49] LANES3 977 DONE
+[09:08:49] GMQ start, up up 2 days, 11 hours, 30 minutes
+[09:09:34] gs2_ur_1 FAILED <HTTPError 503: 'Service Unavailable'>
+[09:11:03] GMQ start, up up 2 days, 11 hours, 33 minutes
+[09:12:24] gs2_ur_1 FAILED <HTTPError 503: 'Service Unavailable'>
+[09:12:25] GMQ2 stopped by the conv F16 test:  0 faults in 3 runs
+[09:16:02] vp_t28_2lanes FAILED <HTTPError 503: 'Service Unavailable'>
+[09:16:32] vp_t28_shift_2lanes FAILED <HTTPError 503: 'Service Unavailable'>
+[09:17:00] vp_t28_shift_3lanes FAILED <HTTPError 503: 'Service Unavailable'>
+[09:23:04] GMQ start, up up 2 days, 11 hours, 45 minutes
+[09:23:44] gs2_ur_1 FAILED <HTTPError 503: 'Service Unavailable'>
+[09:23:46] GMQ2 stopped by the t10 QA:  0 faults in 3 runs
+[09:35:14] GMQ start, up up 2 days, 11 hours, 57 minutes
+[09:37:40] gs2_ur_1 prompt_n=977307 pp=7357.3 tg=167.1 md5=59d6493d | 50-300K: GPU0 90% 313W GPU1 100% 283W | 300-700K: GPU0 96% 334W GPU1 100% 303W | 700-977K: GPU0 95% 342W GPU1 100% 311W | VRAM max 15676/15676 MiB
+[09:37:41] PP977 gs2_ur_1 DONE
+[09:37:49] GMQ3 start, up up 2 days, 11 hours, 59 minutes
+[09:40:15] gs3_t10_1 prompt_n=977307 pp=7360.7 tg=187.1 md5=59d6493d | 50-300K: GPU0 91% 317W GPU1 100% 282W | 300-700K: GPU0 95% 336W GPU1 100% 305W | 700-977K: GPU0 95% 347W GPU1 100% 313W | VRAM max 15418/15418 MiB
+[09:40:16] PP977 gs3_t10_1 DONE
+[09:55:14] gs3_t10_2 FAILED <HTTPError 503: 'Service Unavailable'>
+[09:55:58] PP977 gs3_t10_2 DONE
+[09:56:00] GMQ FAULT in soak gs3_t10_2 (load 5.56): tokens 493568 |  |  | PCI:0000:01:00 
+[09:56:05] gs3_t10_3 LOAD FAILED (GPU0 in reset-required state; the queue helper also picked a wrong gdb from PATH)
+[09:56:07] GMQ FAULT in soak gs3_t10_3 (load 4.86): tokens  |  | CUDA error: CUDA-capable device(s) is/are busy or unavailable   current device: 0, in function ggml_cuda_set_device at $MODELS_DIR/qwen4/llama-p2p/ggml | PCI:0000:01:00 
+[09:56:11] gs3_t10_4 LOAD FAILED (GPU0 in reset-required state; the queue helper also picked a wrong gdb from PATH)
+[09:56:13] GMQ FAULT in soak gs3_t10_4 (load 4.55): tokens  |  | CUDA error: CUDA-capable device(s) is/are busy or unavailable   current device: 0, in function ggml_cuda_set_device at $MODELS_DIR/qwen4/llama-p2p/ggml | PCI:0000:01:00 
+[09:56:17] gs3_t10_5 LOAD FAILED (GPU0 in reset-required state; the queue helper also picked a wrong gdb from PATH)
+[09:56:19] GMQ FAULT in soak gs3_t10_5 (load 4.26): tokens  |  | CUDA error: CUDA-capable device(s) is/are busy or unavailable   current device: 0, in function ggml_cuda_set_device at $MODELS_DIR/qwen4/llama-p2p/ggml | PCI:0000:01:00 
+[09:56:23] gs3_t10_6 LOAD FAILED (GPU0 in reset-required state; the queue helper also picked a wrong gdb from PATH)
+[09:56:25] GMQ FAULT in soak gs3_t10_6 (load 3.92): tokens  |  | CUDA error: CUDA-capable device(s) is/are busy or unavailable   current device: 0, in function ggml_cuda_set_device at $MODELS_DIR/qwen4/llama-p2p/ggml | PCI:0000:01:00 
+[11:46:17] GMQ3 start, up up 2 days, 14 hours, 8 minutes
+[11:48:55] gs3_t10_1 prompt_n=977307 pp=6922.2 tg=150.1 md5=59d6493d | 50-300K: GPU0 89% 277W GPU1 98% 263W | 300-700K: GPU0 93% 309W GPU1 99% 290W | 700-977K: GPU0 94% 319W GPU1 99% 300W | VRAM max 15408/15408 MiB
+[11:48:57] PP977 gs3_t10_1 DONE
+[11:51:32] gs3_t10_2 prompt_n=977307 pp=7038.9 tg=161.1 md5=59d6493d | 50-300K: GPU0 89% 284W GPU1 98% 264W | 300-700K: GPU0 93% 319W GPU1 100% 299W | 700-977K: GPU0 95% 329W GPU1 100% 310W | VRAM max 15408/15408 MiB
+[11:51:33] PP977 gs3_t10_2 DONE
+[11:54:30] gs3_t10_3 prompt_n=977307 pp=6031.7 tg=180.0 md5=59d6493d | 50-300K: GPU0 89% 298W GPU1 98% 276W | 300-700K: GPU0 69% 250W GPU1 77% 232W | 700-977K: GPU0 94% 329W GPU1 100% 310W | VRAM max 15408/15408 MiB
+[11:54:31] PP977 gs3_t10_3 DONE
+[11:54:55] gs3_t10_4 FAILED <HTTPError 503: 'Service Unavailable'>
+[11:54:56] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:08:28] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:09:59] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:13:58] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:18:11] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:22:14] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:27:26] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:31:39] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:36:21] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:39:24] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:43:44] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:48:09] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:49:58] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:53:00] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:55:28] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[12:59:13] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:01:05] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:03:52] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:05:41] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:07:55] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:10:07] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:13:21] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:16:34] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:23:04] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[13:29:30] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:20:29] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:22:26] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:25:44] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:31:10] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:36:43] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:41:28] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:45:24] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:48:55] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:52:37] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:55:32] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[14:59:10] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[15:02:43] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[15:10:58] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[15:14:06] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[15:20:02] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[15:23:22] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[15:28:36] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[17:00:50] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[17:04:47] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[17:06:21] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[17:10:23] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[17:12:01] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[17:54:28] S977 load still 51.79, running anyway
+[17:54:28] S977 s977_b0 start load 51.79
+[17:58:11] s977_b0 prompt_n=977307 pp=5260.4 tg=71.1 md5=1c3d8e64 | 50-300K: GPU0 62% 185W GPU1 73% 181W | 300-700K: GPU0 83% 258W GPU1 87% 247W | 700-977K: GPU0 77% 263W GPU1 80% 245W | VRAM max 15396/15398 MiB
+[17:58:17] PP977 s977_b0 DONE
+[18:35:11] S977 s977_s128 start load 2.89
+[18:37:40] s977_s128 prompt_n=977307 pp=7292.7 tg=234.0 md5=1c3d8e64 | 50-300K: GPU0 86% 262W GPU1 100% 254W | 300-700K: GPU0 88% 286W GPU1 100% 274W | 700-977K: GPU0 90% 298W GPU1 99% 279W | VRAM max 15508/15506 MiB
+[18:37:41] PP977 s977_s128 DONE
+[18:37:41] S977 s977_s256 start load 2.71
+[18:40:01] s977_s256 prompt_n=977307 pp=7792.9 tg=235.2 md5=1c3d8e64 | 50-300K: GPU0 89% 293W GPU1 100% 273W | 300-700K: GPU0 92% 313W GPU1 100% 292W | 700-977K: GPU0 91% 311W GPU1 99% 291W | VRAM max 15770/15764 MiB
+[18:40:02] PP977 s977_s256 DONE
+[18:40:02] S977 s977_b0b start load 2.61
+[18:42:28] s977_b0b prompt_n=977307 pp=7468.0 tg=235.0 md5=1c3d8e64 | 50-300K: GPU0 93% 312W GPU1 100% 289W | 300-700K: GPU0 94% 326W GPU1 100% 306W | 700-977K: GPU0 93% 327W GPU1 100% 307W | VRAM max 15418/15418 MiB
+[18:42:29] PP977 s977_b0b DONE
+[18:44:29] S977 s977_l3_b0 start load 2.96
+[18:46:44] s977_l3_b0 prompt_n=977307 pp=8169.9 tg=235.7 md5=1c3d8e64 | 50-300K: GPU0 95% 332W GPU1 100% 318W | 300-700K: GPU0 97% 350W GPU1 100% 333W | 700-977K: GPU0 97% 350W GPU1 100% 333W | VRAM max 15886/15886 MiB
+[18:46:45] PP977 s977_l3_b0 DONE
+[18:46:45] S977 s977_l3_s128 start load 2.60
+[18:46:59] s977_l3_s128 FAILED RemoteDisconnected('Remote end closed connection without response')
+[18:47:00] PP977 s977_l3_s128 DONE
+[18:47:00] S977 s977_l3_s256 start load 2.61
+[18:47:14] s977_l3_s256 FAILED RemoteDisconnected('Remote end closed connection without response')
+[18:47:15] PP977 s977_l3_s256 DONE
+[18:47:15] S977 DONE
+[19:27:08] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[19:30:26] S977 s977_s1x start load 1.13
+[19:32:50] s977_s1x prompt_n=977307 pp=7565.5 tg=188.2 md5=1c3d8e64 | 50-300K: GPU0 88% 278W GPU1 100% 262W | 300-700K: GPU0 90% 302W GPU1 100% 281W | 700-977K: GPU0 88% 303W GPU1 98% 281W | VRAM max 15480/15474 MiB
+[19:32:51] PP977 s977_s1x DONE
+[19:32:51] S977 s977_b0 start load 1.90
+[19:35:21] s977_b0 prompt_n=977307 pp=7335.7 tg=205.5 md5=1c3d8e64 | 50-300K: GPU0 91% 306W GPU1 100% 283W | 300-700K: GPU0 94% 322W GPU1 100% 303W | 700-977K: GPU0 93% 324W GPU1 99% 304W | VRAM max 15412/15410 MiB
+[19:35:22] PP977 s977_b0 DONE
+[19:35:22] S977 s977_l3_s1x start load 2.99
+[19:35:38] s977_l3_s1x FAILED RemoteDisconnected('Remote end closed connection without response')
+[19:35:40] PP977 s977_l3_s1x DONE
+[19:35:40] S977 DONE
+[19:36:30] S977 s977_c256 start load 1.59
+[19:38:59] s977_c256 prompt_n=977307 pp=7441.0 tg=181.9 md5=1c3d8e64 | 50-300K: GPU0 89% 301W GPU1 99% 283W | 300-700K: GPU0 94% 327W GPU1 100% 307W | 700-977K: GPU0 89% 305W GPU1 98% 285W | VRAM max 15680/15676 MiB
+[19:39:00] PP977 s977_c256 DONE
+[19:49:05] S977 s977_b0 start load 17.84
+[19:51:43] s977_b0 prompt_n=977307 pp=7016.5 tg=187.5 md5=1c3d8e64 | 50-300K: GPU0 92% 273W GPU1 100% 265W | 300-700K: GPU0 92% 298W GPU1 99% 286W | 700-977K: GPU0 90% 307W GPU1 98% 289W | VRAM max 15408/15408 MiB
+[19:51:45] PP977 s977_b0 DONE
+[19:51:54] S977 s977_l3_b0 start load 29.36
+[19:54:33] s977_l3_b0 prompt_n=977307 pp=7108.1 tg=218.8 md5=1c3d8e64 | 50-300K: GPU0 92% 277W GPU1 98% 259W | 300-700K: GPU0 92% 322W GPU1 98% 303W | 700-977K: GPU0 97% 341W GPU1 99% 323W | VRAM max 15866/15868 MiB
+[19:54:35] PP977 s977_l3_b0 DONE
+[19:54:35] S977 DONE
+[19:55:57] S977 s977_l3_b0 start load 20.01
+[19:57:26] s977_l3_b0 FAILED <HTTPError 503: 'Service Unavailable'>
+[09:16:47] S977 s977_b0 start load 0.45
+[09:19:54] s977_b0 prompt_n=977307 pp=6924.6 tg=218.4 md5=1c3d8e64 | 50-300K: GPU0 92% 272W GPU1 100% 282W | 300-700K: GPU0 95% 297W GPU1 100% 303W | 700-977K: GPU0 95% 307W GPU1 99% 306W | VRAM max 15412/15408 MiB
+[09:19:55] PP977 s977_b0 DONE
+[09:19:57] S977 s977_l3_b0 start load 1.70
+[09:22:21] s977_l3_b0 prompt_n=977307 pp=7571.0 tg=221.5 md5=1c3d8e64 | 50-300K: GPU0 97% 325W GPU1 100% 325W | 300-700K: GPU0 99% 332W GPU1 100% 333W | 700-977K: GPU0 98% 331W GPU1 100% 331W | VRAM max 15886/15880 MiB
+[09:22:22] PP977 s977_l3_b0 DONE
+[09:22:22] S977 DONE
+[09:23:36] GMQ3 stopped by the split scoring test:  0 faults in 3 runs
+[09:27:52] S977 s977_l3_s128 start load 2.17
+[09:30:14] s977_l3_s128 prompt_n=977307 pp=7687.3 tg=220.0 md5=1c3d8e64 | 50-300K: GPU0 95% 305W GPU1 100% 305W | 300-700K: GPU0 95% 315W GPU1 100% 316W | 700-977K: GPU0 95% 317W GPU1 99% 316W | VRAM max 15826/15824 MiB
+[09:30:15] PP977 s977_l3_s128 DONE
+[09:30:17] S977 s977_l3_s1x start load 1.52
+[09:32:34] s977_l3_s1x prompt_n=977307 pp=7983.8 tg=220.4 md5=1c3d8e64 | 50-300K: GPU0 96% 311W GPU1 100% 312W | 300-700K: GPU0 96% 319W GPU1 100% 321W | 700-977K: GPU0 92% 316W GPU1 98% 317W | VRAM max 15804/15806 MiB
+[09:32:35] PP977 s977_l3_s1x DONE
+[09:32:37] S977 s977_l3_b0 start load 1.26
+[09:35:01] s977_l3_b0 prompt_n=977307 pp=7563.2 tg=221.0 md5=1c3d8e64 | 50-300K: GPU0 98% 324W GPU1 100% 326W | 300-700K: GPU0 99% 334W GPU1 100% 335W | 700-977K: GPU0 98% 334W GPU1 99% 332W | VRAM max 15886/15880 MiB
+[09:35:03] PP977 s977_l3_b0 DONE
+[09:35:03] S977 DONE
+[09:36:34] S977 s977_l3_s1x start load 0.98
+[09:38:51] s977_l3_s1x prompt_n=977307 pp=8014.3 tg=220.9 md5=1c3d8e64 | 50-300K: GPU0 96% 305W GPU1 100% 308W | 300-700K: GPU0 95% 315W GPU1 100% 317W | 700-977K: GPU0 96% 315W GPU1 100% 316W | VRAM max 15788/15786 MiB
+[09:38:52] PP977 s977_l3_s1x DONE
+[09:38:54] S977 s977_l3_s1x192 start load 1.32
+[09:41:11] s977_l3_s1x192 prompt_n=977307 pp=7975.4 tg=220.1 md5=1c3d8e64 | 50-300K: GPU0 96% 313W GPU1 100% 315W | 300-700K: GPU0 96% 318W GPU1 100% 320W | 700-977K: GPU0 93% 314W GPU1 100% 314W | VRAM max 15836/15820 MiB
+[09:41:12] PP977 s977_l3_s1x192 DONE
+[09:41:14] S977 s977_l3_s1x256 start load 1.37
+[09:43:27] s977_l3_s1x256 FAILED RemoteDisconnected('Remote end closed connection without response')
+[09:43:28] PP977 s977_l3_s1x256 DONE
+[09:43:30] S977 s977_l2_s1x start load 1.35
+[09:46:00] s977_l2_s1x prompt_n=977307 pp=7221.9 tg=221.3 md5=1c3d8e64 | 50-300K: GPU0 90% 285W GPU1 100% 285W | 300-700K: GPU0 92% 290W GPU1 100% 292W | 700-977K: GPU0 90% 288W GPU1 99% 288W | VRAM max 15336/15322 MiB
+[09:46:01] PP977 s977_l2_s1x DONE
+[09:46:01] S977 DONE
+[09:56:27] S977 s977_l3_s1x start load 0.88
+[09:58:44] s977_l3_s1x prompt_n=977307 pp=8023.6 tg=219.8 md5=1c3d8e64 | 50-300K: GPU0 94% 296W GPU1 100% 304W | 300-700K: GPU0 96% 311W GPU1 100% 316W | 700-977K: GPU0 97% 315W GPU1 100% 315W | VRAM max 15788/15788 MiB
+[09:58:45] PP977 s977_l3_s1x DONE
+[09:58:47] S977 s977_l3_r11_20 start load 1.21
+[10:01:00] s977_l3_r11_20 prompt_n=977307 pp=8299.6 tg=232.6 md5=1c3d8e64 | 50-300K: GPU0 93% 323W GPU1 100% 307W | 300-700K: GPU0 95% 336W GPU1 100% 312W | 700-977K: GPU0 95% 340W GPU1 100% 309W | VRAM max 15788/15788 MiB
+[10:01:01] PP977 s977_l3_r11_20 DONE
+[10:01:03] S977 s977_l3_r3_5 start load 1.81
+[10:03:15] s977_l3_r3_5 prompt_n=977307 pp=8342.0 tg=233.0 md5=1c3d8e64 | 50-300K: GPU0 95% 328W GPU1 100% 303W | 300-700K: GPU0 96% 340W GPU1 100% 306W | 700-977K: GPU0 95% 347W GPU1 99% 304W | VRAM max 15788/15788 MiB
+[10:03:16] PP977 s977_l3_r3_5 DONE
+[10:03:16] S977 DONE
+[10:03:41] S977 s977_l3_s1x start load 1.14
+[10:05:50] s977_l3_s1x prompt_n=977307 pp=8542.3 tg=233.7 md5=1c3d8e64 | 50-300K: GPU0 95% 327W GPU1 100% 305W | 300-700K: GPU0 95% 332W GPU1 100% 313W | 700-977K: GPU0 96% 335W GPU1 99% 312W | VRAM max 15770/15788 MiB
+[10:05:51] PP977 s977_l3_s1x DONE
+[10:05:53] S977 s977_l3_r3_5 start load 1.56
+[10:08:05] s977_l3_r3_5 prompt_n=977307 pp=8351.5 tg=233.4 md5=1c3d8e64 | 50-300K: GPU0 96% 329W GPU1 100% 306W | 300-700K: GPU0 96% 341W GPU1 100% 307W | 700-977K: GPU0 94% 348W GPU1 99% 303W | VRAM max 15788/15756 MiB
+[10:08:06] PP977 s977_l3_r3_5 DONE
+[10:08:08] S977 s977_l3_r7_10 start load 1.62
+[10:10:21] s977_l3_r7_10 prompt_n=977307 pp=8218.9 tg=233.4 md5=1c3d8e64 | 50-300K: GPU0 96% 330W GPU1 100% 303W | 300-700K: GPU0 96% 348W GPU1 100% 298W | 700-977K: GPU0 96% 352W GPU1 100% 287W | VRAM max 15810/15824 MiB
+[10:10:22] PP977 s977_l3_r7_10 DONE
+[10:10:24] S977 s977_l3_r4_5 start load 1.46
+[10:12:39] s977_l3_r4_5 prompt_n=977307 pp=8143.1 tg=233.1 md5=1c3d8e64 | 50-300K: GPU0 95% 330W GPU1 100% 299W | 300-700K: GPU0 96% 348W GPU1 100% 288W | 700-977K: GPU0 96% 354W GPU1 99% 273W | VRAM max 15866/15870 MiB
+[10:12:40] PP977 s977_l3_r4_5 DONE
+[10:12:42] S977 s977_l3_b0 start load 1.25
+[10:14:57] s977_l3_b0 prompt_n=977307 pp=8165.0 tg=230.9 md5=1c3d8e64 | 50-300K: GPU0 97% 342W GPU1 100% 322W | 300-700K: GPU0 98% 357W GPU1 100% 335W | 700-977K: GPU0 98% 353W GPU1 99% 332W | VRAM max 15886/15886 MiB
+[10:14:58] PP977 s977_l3_b0 DONE
+[10:14:58] S977 DONE
+[10:15:23] S977 s977_l3_r9_20 start load 0.93
+[10:17:35] s977_l3_r9_20 prompt_n=977307 pp=8372.5 tg=233.2 md5=1c3d8e64 | 50-300K: GPU0 94% 326W GPU1 100% 308W | 300-700K: GPU0 95% 330W GPU1 100% 319W | 700-977K: GPU0 94% 330W GPU1 100% 320W | VRAM max 15756/15770 MiB
+[10:17:36] PP977 s977_l3_r9_20 DONE
+[10:17:38] S977 s977_l3_r2_5 start load 1.57
+[10:19:50] s977_l3_r2_5 prompt_n=977307 pp=8340.9 tg=231.0 md5=1c3d8e64 | 50-300K: GPU0 94% 324W GPU1 100% 308W | 300-700K: GPU0 92% 325W GPU1 100% 321W | 700-977K: GPU0 90% 320W GPU1 99% 320W | VRAM max 15790/15786 MiB
+[10:19:51] PP977 s977_l3_r2_5 DONE
+[10:19:53] S977 s977_l3_s1x start load 1.67
+[10:22:02] s977_l3_s1x prompt_n=977307 pp=8527.2 tg=232.9 md5=1c3d8e64 | 50-300K: GPU0 95% 326W GPU1 100% 308W | 300-700K: GPU0 94% 335W GPU1 100% 314W | 700-977K: GPU0 95% 338W GPU1 99% 314W | VRAM max 15788/15792 MiB
+[10:22:03] PP977 s977_l3_s1x DONE
+[10:22:03] S977 DONE
+[10:26:10] genprof prompt_n=977307 pp=8603.3 tg=250.4 md5=7b2a5f5f | 50-300K: GPU0 94% 321W GPU1 100% 305W | 300-700K: GPU0 95% 334W GPU1 100% 315W | 700-977K: GPU0 92% 279W GPU1 97% 260W | VRAM max 15776/15794 MiB
+[10:26:11] PP977 genprof DONE
+[10:26:52] S977 s977_g_ref start load 1.35
+[10:27:04] s977_g_ref LOAD FAILED: 0.11.279.087 E srv  server_run_i: exiting due to model loading error
+[10:27:06] S977 s977_g_nowait start load 1.71
+[10:27:19] s977_g_nowait LOAD FAILED: 0.11.475.784 E srv  server_run_i: exiting due to model loading error
+[10:27:21] S977 s977_g_nowait2 start load 1.85
+[10:27:33] s977_g_nowait2 LOAD FAILED: 0.11.342.709 E srv  server_run_i: exiting due to model loading error
+[10:27:33] S977 DONE
+[10:28:04] S977 s977_g_ref start load 1.45
+[10:30:23] s977_g_ref prompt_n=977307 pp=8525.7 tg=246.9 md5=cc7e71c4 | 50-300K: GPU0 94% 315W GPU1 100% 300W | 300-700K: GPU0 95% 330W GPU1 100% 313W | 700-977K: GPU0 95% 302W GPU1 99% 284W | VRAM max 15792/15792 MiB
+[10:30:24] PP977 s977_g_ref DONE
+[10:30:26] S977 s977_g_nowait start load 1.65
+[10:32:47] s977_g_nowait prompt_n=977307 pp=8529.8 tg=216.1 md5=2da49a67 | 50-300K: GPU0 94% 327W GPU1 100% 307W | 300-700K: GPU0 95% 333W GPU1 100% 315W | 700-977K: GPU0 93% 300W GPU1 98% 279W | VRAM max 15790/15774 MiB
+[10:32:48] PP977 s977_g_nowait DONE
+[10:32:50] S977 s977_g_nowait2 start load 1.56
+[10:35:10] s977_g_nowait2 prompt_n=977307 pp=8520.9 tg=247.7 md5=cc7e71c4 | 50-300K: GPU0 95% 327W GPU1 100% 307W | 300-700K: GPU0 95% 334W GPU1 100% 314W | 700-977K: GPU0 93% 308W GPU1 99% 285W | VRAM max 15792/15774 MiB
+[10:35:11] PP977 s977_g_nowait2 DONE
+[10:35:11] S977 DONE
+[10:35:32] S977 s977_g_ref2 start load 0.99
+[10:37:51] s977_g_ref2 prompt_n=977307 pp=8517.0 tg=247.6 md5=cc7e71c4 | 50-300K: GPU0 96% 326W GPU1 100% 305W | 300-700K: GPU0 95% 332W GPU1 100% 314W | 700-977K: GPU0 94% 307W GPU1 98% 285W | VRAM max 15792/15792 MiB
+[10:37:52] PP977 s977_g_ref2 DONE
+[10:37:54] S977 s977_g_ref3 start load 1.70
+[10:40:13] s977_g_ref3 prompt_n=977307 pp=8524.8 tg=247.1 md5=cc7e71c4 | 50-300K: GPU0 95% 328W GPU1 100% 307W | 300-700K: GPU0 96% 334W GPU1 100% 314W | 700-977K: GPU0 94% 308W GPU1 99% 285W | VRAM max 15774/15792 MiB
+[10:40:14] PP977 s977_g_ref3 DONE
+[10:40:14] S977 DONE
+[10:44:16] S977 s977_l3_s1x start load 0.79
+[10:44:43] s977_l3_s1x_b8192 FAILED RemoteDisconnected('Remote end closed connection without response')
+[10:44:44] PP977 s977_l3_s1x_b8192 DONE
+[10:44:44] S977 DONE
+[10:44:46] S977 s977_l3_s1x start load 1.44
+[10:44:59] s977_l3_s1x_b16384 FAILED RemoteDisconnected('Remote end closed connection without response')
+[10:45:00] PP977 s977_l3_s1x_b16384 DONE
+[10:45:00] S977 DONE
+[10:45:02] S977 s977_l3_s1x start load 1.26
+[10:45:15] s977_l3_s1x_b32768 LOAD FAILED (the model did not load; the abort handler also picked a wrong gdb from PATH)
+[10:45:15] S977 DONE
+[10:45:15] BATCH SWEEP DONE
+[10:46:21] S977 s977_l2_s1x start load 0.75
+[10:48:43] s977_l2_s1x_b8192 prompt_n=977307 pp=7687.2 tg=232.8 md5=1c3d8e64 | 50-300K: GPU0 88% 280W GPU1 100% 266W | 300-700K: GPU0 90% 300W GPU1 100% 282W | 700-977K: GPU0 90% 305W GPU1 99% 284W | VRAM max 15514/15514 MiB
+[10:48:44] PP977 s977_l2_s1x_b8192 DONE
+[10:48:44] S977 DONE
+[10:48:46] S977 s977_l2_s1x start load 1.40
+[10:51:09] s977_l2_s1x_b16384 prompt_n=977307 pp=7638.4 tg=232.5 md5=1c3d8e64 | 50-300K: GPU0 91% 294W GPU1 100% 272W | 300-700K: GPU0 90% 302W GPU1 100% 283W | 700-977K: GPU0 90% 301W GPU1 100% 282W | VRAM max 15770/15784 MiB
+[10:51:10] PP977 s977_l2_s1x_b16384 DONE
+[10:51:10] S977 DONE
+[10:51:12] S977 s977_l2_s1x start load 1.29
+[10:53:34] s977_l2_s1x_b4096 prompt_n=977307 pp=7680.5 tg=232.2 md5=1c3d8e64 | 50-300K: GPU0 88% 295W GPU1 100% 273W | 300-700K: GPU0 91% 303W GPU1 100% 284W | 700-977K: GPU0 91% 304W GPU1 100% 284W | VRAM max 15386/15386 MiB
+[10:53:35] PP977 s977_l2_s1x_b4096 DONE
+[10:53:35] S977 DONE
+[10:53:35] BATCH SWEEP DONE
+[11:05:46] S977 s977_l2_s1x start load 0.28
+[11:05:54] s977_l2_s1x_ts51_49 LOAD FAILED: 0.06.700.247 E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA0 buffer of size 4529850880
+[11:05:54] S977 DONE
+[11:05:56] S977 s977_l2_s1x start load 0.31
+[11:06:04] s977_l2_s1x_ts49_51 LOAD FAILED: E ggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA1 buffer of size 4529850880
+[11:06:04] S977 DONE
+[11:06:04] TS SWEEP DONE
+[11:07:56] S977 s977_l3_s1x start load 0.42
+[11:10:03] s977_l3_s1x_q12 prompt_n=977307 pp=8692.3 tg=234.8 md5=45f8d109 | 50-300K: GPU0 95% 318W GPU1 100% 307W | 300-700K: GPU0 96% 337W GPU1 100% 320W | 700-977K: GPU0 96% 334W GPU1 99% 317W | VRAM max 15788/15770 MiB
+[11:10:04] PP977 s977_l3_s1x_q12 DONE
+[11:10:04] S977 DONE
+[11:10:06] S977 s977_l3_s1x start load 1.49
+[11:12:12] s977_l3_s1x_q8 prompt_n=977307 pp=8793.5 tg=214.9 md5=d0b279eb | 50-300K: GPU0 96% 340W GPU1 100% 320W | 300-700K: GPU0 96% 347W GPU1 100% 326W | 700-977K: GPU0 95% 348W GPU1 98% 322W | VRAM max 15788/15788 MiB
+[11:12:13] PP977 s977_l3_s1x_q8 DONE
+[11:12:13] S977 DONE
+[11:12:15] S977 s977_l3_s1x start load 1.27
+[11:14:25] s977_l3_s1x_ref prompt_n=977307 pp=8527.2 tg=231.7 md5=1c3d8e64 | 50-300K: GPU0 95% 328W GPU1 100% 308W | 300-700K: GPU0 95% 335W GPU1 100% 315W | 700-977K: GPU0 96% 337W GPU1 99% 311W | VRAM max 15770/15756 MiB
+[11:14:26] PP977 s977_l3_s1x_ref DONE
+[11:14:26] S977 DONE
+[11:14:26] WIRE BOUND DONE
+[11:15:47] S977 s977_l3_s1x start load 0.80
+[11:16:04] s977_l3_s1x_l4nomtp FAILED RemoteDisconnected('Remote end closed connection without response')
+[11:16:05] PP977 s977_l3_s1x_l4nomtp DONE
+[11:16:05] S977 DONE
+[11:16:07] S977 s977_l3_s1x start load 0.84
+[11:18:17] s977_l3_s1x_l3nomtp prompt_n=977307 pp=8632.2 tg=153.6 md5=f0b860ed | 50-300K: GPU0 94% 320W GPU1 100% 303W | 300-700K: GPU0 95% 334W GPU1 100% 315W | 700-977K: GPU0 94% 332W GPU1 99% 311W | VRAM max 15508/15506 MiB
+[11:18:18] PP977 s977_l3_s1x_l3nomtp DONE
+[11:18:18] S977 DONE
+[11:18:18] LANE4 BOUND DONE
+[11:18:21] S977 s977_l3_s1x start load 1.64
+[11:20:28] s977_l3_s1x_l4c985 prompt_n=977307 pp=8827.8 tg=156.1 md5=f0b860ed | 50-300K: GPU0 94% 336W GPU1 100% 318W | 300-700K: GPU0 97% 347W GPU1 100% 331W | 700-977K: GPU0 98% 342W GPU1 100% 327W | VRAM max 15648/15642 MiB
+[11:20:29] PP977 s977_l3_s1x_l4c985 DONE
+[11:20:29] S977 DONE
+[11:20:31] S977 s977_l3_s1x start load 1.65
+[11:22:40] s977_l3_s1x_l3c985 prompt_n=977307 pp=8636.7 tg=155.4 md5=f0b860ed | 50-300K: GPU0 95% 327W GPU1 100% 308W | 300-700K: GPU0 96% 338W GPU1 100% 317W | 700-977K: GPU0 94% 336W GPU1 99% 311W | VRAM max 15222/15216 MiB
+[11:22:41] PP977 s977_l3_s1x_l3c985 DONE
+[11:22:41] S977 DONE
+[11:22:41] LANE4 SECOND DONE
+[11:30:58] genhost prompt_n=977307 pp=8601.6 tg=252.5 md5=1d30d620 | 50-300K: GPU0 94% 317W GPU1 99% 301W | 300-700K: GPU0 94% 333W GPU1 100% 314W | 700-977K: GPU0 94% 275W GPU1 97% 255W | VRAM max 15788/15776 MiB
+[11:30:59] PP977 genhost DONE
+[11:34:28] S977 s977_l3_s1x start load 0.31
+[11:36:52] s977_l3_s1x_n2 prompt_n=977307 pp=8515.7 tg=176.0 md5=030b0c73 | 50-300K: GPU0 95% 310W GPU1 99% 297W | 300-700K: GPU0 94% 329W GPU1 100% 311W | 700-977K: GPU0 93% 296W GPU1 98% 277W | VRAM max 15798/15798 MiB
+[11:36:53] PP977 s977_l3_s1x_n2 DONE
+[11:36:53] S977 DONE
+[11:36:55] S977 s977_l3_s1x start load 3.11
+[11:39:18] s977_l3_s1x_n3 prompt_n=977307 pp=8506.6 tg=190.3 md5=a0ec32fc | 50-300K: GPU0 95% 327W GPU1 100% 305W | 300-700K: GPU0 94% 331W GPU1 100% 313W | 700-977K: GPU0 93% 306W GPU1 97% 282W | VRAM max 15800/15800 MiB
+[11:39:19] PP977 s977_l3_s1x_n3 DONE
+[11:39:19] S977 DONE
+[11:39:21] S977 s977_l3_s1x start load 1.77
+[11:41:41] s977_l3_s1x_n1 prompt_n=977307 pp=8495.8 tg=247.5 md5=cc7e71c4 | 50-300K: GPU0 96% 327W GPU1 100% 305W | 300-700K: GPU0 94% 333W GPU1 100% 314W | 700-977K: GPU0 94% 308W GPU1 98% 284W | VRAM max 15792/15774 MiB
+[11:41:42] PP977 s977_l3_s1x_n1 DONE
+[11:41:42] S977 DONE
+[11:41:42] NMAX SWEEP DONE
+[11:48:01] S977 s977_l3_s1x start load 0.77
+[11:50:20] s977_l3_s1x_lazy1 prompt_n=977307 pp=8535.0 tg=253.9 md5=cc7e71c4 | 50-300K: GPU0 95% 310W GPU1 100% 298W | 300-700K: GPU0 95% 327W GPU1 100% 311W | 700-977K: GPU0 95% 300W GPU1 97% 282W | VRAM max 15762/15796 MiB
+[11:50:21] PP977 s977_l3_s1x_lazy1 DONE
+[11:50:21] S977 DONE
+[11:50:23] S977 s977_l3_s1x start load 1.22
+[11:52:42] s977_l3_s1x_lazy0 prompt_n=977307 pp=8513.1 tg=247.3 md5=cc7e71c4 | 50-300K: GPU0 95% 327W GPU1 100% 306W | 300-700K: GPU0 95% 332W GPU1 100% 313W | 700-977K: GPU0 94% 305W GPU1 99% 283W | VRAM max 15796/15776 MiB
+[11:52:43] PP977 s977_l3_s1x_lazy0 DONE
+[11:52:43] S977 DONE
+[11:52:43] LAZY TEST DONE
+[11:57:26] S977 s977_l3_s1x start load 0.74
+[11:59:45] s977_l3_s1x_lazy3000 prompt_n=977307 pp=8538.9 tg=254.4 md5=cc7e71c4 | 50-300K: GPU0 96% 315W GPU1 100% 302W | 300-700K: GPU0 94% 329W GPU1 100% 312W | 700-977K: GPU0 95% 301W GPU1 98% 282W | VRAM max 15760/15760 MiB
+[11:59:46] PP977 s977_l3_s1x_lazy3000 DONE
+[11:59:46] S977 DONE
+[11:59:48] S977 s977_l3_s1x start load 1.30
+[12:01:57] s977_l3_s1x_lazy512 prompt_n=977307 pp=8521.2 tg=239.8 md5=1c3d8e64 | 50-300K: GPU0 95% 328W GPU1 100% 306W | 300-700K: GPU0 94% 332W GPU1 100% 313W | 700-977K: GPU0 96% 336W GPU1 100% 312W | VRAM max 15770/15754 MiB
+[12:01:58] PP977 s977_l3_s1x_lazy512 DONE
+[12:01:58] S977 DONE
+[12:01:58] LAZY CONFIRM DONE
+[12:15:21] S977 s977_l3_s1x start load 0.34
+[12:17:31] s977_l3_s1x_b4608 prompt_n=977307 pp=8514.5 tg=238.1 md5=1c3d8e64 | 50-300K: GPU0 95% 308W GPU1 100% 298W | 300-700K: GPU0 93% 324W GPU1 100% 309W | 700-977K: GPU0 95% 329W GPU1 99% 312W | VRAM max 15868/15868 MiB
+[12:17:32] PP977 s977_l3_s1x_b4608 DONE
+[12:17:32] S977 DONE
+[12:17:34] S977 s977_l3_s1x start load 1.45
+[12:19:39] s977_l3_s1x_b6144 FAILED RemoteDisconnected('Remote end closed connection without response')
+[12:19:40] PP977 s977_l3_s1x_b6144 DONE
+[12:19:40] S977 DONE
+[12:19:40] BATCH3 SWEEP DONE
+[12:21:35] S977 s977_l3_s1x start load 0.51
+[12:23:44] s977_l3_s1x_geom8 prompt_n=977307 pp=8583.6 tg=239.4 md5=1c3d8e64 | 50-300K: GPU0 96% 321W GPU1 100% 304W | 300-700K: GPU0 95% 335W GPU1 100% 316W | 700-977K: GPU0 95% 331W GPU1 100% 313W | VRAM max 15746/15742 MiB
+[12:23:45] PP977 s977_l3_s1x_geom8 DONE
+[12:23:45] S977 DONE
+[12:23:47] S977 s977_l3_s1x start load 1.30
+[12:25:55] s977_l3_s1x_geom4 prompt_n=977307 pp=8617.2 tg=239.6 md5=1c3d8e64 | 50-300K: GPU0 97% 334W GPU1 100% 315W | 300-700K: GPU0 97% 340W GPU1 100% 320W | 700-977K: GPU0 96% 337W GPU1 99% 313W | VRAM max 15732/15734 MiB
+[12:25:56] PP977 s977_l3_s1x_geom4 DONE
+[12:25:56] S977 DONE
+[12:25:56] GEOM SWEEP DONE
+[12:35:47] S977 s977_l3_s1x start load 0.81
+[12:37:54] s977_l3_s1x_adopt50 prompt_n=977307 pp=8663.7 tg=240.7 md5=1c3d8e64 | 50-300K: GPU0 96% 312W GPU1 100% 302W | 300-700K: GPU0 96% 332W GPU1 100% 317W | 700-977K: GPU0 94% 330W GPU1 100% 313W | VRAM max 15660/15660 MiB
+[12:37:55] PP977 s977_l3_s1x_adopt50 DONE
+[12:37:55] S977 DONE
+[12:37:57] S977 s977_l3_s1x start load 1.44
+[12:40:07] s977_l3_s1x_adopt0 prompt_n=977307 pp=8519.3 tg=239.5 md5=1c3d8e64 | 50-300K: GPU0 93% 327W GPU1 100% 306W | 300-700K: GPU0 95% 332W GPU1 100% 314W | 700-977K: GPU0 95% 335W GPU1 99% 313W | VRAM max 15788/15770 MiB
+[12:40:08] PP977 s977_l3_s1x_adopt0 DONE
+[12:40:08] S977 DONE
+[12:40:08] ADOPT TEST DONE
+[12:40:35] S977 s977_l3_s1x start load 0.97
+[12:42:43] s977_l3_s1x_adopt50g8 prompt_n=977307 pp=8668.6 tg=240.8 md5=1c3d8e64 | 50-300K: GPU0 96% 335W GPU1 100% 313W | 300-700K: GPU0 96% 338W GPU1 100% 320W | 700-977K: GPU0 97% 339W GPU1 100% 315W | VRAM max 15660/15660 MiB
+[12:42:44] PP977 s977_l3_s1x_adopt50g8 DONE
+[12:42:44] S977 DONE
+[12:42:44] ADOPT TEST DONE
+[12:45:57] S977 s977_l3_s1x start load 0.59
+[12:48:05] s977_l3_s1x_hprof prompt_n=977307 pp=8628.3 tg=240.7 md5=1c3d8e64 | 50-300K: GPU0 96% 319W GPU1 100% 304W | 300-700K: GPU0 96% 335W GPU1 100% 317W | 700-977K: GPU0 94% 333W GPU1 99% 314W | VRAM max 15660/15660 MiB
+[12:48:06] PP977 s977_l3_s1x_hprof DONE
+[12:48:06] S977 DONE
+[12:49:32] S977 s977_l3_s1x start load 0.78
+[12:51:39] s977_l3_s1x_lsync1 prompt_n=977307 pp=8697.8 tg=240.4 md5=1c3d8e64 | 50-300K: GPU0 97% 328W GPU1 99% 310W | 300-700K: GPU0 96% 336W GPU1 100% 318W | 700-977K: GPU0 94% 331W GPU1 99% 313W | VRAM max 15660/15660 MiB
+[12:51:40] PP977 s977_l3_s1x_lsync1 DONE
+[12:51:40] S977 DONE
+[12:51:42] S977 s977_l3_s1x start load 1.69
+[12:53:49] s977_l3_s1x_lsync1 prompt_n=977307 pp=8713.4 tg=240.2 md5=1c3d8e64 | 50-300K: GPU0 96% 334W GPU1 100% 316W | 300-700K: GPU0 96% 342W GPU1 100% 322W | 700-977K: GPU0 94% 342W GPU1 97% 317W | VRAM max 15660/15660 MiB
+[12:53:50] PP977 s977_l3_s1x_lsync1 DONE
+[12:53:50] S977 DONE
+[12:53:52] S977 s977_l3_s1x start load 1.85
+[12:56:00] s977_l3_s1x_lsync0 prompt_n=977307 pp=8655.0 tg=240.6 md5=1c3d8e64 | 50-300K: GPU0 96% 331W GPU1 100% 313W | 300-700K: GPU0 96% 342W GPU1 100% 321W | 700-977K: GPU0 94% 341W GPU1 100% 316W | VRAM max 15660/15660 MiB
+[12:56:01] PP977 s977_l3_s1x_lsync0 DONE
+[12:56:01] S977 DONE
+[12:56:01] LAZYSYNC TEST DONE
+[13:04:35] S977 s977_l3_s1x start load 0.77
+[13:04:48] s977_l3_s1x_l4m65536 FAILED RemoteDisconnected('Remote end closed connection without response')
+[13:04:49] PP977 s977_l3_s1x_l4m65536 DONE
+[13:04:49] S977 DONE
+[13:04:51] S977 s977_l3_s1x start load 0.74
+[13:05:05] s977_l3_s1x_l4m40960 FAILED RemoteDisconnected('Remote end closed connection without response')
+[13:05:06] PP977 s977_l3_s1x_l4m40960 DONE
+[13:05:06] S977 DONE
+[13:05:06] LANE4 FIT DONE
+[13:05:40] S977 s977_l3_s1x start load 0.80
+[13:08:16] s977_l3_s1x_l4ub384 prompt_n=977307 pp=6959.0 tg=229.2 md5=1795650d | 50-300K: GPU0 90% 276W GPU1 96% 263W | 300-700K: GPU0 92% 302W GPU1 97% 285W | 700-977K: GPU0 94% 306W GPU1 98% 287W | VRAM max 15898/15898 MiB
+[13:08:17] PP977 s977_l3_s1x_l4ub384 DONE
+[13:08:17] S977 DONE
+[13:08:17] LANE4 UB DONE
+[13:14:12] genprof prompt_n=977307 pp=8787.8 tg=260.4 md5=7b2a5f5f | 50-300K: GPU0 96% 336W GPU1 99% 315W | 300-700K: GPU0 96% 340W GPU1 100% 322W | 700-977K: GPU0 94% 289W GPU1 98% 266W | VRAM max 15670/15670 MiB
+[13:14:13] PP977 genprof DONE
+[13:19:09] S977 s977_l3_s1x start load 0.68
+[13:19:23] s977_l3_s1x_l4c64 FAILED RemoteDisconnected('Remote end closed connection without response')
+[13:19:24] PP977 s977_l3_s1x_l4c64 DONE
+[13:19:24] S977 DONE
+[13:19:26] S977 s977_l3_s1x start load 0.99
+[13:21:34] s977_l3_s1x_l3c64 prompt_n=977307 pp=8614.8 tg=239.2 md5=1c3d8e64 | 50-300K: GPU0 98% 317W GPU1 100% 305W | 300-700K: GPU0 97% 335W GPU1 100% 317W | 700-977K: GPU0 94% 329W GPU1 99% 311W | VRAM max 15664/15664 MiB
+[13:21:35] PP977 s977_l3_s1x_l3c64 DONE
+[13:21:35] S977 DONE
+[13:21:35] CHUNK LANE SWEEP DONE
+[13:31:04] S977 s977_l3_s1x start load 0.89
+[13:33:11] s977_l3_s1x_cp3 prompt_n=977307 pp=8736.5 tg=244.4 md5=1c3d8e64 | 50-300K: GPU0 97% 320W GPU1 100% 310W | 300-700K: GPU0 96% 334W GPU1 100% 318W | 700-977K: GPU0 95% 331W GPU1 99% 316W | VRAM max 15116/15116 MiB
+[13:33:12] PP977 s977_l3_s1x_cp3 DONE
+[13:33:12] S977 DONE
+[13:33:14] S977 s977_l3_s1x start load 1.76
+[13:35:17] s977_l3_s1x_cp4 prompt_n=977307 pp=9048.9 tg=244.7 md5=1c3d8e64 | 50-300K: GPU0 98% 349W GPU1 100% 334W | 300-700K: GPU0 98% 354W GPU1 100% 338W | 700-977K: GPU0 95% 352W GPU1 97% 335W | VRAM max 15514/15514 MiB
+[13:35:18] PP977 s977_l3_s1x_cp4 DONE
+[13:35:18] S977 DONE
+[13:35:18] COMPACT TEST DONE
+[13:42:51] S977 s977_l3_s1x start load 0.93
+[13:45:03] s977_l3_s1x_cp4g3000 prompt_n=977307 pp=9092.4 tg=258.9 md5=cc7e71c4 | 50-300K: GPU0 98% 340W GPU1 100% 330W | 300-700K: GPU0 98% 351W GPU1 100% 338W | 700-977K: GPU0 97% 312W GPU1 98% 300W | VRAM max 15516/15516 MiB
+[13:45:04] PP977 s977_l3_s1x_cp4g3000 DONE
+[13:45:04] S977 DONE
+[13:45:04] COMPACT TEST DONE
+[13:53:09] S977 s977_l3_s1x start load 0.70
+[13:55:11] s977_l3_s1x_l5nomtp16 prompt_n=977307 pp=9160.6 tg=160.4 md5=f0b860ed | 50-300K: GPU0 97% 335W GPU1 100% 323W | 300-700K: GPU0 98% 349W GPU1 100% 335W | 700-977K: GPU0 98% 338W GPU1 100% 329W | VRAM max 15556/15554 MiB
+[13:55:12] PP977 s977_l3_s1x_l5nomtp16 DONE
+[13:55:12] S977 DONE
+[13:55:14] S977 s977_l3_s1x start load 1.08
+[13:57:17] s977_l3_s1x_l4nomtp16 prompt_n=977307 pp=9146.1 tg=160.5 md5=f0b860ed | 50-300K: GPU0 98% 347W GPU1 100% 332W | 300-700K: GPU0 97% 353W GPU1 100% 338W | 700-977K: GPU0 98% 347W GPU1 100% 330W | VRAM max 15136/15136 MiB
+[13:57:18] PP977 s977_l3_s1x_l4nomtp16 DONE
+[13:57:18] S977 DONE
+[13:57:18] LANE5 BOUND DONE
+[14:02:45] S977 s977_l3_s1x start load 0.57
+[14:04:57] s977_l3_s1x_goLLAMA_MTP_MERGE_1 prompt_n=977307 pp=9079.8 tg=261.0 md5=cc7e71c4 | 50-300K: GPU0 97% 343W GPU1 99% 329W | 300-700K: GPU0 98% 351W GPU1 100% 337W | 700-977K: GPU0 96% 316W GPU1 98% 300W | VRAM max 15520/15520 MiB
+[14:04:58] PP977 s977_l3_s1x_goLLAMA_MTP_MERGE_1 DONE
+[14:04:58] S977 DONE
+[14:05:00] S977 s977_l3_s1x start load 1.51
+[14:07:12] s977_l3_s1x_goref prompt_n=977307 pp=9066.8 tg=258.3 md5=cc7e71c4 | 50-300K: GPU0 98% 351W GPU1 100% 334W | 300-700K: GPU0 98% 358W GPU1 100% 340W | 700-977K: GPU0 97% 320W GPU1 98% 302W | VRAM max 15516/15516 MiB
+[14:07:13] PP977 s977_l3_s1x_goref DONE
+[14:07:13] S977 DONE
+[14:07:13] GEN OPTS DONE
+[14:10:28] S977 s977_l3_s1x start load 1.31
+[14:12:40] s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 prompt_n=977307 pp=9083.1 tg=261.1 md5=cc7e71c4 | 50-300K: GPU0 97% 341W GPU1 100% 329W | 300-700K: GPU0 98% 351W GPU1 100% 337W | 700-977K: GPU0 96% 315W GPU1 98% 300W | VRAM max 15520/15520 MiB
+[14:12:41] PP977 s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 DONE
+[14:12:41] S977 DONE
+[14:12:43] S977 s977_l3_s1x start load 1.74
+[14:14:55] s977_l3_s1x_goref_2 prompt_n=977307 pp=9066.9 tg=259.0 md5=cc7e71c4 | 50-300K: GPU0 98% 350W GPU1 100% 334W | 300-700K: GPU0 98% 357W GPU1 100% 339W | 700-977K: GPU0 96% 321W GPU1 98% 301W | VRAM max 15516/15516 MiB
+[14:14:56] PP977 s977_l3_s1x_goref_2 DONE
+[14:14:56] S977 DONE
+[14:14:58] S977 s977_l3_s1x start load 1.21
+[14:17:10] s977_l3_s1x_goLLAMA_MTP_MERGE_1_3 prompt_n=977307 pp=9060.0 tg=261.2 md5=cc7e71c4 | 50-300K: GPU0 99% 352W GPU1 100% 334W | 300-700K: GPU0 98% 359W GPU1 100% 339W | 700-977K: GPU0 96% 321W GPU1 97% 302W | VRAM max 15520/15520 MiB
+[14:17:11] PP977 s977_l3_s1x_goLLAMA_MTP_MERGE_1_3 DONE
+[14:17:11] S977 DONE
+[14:17:13] S977 s977_l3_s1x start load 1.45
+[14:19:25] s977_l3_s1x_goref_4 prompt_n=977307 pp=9071.1 tg=259.0 md5=cc7e71c4 | 50-300K: GPU0 98% 351W GPU1 100% 334W | 300-700K: GPU0 98% 360W GPU1 100% 340W | 700-977K: GPU0 97% 320W GPU1 98% 303W | VRAM max 15516/15516 MiB
+[14:19:26] PP977 s977_l3_s1x_goref_4 DONE
+[14:19:26] S977 DONE
+[14:19:26] GEN OPTS DONE
+[14:19:53] S977 s977_l3_s1x start load 1.02
+[14:22:07] s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 prompt_n=977307 pp=9070.7 tg=220.0 md5=d4a369c7 | 50-300K: GPU0 97% 350W GPU1 100% 332W | 300-700K: GPU0 98% 356W GPU1 100% 339W | 700-977K: GPU0 95% 313W GPU1 96% 295W | VRAM max 15520/15520 MiB
+[14:22:08] PP977 s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 DONE
+[14:22:08] S977 DONE
+[14:22:10] S977 s977_l3_s1x start load 1.24
+[14:24:24] s977_l3_s1x_goref_2 prompt_n=977307 pp=9071.2 tg=227.9 md5=d4a369c7 | 50-300K: GPU0 97% 351W GPU1 100% 334W | 300-700K: GPU0 98% 360W GPU1 100% 340W | 700-977K: GPU0 97% 315W GPU1 99% 297W | VRAM max 15516/15516 MiB
+[14:24:25] PP977 s977_l3_s1x_goref_2 DONE
+[14:24:25] S977 DONE
+[14:24:25] GEN OPTS DONE
+[14:27:16] S977 s977_l3_s1x start load 0.44
+[14:29:28] s977_l3_s1x_goGGML_CUDA_SCALE_SILU_0_1 prompt_n=977307 pp=9078.4 tg=257.7 md5=cc7e71c4 | 50-300K: GPU0 97% 341W GPU1 100% 329W | 300-700K: GPU0 98% 350W GPU1 100% 337W | 700-977K: GPU0 97% 315W GPU1 98% 301W | VRAM max 15518/15518 MiB
+[14:29:29] PP977 s977_l3_s1x_goGGML_CUDA_SCALE_SILU_0_1 DONE
+[14:29:29] S977 DONE
+[14:29:31] S977 s977_l3_s1x start load 1.50
+[14:31:43] s977_l3_s1x_goref_2 prompt_n=977307 pp=9068.9 tg=258.5 md5=cc7e71c4 | 50-300K: GPU0 98% 351W GPU1 100% 334W | 300-700K: GPU0 98% 357W GPU1 100% 339W | 700-977K: GPU0 97% 320W GPU1 98% 302W | VRAM max 15516/15516 MiB
+[14:31:44] PP977 s977_l3_s1x_goref_2 DONE
+[14:31:44] S977 DONE
+[14:31:44] GEN OPTS DONE
+[14:37:26] S977 s977_l3_s1x start load 0.65
+[14:39:38] s977_l3_s1x_ss_probabilistic_t1 prompt_n=977307 pp=9060.8 tg=264.3 md5=e5412202 | 50-300K: GPU0 98% 340W GPU1 100% 328W | 300-700K: GPU0 98% 350W GPU1 100% 337W | 700-977K: GPU0 95% 315W GPU1 97% 300W | VRAM max 15516/15516 MiB
+[14:39:39] PP977 s977_l3_s1x_ss_probabilistic_t1 DONE
+[14:39:39] S977 DONE
+[14:39:41] S977 s977_l3_s1x start load 1.38
+[14:41:54] s977_l3_s1x_ss_greedy_t1 prompt_n=977307 pp=9072.0 tg=227.1 md5=d4a369c7 | 50-300K: GPU0 97% 349W GPU1 100% 334W | 300-700K: GPU0 98% 358W GPU1 100% 339W | 700-977K: GPU0 97% 316W GPU1 98% 296W | VRAM max 15516/15516 MiB
+[14:41:55] PP977 s977_l3_s1x_ss_greedy_t1 DONE
+[14:41:55] S977 DONE
+[14:41:55] SPEC SAMPLING DONE
+[14:49:25] S977 s977_l3_s1x start load 1.36
+[14:51:37] s977_l3_s1x_ss_probabilistic_t0 prompt_n=977307 pp=9060.5 tg=258.4 md5=cc7e71c4 | 50-300K: GPU0 98% 343W GPU1 100% 332W | 300-700K: GPU0 98% 350W GPU1 100% 339W | 700-977K: GPU0 97% 316W GPU1 99% 301W | VRAM max 15516/15516 MiB
+[14:51:38] PP977 s977_l3_s1x_ss_probabilistic_t0 DONE
+[14:51:38] S977 DONE
+[14:51:38] SPEC SAMPLING DONE
+[15:01:52] S977 s977_l3_s1x start load 0.37
+[15:04:04] s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 prompt_n=977307 pp=9079.8 tg=266.2 md5=f4318937 | 50-300K: GPU0 99% 338W GPU1 100% 328W | 300-700K: GPU0 98% 350W GPU1 100% 337W | 700-977K: GPU0 96% 313W GPU1 98% 300W | VRAM max 15520/15520 MiB
+[15:04:05] PP977 s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 DONE
+[15:04:05] S977 DONE
+[15:04:07] S977 s977_l3_s1x start load 1.38
+[15:06:18] s977_l3_s1x_goref_2 prompt_n=977307 pp=9078.4 tg=264.4 md5=e5412202 | 50-300K: GPU0 98% 349W GPU1 100% 335W | 300-700K: GPU0 98% 357W GPU1 100% 340W | 700-977K: GPU0 97% 320W GPU1 98% 302W | VRAM max 15516/15516 MiB
+[15:06:19] PP977 s977_l3_s1x_goref_2 DONE
+[15:06:19] S977 DONE
+[15:06:19] GEN OPTS DONE
+[15:10:46] S977 s977_l3_s1x start load 1.14
+[15:12:58] s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 prompt_n=977307 pp=9091.5 tg=260.8 md5=cc7e71c4 | 50-300K: GPU0 98% 342W GPU1 100% 330W | 300-700K: GPU0 98% 351W GPU1 100% 339W | 700-977K: GPU0 97% 315W GPU1 98% 300W | VRAM max 15520/15520 MiB
+[15:12:59] PP977 s977_l3_s1x_goLLAMA_MTP_MERGE_1_1 DONE
+[15:12:59] S977 DONE
+[15:12:59] GEN OPTS DONE
+[21:09:09] S977 s977_l3_s1x start load 1.07
+[21:11:22] s977_l3_s1x_c1_t44_maxseqs1 FAILED <HTTPError 500: 'Internal Server Error'>
+[21:11:23] PP977 s977_l3_s1x_c1_t44_maxseqs1 DONE
+[21:11:23] S977 DONE
+[21:12:25] S977 s977_l3_s1x start load 1.14
+[21:14:37] s977_l3_s1x_c1_t44_maxseqs1_r2 prompt_n=977307 pp=9058.7 tg=262.0 md5=cc7e71c4 | 50-300K: GPU0 98% 343W GPU1 100% 326W | 300-700K: GPU0 98% 351W GPU1 100% 335W | 700-977K: GPU0 97% 312W GPU1 98% 298W | VRAM max 15520/15520 MiB
+[21:14:38] PP977 s977_l3_s1x_c1_t44_maxseqs1_r2 DONE
+[21:14:38] S977 DONE
+[21:31:02] S977 s977_l3_s1x start load 0.53
+[21:33:13] s977_l3_s1x_c2_t45 prompt_n=977307 pp=9102.5 tg=261.5 md5=cc7e71c4 | 50-300K: GPU0 98% 335W GPU1 100% 325W | 300-700K: GPU0 98% 350W GPU1 100% 335W | 700-977K: GPU0 96% 311W GPU1 98% 296W | VRAM max 15520/15520 MiB
+[21:33:14] PP977 s977_l3_s1x_c2_t45 DONE
+[21:33:14] S977 DONE
+[22:53:20] S977 s977_l3_s1x start load 1.03
+[22:55:33] s977_l3_s1x_i2_t45_affine0 prompt_n=977307 pp=9043.3 tg=236.7 md5=cc7e71c4 | 50-300K: GPU0 98% 350W GPU1 100% 330W | 300-700K: GPU0 98% 350W GPU1 100% 335W | 700-977K: GPU0 94% 309W GPU1 95% 293W | VRAM max 15520/15520 MiB
+[22:55:34] PP977 s977_l3_s1x_i2_t45_affine0 DONE
+[22:55:34] S977 DONE
+[23:10:02] S977 s977_l3_s1x start load 1.44
+[23:12:13] s977_l3_s1x_i2_a1 prompt_n=977307 pp=9067.5 tg=261.8 md5=cc7e71c4 | 50-300K: GPU0 98% 346W GPU1 100% 329W | 300-700K: GPU0 98% 350W GPU1 100% 335W | 700-977K: GPU0 97% 312W GPU1 98% 297W | VRAM max 15520/15520 MiB
+[23:12:14] PP977 s977_l3_s1x_i2_a1 DONE
+[23:12:14] S977 DONE
+[23:57:33] S977 s977_l3_s1x start load 1.15
+[23:59:44] s977_l3_s1x_i3_fix prompt_n=977307 pp=9078.4 tg=262.3 md5=cc7e71c4 | 50-300K: GPU0 97% 344W GPU1 100% 326W | 300-700K: GPU0 98% 351W GPU1 100% 335W | 700-977K: GPU0 96% 311W GPU1 98% 296W | VRAM max 15520/15520 MiB
+[23:59:45] PP977 s977_l3_s1x_i3_fix DONE
+[23:59:45] S977 DONE
+[00:15:07] S977 s977_l3_s1x start load 1.01
+[00:17:19] s977_l3_s1x_i3_devtab prompt_n=977307 pp=9062.4 tg=262.2 md5=cc7e71c4 | 50-300K: GPU0 98% 349W GPU1 100% 330W | 300-700K: GPU0 98% 351W GPU1 100% 337W | 700-977K: GPU0 97% 315W GPU1 98% 298W | VRAM max 15544/15544 MiB
+[00:17:20] PP977 s977_l3_s1x_i3_devtab DONE
+[00:17:20] S977 DONE
+[01:22:20] S977 s977_l3_s1x start load 1.05
+[01:24:32] s977_l3_s1x_i3_i4on prompt_n=977307 pp=9043.8 tg=262.9 md5=cc7e71c4 | 50-300K: GPU0 98% 348W GPU1 100% 328W | 300-700K: GPU0 98% 350W GPU1 100% 335W | 700-977K: GPU0 97% 315W GPU1 98% 299W | VRAM max 15544/15544 MiB
+[01:24:33] PP977 s977_l3_s1x_i3_i4on DONE
+[01:24:33] S977 DONE
+[01:57:33] S977 s977_l3_s1x start load 1.49
+[01:59:46] s977_l3_s1x_i3_i5on prompt_n=977307 pp=9049.6 tg=256.3 md5=cc7e71c4 | 50-300K: GPU0 97% 349W GPU1 100% 331W | 300-700K: GPU0 98% 350W GPU1 100% 337W | 700-977K: GPU0 96% 317W GPU1 96% 299W | VRAM max 15544/15544 MiB
+[01:59:47] PP977 s977_l3_s1x_i3_i5on DONE
+[01:59:47] S977 DONE
+[02:01:42] S977 s977_l3_s1x start load 1.10
+[02:03:53] s977_l3_s1x_i3_i5onb prompt_n=977307 pp=9074.8 tg=263.0 md5=cc7e71c4 | 50-300K: GPU0 98% 342W GPU1 100% 326W | 300-700K: GPU0 98% 351W GPU1 100% 335W | 700-977K: GPU0 97% 313W GPU1 98% 298W | VRAM max 15544/15544 MiB
+[02:03:55] PP977 s977_l3_s1x_i3_i5onb DONE
+[02:03:55] S977 DONE
+[03:12:47] S977 s977_l3_s1x start load 1.87
+[03:14:59] s977_l3_s1x_i3_i7on prompt_n=977307 pp=9080.9 tg=262.6 md5=cc7e71c4 | 50-300K: GPU0 99% 352W GPU1 100% 333W | 300-700K: GPU0 98% 356W GPU1 100% 339W | 700-977K: GPU0 97% 318W GPU1 98% 299W | VRAM max 15544/15544 MiB
+[03:15:00] PP977 s977_l3_s1x_i3_i7on DONE
+[03:15:00] S977 DONE
+[05:31:09] S977 s977_l3_s1x start load 1.58
+[05:33:21] s977_l3_s1x_i3_i10 prompt_n=977307 pp=9077.1 tg=261.3 md5=cc7e71c4 | 50-300K: GPU0 98% 350W GPU1 100% 330W | 300-700K: GPU0 98% 351W GPU1 100% 337W | 700-977K: GPU0 97% 315W GPU1 98% 298W | VRAM max 15544/15544 MiB
+[05:33:22] PP977 s977_l3_s1x_i3_i10 DONE
+[05:33:22] S977 DONE
+[07:37:28] S977 s977_l3_s1x start load 0.31
+[07:39:39] s977_l3_s1x_i3_i12 prompt_n=977307 pp=9093.3 tg=264.0 md5=cc7e71c4 | 50-300K: GPU0 99% 341W GPU1 100% 326W | 300-700K: GPU0 98% 351W GPU1 100% 336W | 700-977K: GPU0 97% 313W GPU1 98% 300W | VRAM max 15544/15544 MiB
+[07:39:40] PP977 s977_l3_s1x_i3_i12 DONE
+[07:39:40] S977 DONE
+[10:04:14] S977 s977_l3_s1x start load 0.67
+[10:06:28] s977_l3_s1x_i3_i14 prompt_n=977307 pp=8862.3 tg=267.4 md5=cc7e71c4 | 50-300K: GPU0 98% 335W GPU1 100% 318W | 300-700K: GPU0 97% 341W GPU1 100% 323W | 700-977K: GPU0 95% 308W GPU1 97% 290W | VRAM max 15544/15544 MiB
+[10:06:29] PP977 s977_l3_s1x_i3_i14 DONE
+[10:06:29] S977 DONE
+[10:09:10] S977 s977_l3_s1x start load 0.60
+[10:11:25] s977_l3_s1x_i3_i14b prompt_n=977307 pp=8861.3 tg=267.4 md5=cc7e71c4 | 50-300K: GPU0 98% 332W GPU1 100% 317W | 300-700K: GPU0 97% 340W GPU1 100% 323W | 700-977K: GPU0 95% 307W GPU1 97% 289W | VRAM max 15544/15544 MiB
+[10:11:26] PP977 s977_l3_s1x_i3_i14b DONE
+[10:11:26] S977 DONE
+[10:12:23] S977 s977_l3_s1x start load 0.71
+[10:13:24] s977_l3_s1x_i14loc_noev prompt_n=450611 pp=9322.7 tg=0.0 md5=152f767e | 50-300K: GPU0 97% 346W GPU1 99% 329W | 300-700K: GPU0 96% 346W GPU1 100% 330W | 700-977K: - | VRAM max 15538/15538 MiB
+[10:13:25] PP977 s977_l3_s1x_i14loc_noev DONE
+[10:13:25] S977 DONE
+[10:27:36] S977 s977_l3_s1x start load 0.92
+[10:29:48] s977_l3_s1x_i3_i14c prompt_n=977307 pp=9056.0 tg=267.3 md5=cc7e71c4 | 50-300K: GPU0 98% 349W GPU1 100% 330W | 300-700K: GPU0 98% 351W GPU1 100% 338W | 700-977K: GPU0 96% 320W GPU1 97% 302W | VRAM max 15544/15544 MiB
+[10:29:49] PP977 s977_l3_s1x_i3_i14c DONE
+[10:29:49] S977 DONE
+[14:39:52] S977 s977_l3_s1x start load 0.69
+[14:42:03] s977_l3_s1x_i3_g17 prompt_n=977307 pp=9070.8 tg=274.4 md5=cc7e71c4 | 50-300K: GPU0 98% 349W GPU1 100% 332W | 300-700K: GPU0 98% 352W GPU1 100% 339W | 700-977K: GPU0 97% 323W GPU1 99% 305W | VRAM max 15544/15544 MiB
+[14:42:04] PP977 s977_l3_s1x_i3_g17 DONE
+[14:42:04] S977 DONE

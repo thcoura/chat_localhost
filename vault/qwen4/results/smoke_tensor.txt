@@ -1,0 +1,14 @@
+[23:13:10] load ok=1 mem 15260 MiB 15260 MiB  QWEN4 tensor t9 (ub 256, validado) ctx=1048576 split tensor, lanes, MTP1
+[23:13:31] smoke 121K prompt_n 118693 pp 5789.8 tg 217.6 md5 b54443ee
+[23:13:31] mem after 15752 MiB 15750 MiB  errors=0
+[23:13:32] SMOKE DONE
+--- t10 script 09:09:50
+[09:10:06] load ok=1 mem 15222 MiB 15222 MiB  QWEN4 tensor t10 (ub 256, validado) ctx=1048576 split tensor, lanes, MTP1
+[09:10:28] smoke 121K prompt_n 118693 pp 5424.3 tg 179.8 md5 b54443ee
+[09:10:28] mem after 15562 MiB 15562 MiB  errors=0
+[09:10:29] SMOKE DONE
+[09:10:45] load ok=1 mem 15326 MiB 15326 MiB  QWEN4 tensor t10 (ub 512, opcional) ctx=1048576 split tensor, lanes, MTP1
+[09:11:01] smoke 121K prompt_n 118693 pp 7369.5 tg 200.6 md5 65444f1d
+[09:11:01] mem after 15884 MiB 15884 MiB  errors=0
+[09:11:03] SMOKE DONE
+SMOKE T10 DONE

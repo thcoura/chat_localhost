@@ -1,0 +1,12 @@
+[2026-12-04 10:46:59] === slot save/restore test
+[2026-12-04 10:47:02] start a after 4s
+[2026-12-04 10:49:52] base cache_n=0 prompt_n=307122 pp=1817 wall=169.2s md5=05c35fe8
+[2026-12-04 10:49:54] save {'filename': 'p300k.bin', 'n_saved': 307122, 'n_written': 6544084720, 'timings': {'save_ms': 1937.622}} wall=1.9s
+[2026-12-04 10:49:59] ref turn cache_n=307118 prompt_n=4999 pp=1018 wall=5.3s md5=acd6f529
+[2026-12-04 10:49:59] file 6544084720 bytes
+[2026-12-04 10:50:02] start b after 4s
+[2026-12-04 10:50:08] restore {'filename': 'p300k.bin', 'n_restored': 307122, 'n_read': 6544084720, 'timings': {'restore_ms': 5088.53}} wall=5.1s
+[2026-12-04 10:50:14] restored turn cache_n=307118 prompt_n=4999 pp=897 wall=5.9s md5=acd6f529
+[2026-12-04 10:50:17] start c after 4s
+[2026-12-04 10:53:12] cold-nocache turn cache_n=0 prompt_n=312117 pp=1798 wall=175.1s md5=d69cdbb5
+[2026-12-04 10:53:13] SLOTSAVE DONE

@@ -1,0 +1,495 @@
+
+
+## PHASE prefill window 4.2590-30.6065 s = 26.348 s
+
+### busy
+|GPU|kernel busy s|%|kernel+copy busy s|%|idle s|%|
+|0|17.780|67.5|18.057|68.5|8.567|32.5|
+|1|10.352|39.3|11.110|42.2|15.996|60.7|
+
+### concurrency
+|state|s|%|
+|both busy|4.649|17.6|
+|only GPU0|13.131|49.8|
+|only GPU1|5.703|21.6|
+|none busy|2.865|10.9|
+
+### kernel categories (sum of kernel durations)
+GPU0: sum 17.905 s, 1000633 kernels
+|category|s|% of GPU kernel time|count|mean us|
+|MMQ MoE expert IQ3_S (x=8)|5.680|31.7|22272|255.0|
+|MMQ MoE expert Q4_K (x=8)|2.423|13.5|11136|217.6|
+|MMQ dense/shared Q8_0 (x=128)|2.337|13.1|113964|20.5|
+|FlashAttention|1.771|9.9|5580|317.5|
+|MMQ stream-k fixup Q8_0|0.839|4.7|114144|7.4|
+|lightning indexer|0.646|3.6|2790|231.4|
+|GDN (gated delta net)|0.567|3.2|16722|33.9|
+|conv (ssm_conv/im2col)|0.549|3.1|8835|62.2|
+|hyper-connection pre/post|0.492|2.7|44640|11.0|
+|elementwise|0.456|2.5|224662|2.0|
+|quantize act q8_1|0.351|2.0|147846|2.4|
+|MoE routing/reduce|0.346|1.9|55728|6.2|
+|norm|0.342|1.9|60450|5.7|
+|copy/convert/concat|0.257|1.4|42299|6.1|
+|top-k|0.237|1.3|30312|7.8|
+|cuBLAS GEMM|0.232|1.3|32070|7.2|
+GPU1: sum 10.538 s, 641515 kernels
+|category|s|% of GPU kernel time|count|mean us|
+|MMQ MoE expert IQ4_XS (x=8)|2.518|23.9|7424|339.2|
+|MMQ MoE expert Q4_K (x=8)|1.691|16.0|7658|220.8|
+|MMQ dense/shared Q8_0 (x=128)|1.560|14.8|75976|20.5|
+|FlashAttention|1.277|12.1|3956|322.8|
+|MMQ stream-k fixup Q8_0|0.553|5.2|76096|7.3|
+|lightning indexer|0.435|4.1|1978|219.7|
+|GDN (gated delta net)|0.386|3.7|11148|34.6|
+|hyper-connection pre/post|0.339|3.2|30232|11.2|
+|elementwise|0.272|2.6|140649|1.9|
+|quantize act q8_1|0.224|2.1|92793|2.4|
+|norm|0.223|2.1|39540|5.7|
+|MoE routing/reduce|0.198|1.9|30198|6.6|
+|copy/convert/concat|0.169|1.6|27557|6.1|
+|top-k|0.165|1.6|21443|7.7|
+|FA sparse-index build|0.128|1.2|1349|95.2|
+|get_rows|0.097|0.9|26419|3.7|
+
+### GPU0 idle gaps: 821276 gaps, 8.567 s
+|gap class|count|total s|% of idle|% of window|
+|<5us|819722|0.499|5.8|1.9|
+|5-20us|1059|0.006|0.1|0.0|
+|20-100us|7|0.000|0.0|0.0|
+|0.1-1ms|10|0.005|0.1|0.0|
+|1-5ms|5|0.012|0.1|0.0|
+|5-20ms|409|5.650|65.9|21.4|
+|>20ms|64|2.396|28.0|9.1|
+
+host thread state during GPU0 idle (time-weighted):
+|host state|s|% of idle|
+|CPU code (no CUDA API)|2.941|34.3|
+|kernel/graph launch|2.146|25.1|
+|StreamSync(wait GPU1)|2.076|24.2|
+|EventSync|0.928|10.8|
+|StreamSync(wait GPU0)|0.217|2.5|
+|cudaMemcpy*|0.142|1.7|
+|alloc/free/register|0.083|1.0|
+|other CUDA API|0.035|0.4|
+
+host state during GPU0 gaps >=100us (8.062 s):
+|host state|s|% of these gaps|
+|CPU code (no CUDA API)|2.893|35.9|
+|kernel/graph launch|1.925|23.9|
+|StreamSync(wait GPU1)|1.848|22.9|
+|EventSync|0.928|11.5|
+|StreamSync(wait GPU0)|0.217|2.7|
+|cudaMemcpy*|0.135|1.7|
+|alloc/free/register|0.083|1.0|
+|other CUDA API|0.033|0.4|
+
+other GPU1 busy during GPU0 idle: 5.703 s (66.6%)
+  copy H2D on GPU1 engine overlapping GPU0 idle: 0.731 s
+  copy D2H on GPU0 engine overlapping GPU0 idle: 0.031 s
+  copy D2H on GPU1 engine overlapping GPU0 idle: 0.008 s
+  copy P2P on GPU0 engine overlapping GPU0 idle: 0.219 s
+  copy D2D on GPU0 engine overlapping GPU0 idle: 0.027 s
+  copy D2D on GPU1 engine overlapping GPU0 idle: 0.011 s
+
+top (preceding kernel -> following kernel) for GPU0 gaps >=20us:
+|preceding|following|count|total s|% of idle|
+|norm|elementwise|464|7.850|91.6|
+|copy/convert/concat|cuBLAS GEMM|9|0.056|0.6|
+|hyper-connection pre/post|cuBLAS GEMM|2|0.052|0.6|
+|top-k|FA sparse-index build|2|0.037|0.4|
+|top-k|FlashAttention|1|0.025|0.3|
+|norm|norm|1|0.014|0.2|
+|quantize act q8_1|MMQ MoE expert Q4_K (x=8)|1|0.007|0.1|
+|quantize act q8_1|MMQ dense/shared Q8_0 (x=128)|2|0.006|0.1|
+|cuBLAS GEMM|cuBLAS GEMM|1|0.006|0.1|
+|quantize act q8_1|MMQ MoE expert IQ3_S (x=8)|1|0.005|0.1|
+
+main-thread CPU samples during GPU0 idle: 9455 (3157 outside CUDA API). top functions outside CUDA API:
+|function|samples|% of out-of-API samples|
+|[unresolved: [kernel.kallsyms]]|388|12.3|
+|llama_memory_hybrid_idx_context::set_input_kpool|273|8.6|
+|ggml_cuda_graph_update_required|229|7.3|
+|ggml_cuda_mmq_get_config_ampere|174|5.5|
+|cudaGetDevice|147|4.7|
+|ggml_backend_sched_split_graph|145|4.6|
+|CPU get_rows PLE (per_layer_token_embd)|125|4.0|
+|ggml_format_name|93|2.9|
+|ggml_gallocr_alloc_graph|85|2.7|
+|cudaLaunchKernel|83|2.6|
+|[unresolved: libc.so.6]|75|2.4|
+|cudaGetLastError|62|2.0|
+
+### GPU1 idle gaps: 449716 gaps, 15.996 s
+|gap class|count|total s|% of idle|% of window|
+|<5us|449021|0.115|0.7|0.4|
+|5-20us|81|0.001|0.0|0.0|
+|20-100us|14|0.000|0.0|0.0|
+|0.1-1ms|38|0.026|0.2|0.1|
+|1-5ms|94|0.127|0.8|0.5|
+|5-20ms|3|0.019|0.1|0.1|
+|>20ms|465|15.707|98.2|59.6|
+
+host thread state during GPU1 idle (time-weighted):
+|host state|s|% of idle|
+|StreamSync(wait GPU1)|9.898|61.9|
+|kernel/graph launch|4.900|30.6|
+|CPU code (no CUDA API)|0.936|5.9|
+|cudaMemcpy*|0.117|0.7|
+|alloc/free/register|0.080|0.5|
+|StreamSync(wait GPU0)|0.030|0.2|
+|other CUDA API|0.024|0.1|
+|EventSync|0.010|0.1|
+
+host state during GPU1 gaps >=100us (15.880 s):
+|host state|s|% of these gaps|
+|StreamSync(wait GPU1)|9.897|62.3|
+|kernel/graph launch|4.837|30.5|
+|CPU code (no CUDA API)|0.899|5.7|
+|cudaMemcpy*|0.114|0.7|
+|alloc/free/register|0.080|0.5|
+|StreamSync(wait GPU0)|0.029|0.2|
+|other CUDA API|0.023|0.1|
+|EventSync|0.000|0.0|
+
+other GPU0 busy during GPU1 idle: 13.131 s (82.1%)
+  copy H2D on GPU1 engine overlapping GPU1 idle: 0.731 s
+  copy D2H on GPU0 engine overlapping GPU1 idle: 0.031 s
+  copy D2H on GPU1 engine overlapping GPU1 idle: 0.008 s
+  copy P2P on GPU0 engine overlapping GPU1 idle: 0.029 s
+  copy D2D on GPU0 engine overlapping GPU1 idle: 0.020 s
+  copy D2D on GPU1 engine overlapping GPU1 idle: 0.019 s
+
+top (preceding kernel -> following kernel) for GPU1 gaps >=20us:
+|preceding|following|count|total s|% of idle|
+|copy/convert/concat|elementwise|405|12.698|79.4|
+|hyper-connection pre/post|elementwise|59|2.816|17.6|
+|elementwise|elementwise|1|0.193|1.2|
+|copy/convert/concat|norm|60|0.085|0.5|
+|hyper-connection pre/post|norm|58|0.059|0.4|
+|top-k|FA sparse-index build|2|0.007|0.0|
+|quantize act q8_1|MMQ MoE expert IQ4_XS (x=8)|1|0.007|0.0|
+|top-k|FlashAttention|1|0.006|0.0|
+|cuBLAS GEMM|cuBLAS GEMM|1|0.003|0.0|
+|quantize act q8_1|MMQ MoE expert Q4_K (x=8)|1|0.002|0.0|
+
+main-thread CPU samples during GPU1 idle: 17834 (997 outside CUDA API). top functions outside CUDA API:
+|function|samples|% of out-of-API samples|
+|ggml_cuda_graph_update_required|110|11.0|
+|[unresolved: [kernel.kallsyms]]|97|9.7|
+|cudaGetDevice|84|8.4|
+|ggml_cuda_mmq_get_config_ampere|66|6.6|
+|llama_memory_hybrid_idx_context::set_input_kpool|43|4.3|
+|cudaGetLastError|37|3.7|
+|cudaFuncSetAttribute|36|3.6|
+|cudaLaunchKernel|32|3.2|
+|cublasLtSSSMatmulAlgoGetHeuristicForStream|29|2.9|
+|[unresolved: libcuda.so.620.70.10]|28|2.8|
+|[unresolved: libc.so.6]|28|2.8|
+|ggml_cuda_can_fuse|26|2.6|
+
+### both GPUs idle: 2.865 s (10.9%), 866416 intervals; host state:
+|host state|s|% of both-idle|
+|StreamSync(wait GPU1)|1.962|68.5|
+|CPU code (no CUDA API)|0.574|20.0|
+|kernel/graph launch|0.158|5.5|
+|alloc/free/register|0.080|2.8|
+|cudaMemcpy*|0.045|1.6|
+|StreamSync(wait GPU0)|0.030|1.1|
+|EventSync|0.010|0.4|
+|other CUDA API|0.006|0.2|
+
+main-thread samples during both-idle outside CUDA API: 606
+|function|samples|%|
+|ggml_cuda_graph_update_required|110|18.2|
+|[unresolved: [kernel.kallsyms]]|97|16.0|
+|llama_memory_hybrid_idx_context::set_input_kpool|43|7.1|
+|cudaFuncSetAttribute|35|5.8|
+|[unresolved: libc.so.6]|28|4.6|
+|[unresolved: libcuda.so.620.70.10]|26|4.3|
+|cublasLtSSSMatmulAlgoGetHeuristicForStream|22|3.6|
+|cublasLtTSSMatmulAlgoGetHeuristicForStream|18|3.0|
+|CPU get_rows PLE (per_layer_token_embd)|18|3.0|
+|ggml_backend_sched_split_graph|18|3.0|
+|cudaGetDevice|16|2.6|
+|ggml_gallocr_alloc_graph|10|1.7|
+|_init|9|1.5|
+|std::vector<>::_M_fill_append|9|1.5|
+|std::__introsort_loop<>, long, __gnu_cxx::__ops::_Iter_comp_iter<llama_prefetch|8|1.3|
+
+all main-thread samples in phase: 29291 (85.3% inside CUDA API)
+|function|samples|%|
+|cudaStreamSynchronize|11433|39.0|
+|cudaLaunchKernel|8293|28.3|
+|cudaLaunchKernelExC|3344|11.4|
+|cudaEventSynchronize|1035|3.5|
+|cublasLtTSSMatmul|429|1.5|
+|[unresolved: [kernel.kallsyms]]|394|1.3|
+|ggml_cuda_mmq_get_config_ampere|363|1.2|
+|cudaGetDevice|350|1.2|
+|llama_memory_hybrid_idx_context::set_input_kpool|273|0.9|
+|cudaMemcpyAsync|232|0.8|
+|ggml_cuda_graph_update_required|229|0.8|
+|cublasLtSSSMatmul|205|0.7|
+|cudaGetLastError|158|0.5|
+|ggml_backend_sched_split_graph|145|0.5|
+|NSYS_OSRT_pthread_mutex_lock_1|144|0.5|
+
+CPU-backend pool threads (7) samples in phase: 1186 [('CPU get_rows PLE (per_layer_token_embd)', 1090), ('gomp_team_barrier_wait_end', 56), ('gomp_barrier_wait_end', 26), ('ggml_cpu_extra_compute_forward', 4)]
+
+host API time in phase:
+|host state|s|% of window|
+|EventSync|0.928|3.5|
+|StreamSync(wait GPU0)|0.217|0.8|
+|StreamSync(wait GPU1)|10.013|38.0|
+|alloc/free/register|0.083|0.3|
+|cudaMemcpy*|0.303|1.1|
+|kernel/graph launch|10.733|40.7|
+|other CUDA API|0.080|0.3|
+|CPU code (no CUDA API)|3.991|15.1|
+
+
+## PHASE decode window 32.6867-34.1997 s = 1.513 s
+
+### busy
+|GPU|kernel busy s|%|kernel+copy busy s|%|idle s|%|
+|0|0.578|38.2|0.602|39.8|0.935|61.8|
+|1|0.543|35.9|0.621|41.0|0.970|64.1|
+
+### concurrency
+|state|s|%|
+|both busy|0.000|0.0|
+|only GPU0|0.578|38.2|
+|only GPU1|0.543|35.9|
+|none busy|0.392|25.9|
+
+### kernel categories (sum of kernel durations)
+GPU0: sum 0.626 s, 218684 kernels
+|category|s|% of GPU kernel time|count|mean us|
+|MMVQ dense Q8_0|0.213|34.0|32295|6.6|
+|MMVQ MoE expert IQ3_S|0.056|8.9|3192|17.4|
+|elementwise|0.048|7.7|58995|0.8|
+|get_rows|0.044|7.0|10700|4.1|
+|quantize act q8_1|0.037|6.0|38082|1.0|
+|MMVQ MoE expert Q4_K|0.031|5.0|3192|9.8|
+|MMV/MMF float|0.030|4.8|8031|3.7|
+|FA sparse-index build|0.030|4.7|759|39.2|
+|norm|0.023|3.7|16904|1.4|
+|copy/convert/concat|0.021|3.4|9275|2.3|
+|top-k|0.020|3.3|6909|3.0|
+|FlashAttention|0.016|2.6|1608|10.0|
+|GDN (gated delta net)|0.013|2.0|2412|5.2|
+|lightning indexer|0.012|1.9|759|15.6|
+|hyper-connection pre/post|0.012|1.8|12477|0.9|
+|MoE routing/reduce|0.011|1.7|6432|1.6|
+GPU1: sum 0.633 s, 167690 kernels
+|category|s|% of GPU kernel time|count|mean us|
+|MMVQ dense Q8_0|0.156|24.7|21067|7.4|
+|MMVQ dense Q6_K|0.115|18.1|266|431.3|
+|elementwise|0.043|6.8|44345|1.0|
+|MMVQ MoE expert IQ4_XS|0.041|6.5|2128|19.3|
+|quantize act q8_1|0.038|5.9|28561|1.3|
+|get_rows|0.036|5.8|8439|4.3|
+|MMVQ MoE expert Q4_K|0.026|4.2|2394|11.0|
+|FA sparse-index build|0.025|3.9|802|30.9|
+|norm|0.022|3.4|12484|1.7|
+|top-k|0.020|3.1|7208|2.7|
+|copy/convert/concat|0.018|2.8|7912|2.2|
+|MMV/MMF float|0.017|2.7|6149|2.8|
+|FlashAttention|0.015|2.4|1604|9.6|
+|MMVQ dense Q4_K|0.015|2.4|2934|5.1|
+|GDN (gated delta net)|0.010|1.6|1608|6.2|
+|lightning indexer|0.010|1.5|802|12.1|
+
+### GPU0 idle gaps: 102647 gaps, 0.935 s
+|gap class|count|total s|% of idle|% of window|
+|<5us|101510|0.045|4.8|3.0|
+|5-20us|728|0.007|0.8|0.5|
+|20-100us|260|0.010|1.0|0.6|
+|0.1-1ms|11|0.008|0.9|0.5|
+|1-5ms|5|0.009|1.0|0.6|
+|5-20ms|133|0.856|91.5|56.6|
+|>20ms|0|0.000|0.0|0.0|
+
+host thread state during GPU0 idle (time-weighted):
+|host state|s|% of idle|
+|StreamSync(wait GPU1)|0.650|69.5|
+|CPU code (no CUDA API)|0.204|21.8|
+|kernel/graph launch|0.028|3.0|
+|graph mgmt (instantiate/update)|0.025|2.7|
+|cudaMemcpy*|0.019|2.1|
+|StreamSync(wait GPU0)|0.008|0.9|
+|other CUDA API|0.001|0.1|
+|EventSync|0.000|0.0|
+
+host state during GPU0 gaps >=100us (0.873 s):
+|host state|s|% of these gaps|
+|StreamSync(wait GPU1)|0.591|67.7|
+|CPU code (no CUDA API)|0.203|23.2|
+|kernel/graph launch|0.026|3.0|
+|graph mgmt (instantiate/update)|0.024|2.8|
+|cudaMemcpy*|0.019|2.2|
+|StreamSync(wait GPU0)|0.008|0.9|
+|other CUDA API|0.001|0.1|
+|EventSync|0.000|0.0|
+
+other GPU1 busy during GPU0 idle: 0.543 s (58.1%)
+  copy H2D on GPU1 engine overlapping GPU0 idle: 0.028 s
+  copy D2H on GPU1 engine overlapping GPU0 idle: 0.038 s
+  copy P2P on GPU0 engine overlapping GPU0 idle: 0.006 s
+  copy D2D on GPU0 engine overlapping GPU0 idle: 0.019 s
+  copy D2D on GPU1 engine overlapping GPU0 idle: 0.017 s
+
+top (preceding kernel -> following kernel) for GPU0 gaps >=20us:
+|preceding|following|count|total s|% of idle|
+|norm|elementwise|179|0.859|91.8|
+|MMVQ dense Q8_0|copy/convert/concat|129|0.006|0.6|
+|MoE routing/reduce|quantize act q8_1|5|0.005|0.5|
+|norm|norm|1|0.004|0.5|
+|GDN (gated delta net)|norm|4|0.003|0.3|
+|MMVQ dense Q8_0|elementwise|2|0.002|0.2|
+|elementwise|quantize act q8_1|2|0.001|0.2|
+|top-k|FlashAttention|45|0.001|0.1|
+|norm|quantize act q8_1|1|0.001|0.1|
+|elementwise|elementwise|1|0.001|0.1|
+
+main-thread CPU samples during GPU0 idle: 1038 (205 outside CUDA API). top functions outside CUDA API:
+|function|samples|% of out-of-API samples|
+|common_sampler_sample|32|15.6|
+|std::vector<>::_M_fill_append|26|12.7|
+|llama_token_data_array_partial_sort_inplace|24|11.7|
+|llama_memory_hybrid_idx_context::set_input_kpool|23|11.2|
+|[unresolved: libc.so.6]|18|8.8|
+|ggml_gallocr_allocate_node|8|3.9|
+|ggml_gallocr_reserve_n_impl|7|3.4|
+|llm_graph_result::~llm_graph_result|7|3.4|
+|ggml_backend_sched_split_graph|6|2.9|
+|server_tokens::get_text_tokens|5|2.4|
+|ggml_format_name|5|2.4|
+|cudaGetDevice|4|2.0|
+
+### GPU1 idle gaps: 60558 gaps, 0.970 s
+|gap class|count|total s|% of idle|% of window|
+|<5us|59048|0.015|1.5|1.0|
+|5-20us|968|0.006|0.7|0.4|
+|20-100us|131|0.003|0.3|0.2|
+|0.1-1ms|265|0.187|19.3|12.4|
+|1-5ms|12|0.017|1.7|1.1|
+|5-20ms|134|0.742|76.5|49.0|
+|>20ms|0|0.000|0.0|0.0|
+
+host thread state during GPU1 idle (time-weighted):
+|host state|s|% of idle|
+|StreamSync(wait GPU1)|0.699|72.1|
+|CPU code (no CUDA API)|0.181|18.7|
+|kernel/graph launch|0.036|3.7|
+|graph mgmt (instantiate/update)|0.027|2.7|
+|cudaMemcpy*|0.018|1.8|
+|StreamSync(wait GPU0)|0.008|0.8|
+|other CUDA API|0.001|0.1|
+|EventSync|0.000|0.0|
+
+host state during GPU1 gaps >=100us (0.946 s):
+|host state|s|% of these gaps|
+|StreamSync(wait GPU1)|0.677|71.6|
+|CPU code (no CUDA API)|0.180|19.0|
+|kernel/graph launch|0.035|3.7|
+|graph mgmt (instantiate/update)|0.026|2.8|
+|cudaMemcpy*|0.018|1.9|
+|StreamSync(wait GPU0)|0.008|0.8|
+|other CUDA API|0.001|0.1|
+|EventSync|0.000|0.0|
+
+other GPU0 busy during GPU1 idle: 0.578 s (59.6%)
+  copy H2D on GPU1 engine overlapping GPU1 idle: 0.028 s
+  copy D2H on GPU1 engine overlapping GPU1 idle: 0.038 s
+  copy P2P on GPU0 engine overlapping GPU1 idle: 0.006 s
+  copy D2D on GPU0 engine overlapping GPU1 idle: 0.021 s
+  copy D2D on GPU1 engine overlapping GPU1 idle: 0.013 s
+
+top (preceding kernel -> following kernel) for GPU1 gaps >=20us:
+|preceding|following|count|total s|% of idle|
+|get_rows|elementwise|132|0.720|74.3|
+|hyper-connection pre/post|norm|132|0.102|10.5|
+|copy/convert/concat|norm|134|0.094|9.7|
+|elementwise|elementwise|1|0.014|1.5|
+|hyper-connection pre/post|elementwise|1|0.007|0.8|
+|quantize act q8_1|quantize act q8_1|129|0.003|0.3|
+|MoE routing/reduce|quantize act q8_1|3|0.002|0.2|
+|elementwise|hyper-connection pre/post|2|0.002|0.2|
+|MMVQ dense Q8_0|hyper-connection pre/post|2|0.002|0.2|
+|hyper-connection pre/post|get_rows|2|0.001|0.1|
+
+main-thread CPU samples during GPU1 idle: 1079 (187 outside CUDA API). top functions outside CUDA API:
+|function|samples|% of out-of-API samples|
+|std::vector<>::_M_fill_append|26|13.9|
+|llama_token_data_array_partial_sort_inplace|24|12.8|
+|llama_memory_hybrid_idx_context::set_input_kpool|23|12.3|
+|common_sampler_sample|21|11.2|
+|ggml_gallocr_allocate_node|8|4.3|
+|[unresolved: libc.so.6]|8|4.3|
+|ggml_gallocr_reserve_n_impl|7|3.7|
+|llm_graph_result::~llm_graph_result|7|3.7|
+|ggml_backend_sched_split_graph|6|3.2|
+|server_tokens::get_text_tokens|5|2.7|
+|ggml_format_name|5|2.7|
+|cudaGetDevice|4|2.1|
+
+### both GPUs idle: 0.392 s (25.9%), 163204 intervals; host state:
+|host state|s|% of both-idle|
+|CPU code (no CUDA API)|0.172|43.9|
+|StreamSync(wait GPU1)|0.160|40.7|
+|graph mgmt (instantiate/update)|0.022|5.7|
+|cudaMemcpy*|0.016|4.2|
+|kernel/graph launch|0.013|3.4|
+|StreamSync(wait GPU0)|0.008|1.9|
+|other CUDA API|0.001|0.2|
+|EventSync|0.000|0.1|
+
+main-thread samples during both-idle outside CUDA API: 176
+|function|samples|%|
+|std::vector<>::_M_fill_append|26|14.8|
+|llama_token_data_array_partial_sort_inplace|24|13.6|
+|llama_memory_hybrid_idx_context::set_input_kpool|23|13.1|
+|common_sampler_sample|21|11.9|
+|ggml_gallocr_allocate_node|8|4.5|
+|[unresolved: libc.so.6]|8|4.5|
+|ggml_gallocr_reserve_n_impl|7|4.0|
+|llm_graph_result::~llm_graph_result|7|4.0|
+|ggml_backend_sched_split_graph|6|3.4|
+|server_tokens::get_text_tokens|5|2.8|
+|ggml_format_name|5|2.8|
+|[unresolved: [kernel.kallsyms]]|3|1.7|
+|std::vector<>::_M_default_append|2|1.1|
+|_init|2|1.1|
+|ggml_can_fuse_subgraph_ext|2|1.1|
+
+all main-thread samples in phase: 1681 (87.2% inside CUDA API)
+|function|samples|%|
+|cudaStreamSynchronize|1338|79.6|
+|common_sampler_sample|32|1.9|
+|cudaLaunchKernelExC|30|1.8|
+|cudaGraphInstantiate|27|1.6|
+|cudaGraphLaunch|27|1.6|
+|std::vector<>::_M_fill_append|26|1.5|
+|llama_token_data_array_partial_sort_inplace|24|1.4|
+|llama_memory_hybrid_idx_context::set_input_kpool|23|1.4|
+|cudaMemcpyAsync|22|1.3|
+|[unresolved: libc.so.6]|18|1.1|
+|ggml_gallocr_allocate_node|8|0.5|
+|ggml_gallocr_reserve_n_impl|7|0.4|
+|llm_graph_result::~llm_graph_result|7|0.4|
+|cudaGetDevice|6|0.4|
+|ggml_backend_sched_split_graph|6|0.4|
+
+CPU-backend pool threads (7) samples in phase: 0 []
+
+host API time in phase:
+|host state|s|% of window|
+|StreamSync(wait GPU0)|0.008|0.5|
+|StreamSync(wait GPU1)|1.189|78.6|
+|cudaMemcpy*|0.021|1.4|
+|graph mgmt (instantiate/update)|0.029|1.9|
+|kernel/graph launch|0.051|3.4|
+|other CUDA API|0.002|0.1|
+|CPU code (no CUDA API)|0.213|14.1|

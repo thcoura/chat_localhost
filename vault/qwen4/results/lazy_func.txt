@@ -1,0 +1,81 @@
+--- lazy logits functional check 2026-12-07 11:56:28 bin_wip_t37_ur
+lazy=1 greedy                 tokens  48 content 12294fd2 probs -        tg 233
+lazy=1 greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 199
+lazy=1 temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 138
+lazy=1 temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 186
+lazy=1 temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 137
+lazy=0 greedy                 tokens  48 content 12294fd2 probs -        tg 227
+lazy=0 greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 197
+lazy=0 temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 134
+lazy=0 temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 183
+lazy=0 temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 132
+LAZY FUNC DONE 11:57:10
+--- functional check of GGML_CUDA_GRAPH_ADOPT_MS 2026-12-07 12:43:13 bin_wip_t38_ur LLAMA_TNS_LAZY_LOGITS=1
+v=50  greedy                 tokens  48 content 12294fd2 probs -        tg 237
+v=50  greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 189
+v=50  temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 137
+v=50  temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 175
+v=50  temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 133
+v=0   greedy                 tokens  48 content 12294fd2 probs -        tg 233
+v=0   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 197
+v=0   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 138
+v=0   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 189
+v=0   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 135
+FUNC DONE GGML_CUDA_GRAPH_ADOPT_MS 12:43:54
+--- functional check of GGML_SCHED_REALLOC_LAZY_SYNC 2026-12-07 12:56:41 bin_wip_t39_ur LLAMA_TNS_LAZY_LOGITS=1 GGML_CUDA_GRAPH_ADOPT_MS=50
+v=1   greedy                 tokens  48 content 12294fd2 probs -        tg 236
+v=1   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 192
+v=1   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 136
+v=1   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 185
+v=1   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 133
+v=0   greedy                 tokens  48 content 12294fd2 probs -        tg 237
+v=0   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 187
+v=0   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 136
+v=0   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 185
+v=0   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 133
+FUNC DONE GGML_SCHED_REALLOC_LAZY_SYNC 12:57:21
+--- functional check of LLAMA_KPOOL_COMPACT 2026-12-07 13:30:09 bin_wip_t40_ur LLAMA_TNS_LAZY_LOGITS=1 GGML_CUDA_GRAPH_ADOPT_MS=50 GGML_SCHED_REALLOC_LAZY_SYNC=1
+v=1   greedy                 tokens  48 content 12294fd2 probs -        tg 236
+v=1   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 189
+v=1   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 137
+v=1   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 186
+v=1   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 134
+v=0   greedy                 tokens  48 content 12294fd2 probs -        tg 237
+v=0   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 190
+v=0   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 131
+v=0   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 184
+v=0   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 134
+FUNC DONE LLAMA_KPOOL_COMPACT 13:30:49
+--- functional check of LLAMA_MTP_MERGE 2026-12-07 14:07:28 bin_wip_t40_ur LLAMA_TNS_LAZY_LOGITS=1 GGML_CUDA_GRAPH_ADOPT_MS=50 GGML_SCHED_REALLOC_LAZY_SYNC=1 LLAMA_KPOOL_COMPACT=1
+v=1   greedy                 tokens  48 content 12294fd2 probs -        tg 230
+LLAMA_MTP_MERGE=1 INCOMPLETE: the server died or a request failed (server alive: 1)
+v=0   greedy                 tokens  48 content 12294fd2 probs -        tg 238
+v=0   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 177
+v=0   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 136
+v=0   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 186
+v=0   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 135
+FUNC DONE LLAMA_MTP_MERGE 14:08:04
+--- functional check of LLAMA_MTP_MERGE 2026-12-07 14:09:32 bin_wip_t42_ur LLAMA_TNS_LAZY_LOGITS=1 GGML_CUDA_GRAPH_ADOPT_MS=50 GGML_SCHED_REALLOC_LAZY_SYNC=1 LLAMA_KPOOL_COMPACT=1
+v=1   greedy                 tokens  48 content 12294fd2 probs -        tg 235
+v=1   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 176
+v=1   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 134
+v=1   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 183
+v=1   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 132
+v=0   greedy                 tokens  48 content 12294fd2 probs -        tg 237
+v=0   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 189
+v=0   temp .8 top_k 0        tokens  64 content 16595589 probs -        tg 137
+v=0   temp .8 top_k 40       tokens  64 content 6dfed3e9 probs -        tg 184
+v=0   temp .8 top_k 0 rep    tokens  64 content 16595589 probs -        tg 134
+FUNC DONE LLAMA_MTP_MERGE 14:10:13
+--- functional check of LLAMA_MTP_MERGE 2026-12-07 15:10:03 bin_wip_t43_ur LLAMA_TNS_LAZY_LOGITS=1 GGML_CUDA_GRAPH_ADOPT_MS=50 GGML_SCHED_REALLOC_LAZY_SYNC=1 LLAMA_KPOOL_COMPACT=1
+v=1   greedy                 tokens  48 content 12294fd2 probs -        tg 235
+v=1   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 191
+v=1   temp .8 top_k 0        tokens  64 content c257bb61 probs -        tg 170
+v=1   temp .8 top_k 40       tokens  64 content c257bb61 probs -        tg 209
+v=1   temp .8 top_k 0 rep    tokens  64 content c257bb61 probs -        tg 163
+v=0   greedy                 tokens  48 content 12294fd2 probs -        tg 238
+v=0   greedy n_probs=5       tokens  48 content 12294fd2 probs 2ed4a78c tg 192
+v=0   temp .8 top_k 0        tokens  64 content c257bb61 probs -        tg 171
+v=0   temp .8 top_k 40       tokens  64 content c257bb61 probs -        tg 215
+v=0   temp .8 top_k 0 rep    tokens  64 content c257bb61 probs -        tg 166
+FUNC DONE LLAMA_MTP_MERGE 15:10:44

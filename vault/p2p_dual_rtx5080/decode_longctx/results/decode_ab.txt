@@ -1,0 +1,13 @@
+[2026-12-03 00:57:52] prefa_kvu load ok=1 after 4s
+[2026-12-03 00:58:47] prefa_kvu p128k prompt_n=121531 pp=2405.1 gen_n=128 tg=27.30 md5=45886db2
+[2026-12-03 01:02:20] prefa_kvu p300k prompt_n=307122 pp=1504.9 gen_n=128 tg=14.54 md5=5c8c9f04
+[2026-12-03 01:02:24] fix_kvu load ok=1 after 4s
+[2026-12-03 01:03:19] fix_kvu p128k prompt_n=121531 pp=2389.8 gen_n=128 tg=35.99 md5=6d2bc152
+[2026-12-03 01:06:49] fix_kvu p300k prompt_n=307122 pp=1502.7 gen_n=128 tg=21.79 md5=5c8c9f04
+[2026-12-03 01:06:53] fix_np1 load ok=1 after 4s
+[2026-12-03 01:07:47] fix_np1 p128k prompt_n=121531 pp=2388.4 gen_n=128 tg=38.11 md5=6d2bc152
+[2026-12-03 01:11:17] fix_np1 p300k prompt_n=307122 pp=1509.1 gen_n=128 tg=23.76 md5=5c8c9f04
+[2026-12-03 01:11:21] fix_kvu_rowsoff load ok=1 after 4s
+[2026-12-03 01:12:15] fix_kvu_rowsoff p128k prompt_n=121531 pp=2387.9 gen_n=128 tg=38.11 md5=6d2bc152
+[2026-12-03 01:15:44] fix_kvu_rowsoff p300k prompt_n=307122 pp=1509.0 gen_n=128 tg=23.77 md5=5c8c9f04
+[2026-12-03 01:15:45] DECODE AB DONE

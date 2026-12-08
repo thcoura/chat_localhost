@@ -1,0 +1,59 @@
+# Implementação, rodada 14: pacote de host na geração com 4 agentes em contexto cheio (2026-12-08 09:36 a 10:44)
+
+Veredito: progresso sim. 4 agentes gerando com contexto cheio (~977K somados): 605,8 -> 620,2 tok/s (+2,4 %), passo 12,33 -> 12,03 ms, GPU0 88 % 204 W -> 96 % 212 W, GPU1 96 % 186 W -> 89 % 189 W, pico de VRAM 15556 MiB nas duas. Saída idêntica: os 8 md5 da corrida de decisão são os da base (d885f7f1 fb480d8e 3bcdfe47 45a50448 97302e02 acb7900a 8685b00d f1cdbf2d). Configuração final: binário `$MODELS_DIR/qwen4/bin_wip_t85_ur`, ambiente da base (`LLAMA_MTP_MERGE_MAX_SEQS=1 LLAMA_KPOOL_RANGE_MASK_MULTI=1 LLAMA_KPOOL_DEVTAB=1 LLAMA_KPOOL_SLOT_DIAG=1 LLAMA_DECODE_PREP=1 LLAMA_KPOOL_DEVTAB_BATCH=1`) mais `GGML_SCHED_INPUT_PACK=1 GGML_BACKEND_SYNC_SKIP_IDLE=1 LLAMA_PLE_PREFETCH_SKIP_SMALL=16 LLAMA_HOST_READ_EVENT_SMALL_UBATCH=16`, argumentos de servidor `-t 1 -tb 1`.
+
+## Corridas de decisão (todas com o comando da base, `--ids2`, 4 agentes, ~977K somados)
+
+| corrida | binário e mudança | tok/s, 4 quentes | passo | GPU0 | GPU1 | VRAM | prefill rodada 1 | md5 |
+|---|---|---|---|---|---|---|---|---|
+| base guardada `full_i12_n4` | t75 | 605,8 | 12,33 ms | 88 % 204 W | 96 % 186 W | 15556 | 6764 | base |
+| `full_i14_n4` | t80, 5 partes, evento em todo ubatch (`GGML_SCHED_HOST_READ_EVENT=1`), `-t 1 -tb 1` | 620,1 | 12,04 ms | 96 % 211 W | 95 % 192 W | 15556 | 6642 | os 8 |
+| `full_i14b_n4` | t81, evento só na lane própria (modo 2, revertido) | 620,3 | 12,04 ms | 97 % 214 W | 97 % 196 W | 15556 | 6653 | os 8 |
+| `full_i14c_n4` | t83, sem a parte 5, `-t 1 -tb 8` com 1 thread só em ubatch de até 16 tokens (chave revertida) | 596,5 | 12,54 ms | 86 % 205 W | 94 % 185 W | 15556 | 6717 | os 8 |
+| `full_i14d_n4` | t84, evento só em ubatch de até 16 tokens, `-t 1 -tb 8` com a mesma chave de threads | 595,7 | 12,55 ms | 91 % 207 W | 89 % 187 W | 15556 | 6688 | os 8 |
+| `full_i14e_n4` (final) | t85, evento só em ubatch de até 16 tokens, `-t 1 -tb 1` | 620,2 | 12,03 ms | 96 % 212 W | 89 % 189 W | 15556 | 6725 | os 8 |
+
+Por que houve cinco: a primeira (i14) passou no critério de geração, mas o 977K de um pedido caiu de 9093 para 8862 tok/s e o prefill da rodada 1 de 6764 para 6642. Localizei a causa com corridas curtas (abaixo): o evento de leitura do host aplicado aos ubatches de prompt. A i14b testou e descartou a hipótese de que o evento cobrindo todas as lanes era a causa. A i14c e a i14d mostraram que `-t 1 -tb 8` (uma thread no decode, oito no prompt, por chave nova) perde ~4 % na geração contra `-t 1 -tb 1`, com ou sem a parte 5. Causa não medida. Inferência: a equipe OpenMP de 8 threads criada pelo prompt, com 7 threads na CPU 15 irmã da principal. A chave foi revertida. A i14e é a configuração final.
+
+## Partes
+
+1. `-t 1 -tb 1` (argumento de servidor). Dentro. Sem commit. Caminho: o log mostra "llama threadpool init, n_threads = 1" em todas as corridas. Medido sozinho antes desta rodada: +0,45 %. Ponto que mudou o desenho: no fork, todo ubatch com mais de 1 token (o decode de 4 agentes tem 8) usa `n_threads_batch`, então é o `-tb 1` que age na geração. O 977K final com `-tb 1` não perde prefill (abaixo), então não há veto.
+2. Empacotamento das entradas, `GGML_SCHED_INPUT_PACK=1`. Dentro. Commit b695e2fc9 (patch da rodada 13 mais o registro das primeiras recusas em WARN). Caminho: "GGML_SCHED_INPUT_PACK calls 5000, inputs packed 50988, not mirrored 7300, refused 22492" na decisão. As recusas são lotes de prompt com 93-94 entradas e ~126 KB (acima de 64 entradas e de uma fatia de 64 KiB), que seguem pelo caminho por tensor como antes.
+3. Sincronizações ociosas, `GGML_BACKEND_SYNC_SKIP_IDLE=1`. Dentro. Commit c1d01f124 (patch da rodada 9 recriado sobre 1aee4af60, mais contagem em WARN a cada 100000). Cobertura conferida no código: a preparação e o lançamento do `LLAMA_DECODE_PREP` passam por `set_inputs` (escritas públicas) e pela computação do agendador (escopo de envio). O anel do pacote roda dentro da computação do agendador e espera os próprios eventos (`cudaEventSynchronize`, fora do `ggml_backend_synchronize`). As tabelas em lote (`ggml_backend_cuda_set_batch`) usam `ggml_backend_tensor_set` público e esperam o stream por thread elas mesmas. O registro de evento da lane (`ggml_backend_meta_event_record_own`) usa a API pública. `src/`, `common/` e `tools/server` não chamam o runtime CUDA direto, e o único `cudaLaunchHostFunc` do backend está desativado (`#if 0`). Caminho: "19526 backend synchronizations done, 523466 skipped" na decisão.
+4. Dica de página da tabela PLE, `LLAMA_PLE_PREFETCH_SKIP_SMALL=16`. Dentro. Commit 066011a1c. Ubatches de até 16 tokens pulam o `madvise(MADV_WILLNEED)`, os de prompt mantêm. Caminho: "1920 hints, 2686 skipped" na decisão. O grafo do rascunho MTP (`graph_mtp`) não lê a tabela (só o grafo principal chama `build_inp_ple`). Páginas: a tabela tem 10,7 GiB, é lida sob demanda do arquivo mapeado (modo lazy AUTO, acima de 4 GiB). Nenhum script de servidor usa `--mlock` ou `--no-mmap`, então nada fica fixado nem travado, e a tabela depende do cache de páginas (52 GB em cache nesta máquina). Risco: depois de um despejo do cache, uma linha fria custa uma falta de página (até ~12 us por linha, research2) dentro da parte de CPU do grafo, sem leitura antecipada.
+5. Espera que atrasa o lançamento do catch-up. Dentro, em forma restrita. Commit 0c5f04fad. As partes 2 e 3 não a removem: com o pacote ligado, todo split de decode ainda sincroniza depois das cópias (contador `GGML_SCHED_HOST_READ_STATS=1`, teste curto fb2: 1163 de 1163 splits de decode com espera), porque sobra entrada fora do pacote (acima de 4096 B ou não espelhada). A parte 3 não age porque o backend meta fica fora do salto. A troca por evento já existia (`GGML_SCHED_HOST_READ_EVENT`): o host grava um evento depois das cópias e só espera por ele antes de sobrescrever os dados (o próximo `set_inputs` ou um split de CPU), sem mudar trabalho nem ordem na placa. Ligada em todo ubatch, ela custou prefill (977K 9093 -> 8862, localizado abaixo). Por isso a forma final é por ubatch: `ggml_backend_sched_set_host_read_mode` (cabeçalho próprio `ggml/include/ggml-sched-host-read.h`) e `LLAMA_HOST_READ_EVENT_SMALL_UBATCH=16` no `llama_context` (evento em ubatch de até 16 tokens, sincronização nos outros). Caminho: teste curto fb6, splits de decode do alvo e do MTP com "events", splits de prompt com "syncs", log "ubatches with the host-read event". A parte própria dela no ganho não foi isolada.
+
+Fora: nenhuma das cinco. Revertidos e fora dos commits: o modo de evento só na lane própria (sem efeito no prefill) e a chave de threads por tamanho de ubatch (`LLAMA_THREADS_SMALL_UBATCH`, perde ~4 % na geração com `-tb 8`).
+
+## Localização da perda de prefill (corridas curtas)
+
+- 4 agentes, 240K somados, t81, pacote com e sem evento e a base t75: 6474 / 6452 / 6446 tok/s. Sem diferença nesse tamanho.
+- Linha do tempo do 977K: a perda cresce com o contexto (no token 401408: base 42,32 s, pacote com evento 43,13 s).
+- Prefixo de ~450K tokens, t82, pacote sem evento, `-tb 8`: 42,43 s no token 401408, 9322,7 tok/s, GPU0 97 % 346 W, GPU1 99 % 329 W. A perda some sem o evento.
+- 977K com evento e `-tb 1` (t80) 8862,3 e com evento e `-tb 8` (t82) 8861,3: o número de threads não causa a perda.
+
+## Validação do binário final (t85, chaves finais e `-t 1 -tb 1`)
+
+- 977K, um pedido (`pp977.sh` pela fila de impl3/split977): prefill 9093,3 -> 9056,0 tok/s (-0,4 %, faixa histórica 9043 a 9102), geração 264,0 -> 267,3 tok/s (+1,25 %), md5 cc7e71c4. Prefill GPU0 98 % 349 W / GPU1 100 % 330 W (50-300K), 98 % 351 W / 100 % 338 W (300-700K), 96 % 320 W / 97 % 302 W (700-977K). Geração GPU0 95 % 205 W, GPU1 93 % 180 W (base pela mesma conta 94 % 198 W, 88 % 176 W). Pico 15544 MiB.
+- `prep_fallback_test.py` como na rodada 12 (desligado, ligado, descarte forçado, com as chaves finais): fase D d2922ff3 ec4d811a bbc3e562 e2a54014 e fase E 33a0091a d90cb8aa ac7d4ccb eae9210e nas três, iguais à t75. Descarte forçado 147 de 295.
+- `ms_qa.py`: 10 de 10 agulhas, os 4 md5 iguais aos da rodada 12 (9838bbf9 ca594e66 775dccba 867c2e3c).
+- Vazamento em contexto cheio (`results/multislot/impl14/leak_full_run14.sh`, cópia da 12 com `LARGS`): P0 com B1 e B2 idêntico em texto, ids e logprobs nos três passos, seq 6d8d960e, conc d51cf0dd, conc8 a447e342, os mesmos da rodada 12.
+- `state_func_set.sh` (chaves finais contra desligadas): 12 de 12 respostas iguais, arquivo salvo e restaurado igual.
+- `mtp_room_test.sh`: PASS, 2 "failed to find a memory slot" e 2 "draft context full" (a apara prevista, igual à rodada 12), nenhum assert.
+- Chegada (`ms_arrive.py`): durante 25,2 / 28,0 / 26,8 tok/s (média 26,7, igual), prefill 7074 tok/s (rodada 12: 7090, referências 7086 a 7111), GPU0 94 % 319 W, GPU1 99 % 303 W. Depois 157,4 / 174,0 / 164,2 (rodada 12: 152,8 / 171,6 / 164,2). Pico 15554 MiB. md5 dos slots 1 e 3 iguais, slots 0 e 2 diferentes da rodada 12 (o passo da chegada depende do tempo, mesma classe da rodada 12).
+
+## Corridas de GPU
+
+28 servidores. 6 testes funcionais curtos (fb a fb6: o fb repetiu porque os contadores do agendador e da PLE não chegavam a imprimir num teste curto, erro meu, corrigido com impressão na saída). 5 corridas de decisão em contexto cheio (i14 a i14e, explicadas acima). 4 de localização (3 com 240K somados, 1 de ~450K). 2 de 977K antes da final (t80 e t82). 11 de validação (977K, 3 do teste de queda, QA, 2 de vazamento, sala, 2 de estado, chegada). Compilações: t78 a t85 e a recompilação de `build/` a partir do HEAD.
+
+## Estado final
+
+- Binário a usar: `$MODELS_DIR/qwen4/bin_wip_t85_ur` (código igual a 0c5f04fad) com as chaves e argumentos da primeira linha. `bin_wip_t78` a `bin_wip_t84` (e `_ur`) têm versões intermediárias: não usar. Produção e candidata não tocadas.
+- Fork: HEAD 0c5f04fad (b695e2fc9, c1d01f124, 066011a1c, 0c5f04fad sobre 1aee4af60), árvore limpa, nada enviado. `build/` recompilado do HEAD: `libllama`, `libggml-cuda` e `libggml-cpu` iguais por cmp aos de `bin_wip_t85`, `libggml-base` difere (hash de commit embutido).
+- Nenhum `llama-server` rodando. nvidia-smi às 10:43: GPU0 1 MiB, 0 %, 58,8 W. GPU1 1 MiB, 0 %, 54,5 W. Nenhuma linha "NVRM: Xid" desde 09:40. Swap 0. `pin_server.sh` (PID 8376) intacto.
+- Anomalias: nenhuma queda, travamento ou falta de memória. Todos os logs de servidor desta rodada (`results/multislot/full_server_i14*_n4.log`, `leakfull14_server_b{1,2}.log`, `impl10/room_t85i14.server.log`, `results/server_state_func_{0,1}.log`, `results/server_pp977_s977_l3_s1x_i3_i14{,b,c}.log`, `results/server_pp977_s977_l3_s1x_i14loc_noev.log`) terminam em "cleaning up before exit..." seguido da linha `decode_prep:` (quando ligada) e dos contadores de saída. Nenhuma linha de erro, abort, assert ou acesso ilegal fora das duas linhas benignas de sempre ("failed to fit params ... abort" e "backend offload failed").
+- Arquivos novos fora do fork: este arquivo, `results/multislot/impl14/` (filas, mensagens dos commits, cópia da árvore validada em `split/`, prefixo `ctx440k.txt`), `results/multislot/full_i14*`, `full_server_i14*`, `leakfull14_*`, `impl10/room_t85i14.*`, `impl14_build_t7*.out`/`impl14_build_t8*.out`, linhas `_i14`, `_i14b`, `_i14c`, `_i14loc_noev` em `results/pp977.txt`, seções das 10:38 e 10:39 em `results/state_func.txt`, `results/build_t78.log` a `build_t85.log`. `live_slot0..3.txt` receberam os textos (acrescentados).
+
+## O que sobra
+
+Inferência: com o passo em 12,03 ms, a pausa por passo que sobrava (~0,6 ms na GPU0 e ~0,8 ms na GPU1 sem rastreio) caiu ~0,3 ms. Restam a amostragem do rascunho dependente do token, a preparação do rascunho durante o catch-up (bloqueada, rodada 13) e as transições grafo/troca (candidata C de research2, mudança estrutural). A causa da perda de ~4 % com `-tb 8` não foi medida e pode valer um rastreio, pois o padrão do servidor sem `-t` é 8 threads.

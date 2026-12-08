@@ -1,0 +1,25 @@
+[00:26:43] completion orig_int exit=0 md5=1350dc0d 
+[00:26:47] completion patch_off exit=0 md5=1350dc0d 
+[00:26:51] completion patch_p1 exit=0 md5=1350dc0d 
+[00:26:55] completion patch_p2 exit=0 md5=1350dc0d 
+[00:26:59] completion patch_p3 exit=0 md5=1350dc0d 
+[00:26:59] output patch_off vs orig_int: IDENTICAL
+[00:26:59] output patch_p1 vs orig_int: IDENTICAL
+[00:26:59] output patch_p2 vs orig_int: IDENTICAL
+[00:26:59] output patch_p3 vs orig_int: IDENTICAL
+[00:27:30] ppl orig_int exit=0 PPL = 3.4864 +/- 0.05137
+[00:27:57] ppl patch_p3 exit=0 PPL = 3.4864 +/- 0.05137
+[00:28:45] bench orig_int exit=0
+[00:29:32] bench patch_off exit=0
+[00:30:19] bench patch_p1 exit=0
+[00:31:03] bench patch_p2 exit=0
+[00:31:48] bench patch_p3 exit=0
+[00:32:44] nsys patch_p1 done
+[00:33:00] pp L exit=0
+[00:33:32] pp T_nccl exit=0
+[00:34:04] pp orig_int exit=0
+[00:34:33] pp patch_p3 exit=0
+[00:35:02] pp patch_p2 exit=0
+[00:35:34] pp orig_int_thr262144 exit=0
+[00:36:06] pp orig_int_thr4194304 exit=0
+[00:36:06] PATCH AND PREFILL DONE

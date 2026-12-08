@@ -1,0 +1,6 @@
+== per thread over 6.396867782 s (main thread tid 535529): tid comm cpu%(user) cpu%(sys) voluntary_switches/s involuntary/s last_cpu, GPU util 89 %, 193.16 W 90 %, 174.18 W 
+     535529 llama-server       user -1878.1% sys 1893.3% vol    -1797/s invol    2060/s cpu 1383
+== syscalls of the main thread, 4 s (perf trace -s)
+   syscall            calls  errors  total       min       avg       max       stddev
+   futex               6155      6    26.456     0.000     0.004     1.807     13.50%
+   madvise            16345      0    17.794     0.001     0.001     0.011      0.23%

@@ -1,0 +1,188 @@
+EXPERIMENTAL v10 ctx=675840 tensor+MTP3+posmask+lanes model=$MODELS_DIR/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q3_K_XL.gguf
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+Function "cudaMemcpyAsync" not defined.
+Breakpoint 1 (cudaMemcpyAsync) pending.
+Function "cudaMemcpyPeerAsync" not defined.
+Breakpoint 2 (cudaMemcpyPeerAsync) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+0.00.159.239 I srv  llama_server: initializing ...
+0.00.159.252 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.160.284 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.165.254 I srv    load_model: loading model '$MODELS_DIR/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q3_K_XL.gguf'
+0.00.165.304 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.02.586.312 W llama_context: n_ctx_seq (675840) > n_ctx_train (262144) -- possible training context overflow
+0.02.900.417 I cmn          init: llama threadpool init, n_threads = 8
+0.03.023.628 I common_speculative_init_result: creating MTP draft context against the target model '$MODELS_DIR/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q3_K_XL.gguf'
+0.03.023.655 W llama_context: n_ctx_seq (675840) > n_ctx_train (675833) -- possible training context overflow
+0.03.160.780 W srv    load_model: the slot context (675840) exceeds the training context of the model (675833) - capping
+0.03.160.784 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 675833, kv_unified = 'true'
+0.03.160.824 W set_sampler: backend sampling not supported with SPLIT_MODE_TENSOR; using CPU
+0.03.160.824 W spec common_specu: backend offload failed for seq_id=0; using CPU sampler
+0.03.160.826 W spec common_specu: backend offload failed for seq_id=1; using CPU sampler
+0.03.160.826 W spec common_specu: backend offload failed for seq_id=2; using CPU sampler
+0.03.160.827 W spec common_specu: backend offload failed for seq_id=3; using CPU sampler
+0.03.172.245 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+0.03.172.274 I srv  server_run_i: model loaded
+0.03.172.418 I srv  server_on_li: listening on http://0.0.0.0:8081
+0.03.795.045 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.03.795.071 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff79e9b62 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#9  0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#10 0x00007ffff79ff338 in server_context_impl::decode(int&, int) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7a0235e in server_context_impl::update_slots() () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff79e9b62 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#9  0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#10 0x00007ffff79ff338 in server_context_impl::decode(int&, int) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7a0235e in server_context_impl::update_slots() () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff79e9b62 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#9  0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#10 0x00007ffff79ff338 in server_context_impl::decode(int&, int) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7a0235e in server_context_impl::update_slots() () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff79e9b62 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#9  0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#10 0x00007ffff79ff338 in server_context_impl::decode(int&, int) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7a0235e in server_context_impl::update_slots() () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff6dd0033 in common_speculative_impl_draft_mtp::process(common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#9  0x00007ffff6dbb734 in common_speculative_process(common_speculative*, common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#10 0x00007ffff79e9a3f in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff6dd0033 in common_speculative_impl_draft_mtp::process(common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#9  0x00007ffff6dbb734 in common_speculative_process(common_speculative*, common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#10 0x00007ffff79e9a3f in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff6dd0033 in common_speculative_impl_draft_mtp::process(common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#9  0x00007ffff6dbb734 in common_speculative_process(common_speculative*, common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#10 0x00007ffff79e9a3f in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff6dd0033 in common_speculative_impl_draft_mtp::process(common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#9  0x00007ffff6dbb734 in common_speculative_process(common_speculative*, common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#10 0x00007ffff79e9a3f in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff79e9b62 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#9  0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#10 0x00007ffff79ff338 in server_context_impl::decode(int&, int) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7a0235e in server_context_impl::update_slots() () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff79e9b62 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#9  0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#10 0x00007ffff79ff338 in server_context_impl::decode(int&, int) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7a0235e in server_context_impl::update_slots() () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff6dd0033 in common_speculative_impl_draft_mtp::process(common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#9  0x00007ffff6dbb734 in common_speculative_process(common_speculative*, common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#10 0x00007ffff79e9a3f in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#0  0x00007fffece81e56 in cudaMemcpyAsync () from /usr/local/cuda/targets/x86_64-linux/lib/libcudart.so.13
+#1  0x00007fffed5dc525 in ggml_backend_cuda_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-cuda.so.1
+#2  0x00007ffff7766494 in ggml_backend_meta_buffer_set_tensor(ggml_backend_buffer*, ggml_tensor*, void const*, unsigned long, unsigned long) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#3  0x00007ffff774c90f in ggml_backend_sched_copy_input(ggml_backend_sched*, ggml_backend_sched_split*, ggml_tensor*) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#4  0x00007ffff7751478 in ggml_backend_sched_graph_compute_async () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libggml-base.so.1
+#5  0x00007ffff629396c in llama_context::graph_compute(ggml_cgraph*, bool) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#6  0x00007ffff629783a in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#7  0x00007ffff62a2386 in llama_context::decode(llama_batch_ext const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama.so.1
+#8  0x00007ffff6dd0033 in common_speculative_impl_draft_mtp::process(common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#9  0x00007ffff6dbb734 in common_speculative_process(common_speculative*, common_batch const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-common.so.1
+#10 0x00007ffff79e9a3f in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#2}>::_M_invoke(std::_Any_data const&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+#11 0x00007ffff7989fb9 in server_queue::yield_to_queue(std::function<void ()>&&) () from $MODELS_DIR/p2p_dual_rtx5080/llama_p2p_ar/bin_v10/libllama-server-impl.so
+0.05.859.360 I slot print_timing: id  0 | task 0 | prompt eval time =    2064.26 ms /  1698 tokens (    1.22 ms per token,   822.57 tokens per second)
+0.05.859.363 I slot print_timing: id  0 | task 0 |        eval time =       0.00 ms /     1 tokens (    0.00 ms per token,     0.00 tokens per second)
+0.05.859.364 I slot print_timing: id  0 | task 0 |       total time =    2064.26 ms /  1699 tokens
+0.05.859.365 I slot print_timing: id  0 | task 0 |    graphs reused =          0
+0.05.859.366 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.05.859.436 I slot      release: id  0 | task 0 | stop processing: n_tokens = 1698, truncated = 0
+
+Thread 1 "llama-server" received signal SIGINT, Interrupt.
+__syscall_cancel_arch () at ../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S:56
+warning: 56	../sysdeps/unix/sysv/linux/x86_64/syscall_cancel.S: No such file or directory

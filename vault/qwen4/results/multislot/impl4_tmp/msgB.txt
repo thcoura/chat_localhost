@@ -1,0 +1,19 @@
+llama-context, server: LLAMA_MIXED_ASYNC lets the host go on while the prompt ubatches of a mixed batch run
+
+Off by default. With LLAMA_LANE_MIXED, in a batch whose outputs all come from the small ubatch on lane 0, the
+h_nextn written event is recorded right after that ubatch and the public llama_synchronize (and the output getters:
+logits, sampled tokens, candidates) wait for lane 0 only (llama_context::synchronize_outputs). The internal
+synchronize() stays a full wait and clears the state. The server allows it per decode (llama_set_out_lane0,
+src/llama-lane-mixed.h) only when no reader needs the h_nextn rows of the prompt tokens: every slot with prompt
+tokens in the batch is still in its prompt and far enough from the end that the MTP catch-up skips it
+(LLAMA_MTP_PROMPT_TAIL_SEQ). Also LLAMA_ITER_TRACE=1 (debug): host time of the server loop phases over the mixed
+iterations.
+
+Measured, F1.4 scenario with the three switches of the previous commit (k=3): 4th agent prefill 6591 -> 6980 tok/s,
+generating agents during it 8.0-8.8 -> 8.2-9.4 tok/s, GPU0 79 % / 281 W -> 87 % / 298 W, GPU1 95 % / 263 W ->
+97 % / 278 W, VRAM peak 15546 -> 15548 MiB, 4th agent md5 unchanged. With k=1 the host still waits inside
+llama_process for ~110 ms per iteration (LLAMA_ITER_TRACE): the decode graph queued behind the prompt ubatch waits
+for it on the devices and its small all-reduces make the host wait for the reduction two calls back
+(ggml_cuda_ar_acquire_slot). A ring of 128 all-reduce slots to avoid that ran out of VRAM at load and was dropped.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

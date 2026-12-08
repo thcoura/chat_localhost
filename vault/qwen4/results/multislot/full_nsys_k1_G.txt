@@ -1,0 +1,84 @@
+== GPU0: window 0.663 s, kernels 147026, kernel time 523.1 ms, steps 388, kernel time per step 1348.2 us, kernels per step 379
+    us/step  share  n/step  us each  kernel
+      398.3  29.5%    64.1     6.21  mul_mat_vec_q<
+      210.0  15.6%    13.7    15.38  ggml_cuda_ar_kernel<float, __nv_bfloat16>
+      129.3   9.6%    13.7     9.47  mul_mat_vec_q_moe<
+       55.7   4.1%    31.6     1.76  rms_norm_f32<float, 
+       47.5   3.5%     1.7    28.04  lightning_indexer_kernel_key<
+       42.6   3.2%     2.0    21.30  top_k_sample_finish<
+       37.8   2.8%    13.7     2.77  mul_mat_vec_f<float, float, 
+       36.9   2.7%    21.0     1.76  k_get_rows_float<float, float>
+       32.3   2.4%     2.0    16.13  top_k_sample_pivot<
+       24.4   1.8%     1.7    14.07  flash_attn_ext_f16<
+       22.5   1.7%     5.0     4.50  gated_delta_net_cuda<
+       20.9   1.5%    22.5     0.93  quantize_q8_1<float>
+       20.6   1.5%    18.2     1.13  k_bin_bcast<&op_add, float, float, float, const float *>
+       18.4   1.4%     1.8    10.05  top_k_rows_sorted_kernel<int, 
+       18.2   1.4%     1.8     9.94  flash_attn_mask_to_KV_max<
+       18.1   1.3%     2.2     8.34  mul_mat_f<__nv_bfloat162, 
+       15.7   1.2%    13.7     1.15  dsv4_hc_post_f32<
+       15.7   1.2%     6.8     2.30  topk_moe_cuda<
+       15.7   1.2%    12.3     1.27  k_bin_bcast<&op_mul, float, float, float, const float *>
+       14.8   1.1%    13.8     1.08  dsv4_hc_pre_f32<
+       13.0   1.0%     5.2     2.52  cpy_scalar_transpose<float>
+       12.9   1.0%    10.0     1.29  unary_op_kernel_strided<&op_sigmoid, float>
+       12.9   1.0%     7.0     1.83  fwht_cuda<
+       10.5   0.8%    13.7     0.77  k_scale_silu
+       10.1   0.7%     5.4     1.87  rms_norm_mul_rope_f32<
+        9.1   0.7%     1.8     4.99  top_k_rows_sorted_kernel<__half, 
+        8.1   0.6%     6.8     1.19  moe_weighted_reduction_f32
+        7.0   0.5%     7.3     0.96  k_set_rows_quant<float, long, block_q4_0, 
+        6.3   0.5%     5.0     1.26  ssm_conv_f32<
+        6.1   0.5%     2.0     3.07  top_k_sample_filter<
+        6.1   0.5%     5.0     1.22  unary_op_kernel<&op_softplus, float>
+        5.4   0.4%     5.0     1.08  k_mul_q8
+        5.0   0.4%     7.0     0.72  unary_op_kernel<&op_sigmoid, float>
+        4.8   0.4%     1.8     2.64  flash_attn_stream_k_fixup_uniform<
+        4.5   0.3%     6.8     0.66  k_copy_bytes_u4
+        3.8   0.3%     1.8     2.07  rope_multi<
+        3.7   0.3%     1.8     2.01  mul_mat_vec_f<__nv_bfloat16, float, 
+        3.0   0.2%     5.0     0.60  concat_non_cont_flat<unsigned int, 
+        3.0   0.2%     2.5     1.18  scale_f32<float>
+        2.1   0.2%     2.0     1.05  cpy_scalar<&cpy_1_scalar<float, float>>
+== GPU1: window 0.663 s, kernels 147093, kernel time 472.1 ms, steps 388, kernel time per step 1216.9 us, kernels per step 379
+    us/step  share  n/step  us each  kernel
+      399.4  32.8%    64.3     6.21  mul_mat_vec_q<
+      128.8  10.6%    13.6     9.44  mul_mat_vec_q_moe<
+       79.2   6.5%    13.6     5.80  ggml_cuda_ar_kernel<float, __nv_bfloat16>
+       55.7   4.6%    31.6     1.76  rms_norm_f32<float, 
+       48.1   4.0%     1.7    28.42  lightning_indexer_kernel_key<
+       42.1   3.5%     2.0    21.06  top_k_sample_finish<
+       37.8   3.1%    13.7     2.77  mul_mat_vec_f<float, float, 
+       36.7   3.0%    21.0     1.75  k_get_rows_float<float, float>
+       32.2   2.6%     2.0    16.08  top_k_sample_pivot<
+       26.0   2.1%     1.8    14.17  flash_attn_ext_f16<
+       22.5   1.8%     5.0     4.51  gated_delta_net_cuda<
+       20.9   1.7%    22.7     0.92  quantize_q8_1<float>
+       20.3   1.7%    18.0     1.13  k_bin_bcast<&op_add, float, float, float, const float *>
+       18.2   1.5%     1.8     9.92  flash_attn_mask_to_KV_max<
+       18.1   1.5%     2.2     8.33  mul_mat_f<__nv_bfloat162, 
+       17.4   1.4%     1.7     9.99  top_k_rows_sorted_kernel<int, 
+       15.6   1.3%    13.7     1.14  dsv4_hc_post_f32<
+       15.6   1.3%     6.8     2.28  topk_moe_cuda<
+       15.5   1.3%    12.3     1.26  k_bin_bcast<&op_mul, float, float, float, const float *>
+       14.8   1.2%    13.8     1.07  dsv4_hc_pre_f32<
+       13.2   1.1%     7.3     1.81  fwht_cuda<
+       13.0   1.1%     5.2     2.51  cpy_scalar_transpose<float>
+       12.9   1.1%    10.0     1.29  unary_op_kernel_strided<&op_sigmoid, float>
+       10.4   0.9%    13.6     0.76  k_scale_silu
+       10.2   0.8%     5.5     1.86  rms_norm_mul_rope_f32<
+        9.1   0.8%     1.8     4.98  top_k_rows_sorted_kernel<__half, 
+        8.0   0.7%     6.8     1.17  moe_weighted_reduction_f32
+        6.9   0.6%     7.2     0.95  k_set_rows_quant<float, long, block_q4_0, 
+        6.3   0.5%     5.0     1.26  ssm_conv_f32<
+        6.1   0.5%     5.0     1.22  unary_op_kernel<&op_softplus, float>
+        6.0   0.5%     2.0     3.00  top_k_sample_filter<
+        5.4   0.4%     5.0     1.08  k_mul_q8
+        5.0   0.4%     7.0     0.72  unary_op_kernel<&op_sigmoid, float>
+        4.8   0.4%     1.8     2.62  flash_attn_stream_k_fixup_uniform<
+        4.4   0.4%     6.7     0.65  k_copy_bytes_u4
+        3.8   0.3%     1.8     2.08  rope_multi<
+        3.5   0.3%     1.7     1.99  mul_mat_vec_f<__nv_bfloat16, float, 
+        3.0   0.2%     5.0     0.59  concat_non_cont_flat<unsigned int, 
+        2.8   0.2%     2.4     1.18  scale_f32<float>
+        2.1   0.2%     2.0     1.05  cpy_scalar<&cpy_1_scalar<float, float>>

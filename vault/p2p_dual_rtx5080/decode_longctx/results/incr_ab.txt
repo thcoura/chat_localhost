@@ -1,0 +1,313 @@
+[2026-12-03 14:34:46] layer load ok=1
+[2026-12-03 14:35:36] layer p128k cold prompt_n=121531 pp=2409.3 wall=50.5s
+[2026-12-03 14:35:40] layer p128k turn1 cache_n=121527 prompt_n=4999 pp=1495.4 gen_n=1 tg=0.00 wall=3.4s
+[2026-12-03 14:35:43] layer p128k turn2 cache_n=126522 prompt_n=5204 pp=1459.3 gen_n=1 tg=0.00 wall=3.6s
+[2026-12-03 14:35:53] layer p128k turn3 cache_n=131722 prompt_n=4939 pp=1433.7 gen_n=256 tg=43.79 wall=9.3s
+[2026-12-03 14:38:27] layer p300k cold prompt_n=186107 pp=1206.5 wall=154.4s
+[2026-12-03 14:38:34] layer p300k turn1 cache_n=307118 prompt_n=4999 pp=811.8 gen_n=18 tg=32.58 wall=6.8s
+[2026-12-03 14:38:48] layer p300k turn2 cache_n=312134 prompt_n=5201 pp=800.1 gen_n=256 tg=32.45 wall=14.5s
+[2026-12-03 14:39:03] layer p300k turn3 cache_n=317590 prompt_n=4936 pp=794.1 gen_n=256 tg=32.23 wall=14.3s
+[2026-12-03 14:47:28] layer p637k cold prompt_n=331089 pp=655.6 wall=505.3s
+[2026-12-03 14:47:51] layer p637k turn1 cache_n=637691 prompt_n=4999 pp=447.1 gen_n=256 tg=21.66 wall=23.3s
+[2026-12-03 14:48:15] layer p637k turn2 cache_n=642945 prompt_n=5202 pp=443.9 gen_n=256 tg=21.54 wall=23.9s
+[2026-12-03 14:48:39] layer p637k turn3 cache_n=648402 prompt_n=4937 pp=442.6 gen_n=256 tg=21.42 wall=23.4s
+[2026-12-03 14:48:43] tensor load ok=1
+[2026-12-03 14:49:41] tensor p128k cold prompt_n=121531 pp=2097.6 wall=58.0s
+[2026-12-03 14:49:44] tensor p128k turn1 cache_n=121527 prompt_n=4999 pp=1505.5 gen_n=1 tg=0.00 wall=3.4s
+[2026-12-03 14:49:48] tensor p128k turn2 cache_n=126522 prompt_n=5204 pp=1476.6 gen_n=1 tg=0.00 wall=3.6s
+[2026-12-03 14:49:52] tensor p128k turn3 cache_n=131722 prompt_n=4939 pp=1452.2 gen_n=83 tg=64.15 wall=4.7s
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 9, in req
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1323, in do_open
+    r = h.getresponse()
+  File "python3", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "python3", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "python3", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+Traceback (most recent call last):
+  File "python3", line 1319, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1358, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1404, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "python3", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "python3", line 1023, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 864, in create_connection
+    raise exceptions[0]
+  File "python3", line 849, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 9, in req
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1322, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+[2026-12-03 14:49:58] tensor_mtp3 load ok=1
+[2026-12-03 14:51:07] tensor_mtp3 p128k cold prompt_n=121531 pp=1765.7 wall=68.9s
+[2026-12-03 14:51:11] tensor_mtp3 p128k turn1 cache_n=121527 prompt_n=4999 pp=1183.8 gen_n=1 tg=0.00 wall=4.3s
+[2026-12-03 14:51:16] tensor_mtp3 p128k turn2 cache_n=126522 prompt_n=5204 pp=1161.7 gen_n=1 tg=0.00 wall=4.5s
+[2026-12-03 14:51:21] tensor_mtp3 p128k turn3 cache_n=131722 prompt_n=4939 pp=1141.9 gen_n=83 tg=113.47 wall=5.1s
+[2026-12-03 14:54:37] tensor_mtp3 p300k cold prompt_n=186107 pp=947.1 wall=196.6s
+[2026-12-03 14:54:45] tensor_mtp3 p300k turn1 cache_n=307118 prompt_n=4999 pp=691.9 gen_n=17 tg=108.33 wall=7.5s
+[2026-12-03 14:54:55] tensor_mtp3 p300k turn2 cache_n=312133 prompt_n=5201 pp=687.8 gen_n=256 tg=108.99 wall=10.1s
+[2026-12-03 14:55:05] tensor_mtp3 p300k turn3 cache_n=317330 prompt_n=5195 pp=673.9 gen_n=256 tg=120.87 wall=10.0s
+[2026-12-03 15:05:26] tensor_mtp3 p637k cold prompt_n=331089 pp=533.5 wall=621.0s
+[2026-12-03 15:05:42] tensor_mtp3 p637k turn1 cache_n=637691 prompt_n=4999 pp=400.0 gen_n=256 tg=76.50 wall=16.1s
+[2026-12-03 15:05:59] tensor_mtp3 p637k turn2 cache_n=642945 prompt_n=5202 pp=397.9 gen_n=256 tg=78.70 wall=16.6s
+[2026-12-03 15:06:14] tensor_mtp3 p637k turn3 cache_n=648402 prompt_n=4937 pp=397.1 gen_n=142 tg=66.72 wall=14.9s
+[2026-12-03 15:06:15] INCR AB DONE
+[2026-12-03 15:06:18] tensor_fa load ok=1
+[2026-12-03 15:07:19] tensor_fa p128k cold prompt_n=121531 pp=1997.8 wall=60.9s
+[2026-12-03 15:07:23] tensor_fa p128k turn1 cache_n=121527 prompt_n=4999 pp=1398.5 gen_n=1 tg=0.00 wall=3.7s
+[2026-12-03 15:07:27] tensor_fa p128k turn2 cache_n=126522 prompt_n=5204 pp=1370.4 gen_n=1 tg=0.00 wall=3.9s
+[2026-12-03 15:07:32] tensor_fa p128k turn3 cache_n=131722 prompt_n=4939 pp=1349.0 gen_n=83 tg=64.24 wall=5.0s
+[2026-12-03 15:10:22] tensor_fa p300k cold prompt_n=186107 pp=1095.7 wall=170.0s
+[2026-12-03 15:10:28] tensor_fa p300k turn1 cache_n=307118 prompt_n=4999 pp=821.2 gen_n=17 tg=49.56 wall=6.6s
+[2026-12-03 15:10:35] tensor_fa p300k turn2 cache_n=312133 prompt_n=5201 pp=814.3 gen_n=21 tg=49.77 wall=6.9s
+[2026-12-03 15:10:42] tensor_fa p300k turn3 cache_n=317354 prompt_n=4936 pp=807.5 gen_n=35 tg=48.95 wall=7.0s
+[2026-12-03 15:19:33] tensor_fa p637k cold prompt_n=331089 pp=624.1 wall=530.8s
+[2026-12-03 15:19:51] tensor_fa p637k turn1 cache_n=637691 prompt_n=4999 pp=473.1 gen_n=256 tg=35.69 wall=18.0s
+[2026-12-03 15:20:10] tensor_fa p637k turn2 cache_n=642945 prompt_n=5202 pp=471.5 gen_n=256 tg=35.53 wall=18.5s
+[2026-12-03 15:20:28] tensor_fa p637k turn3 cache_n=648402 prompt_n=4937 pp=469.3 gen_n=256 tg=35.35 wall=18.0s
+[2026-12-03 15:20:29] INCR AB DONE
+[2026-12-03 18:28:28] === INCR v7: layer / layer_pm / tensor_pm_so / tensor_mtp3_pm_so ===
+[2026-12-03 18:28:31] layer load ok=1
+[2026-12-03 18:29:21] layer p128k cold prompt_n=121531 pp=2432.1 wall=50.0s
+[2026-12-03 18:29:24] layer p128k turn1 cache_n=121527 prompt_n=4999 pp=1524.0 gen_n=1 tg=0.00 wall=3.3s
+[2026-12-03 18:29:28] layer p128k turn2 cache_n=126522 prompt_n=5204 pp=1493.7 gen_n=1 tg=0.00 wall=3.6s
+[2026-12-03 18:29:37] layer p128k turn3 cache_n=131722 prompt_n=4939 pp=1466.3 gen_n=256 tg=44.45 wall=9.2s
+[2026-12-03 18:32:07] layer p300k cold prompt_n=186107 pp=1240.3 wall=150.2s
+[2026-12-03 18:32:14] layer p300k turn1 cache_n=307118 prompt_n=4999 pp=834.2 gen_n=18 tg=32.54 wall=6.7s
+[2026-12-03 18:32:28] layer p300k turn2 cache_n=312134 prompt_n=5201 pp=823.3 gen_n=256 tg=32.45 wall=14.3s
+[2026-12-03 18:32:42] layer p300k turn3 cache_n=317590 prompt_n=4936 pp=814.2 gen_n=256 tg=32.19 wall=14.1s
+[2026-12-03 18:40:59] layer p637k cold prompt_n=331089 pp=667.1 wall=496.6s
+[2026-12-03 18:41:22] layer p637k turn1 cache_n=637691 prompt_n=4999 pp=452.5 gen_n=256 tg=21.59 wall=23.2s
+[2026-12-03 18:41:46] layer p637k turn2 cache_n=642945 prompt_n=5202 pp=448.3 gen_n=256 tg=21.48 wall=23.8s
+[2026-12-03 18:42:09] layer p637k turn3 cache_n=648402 prompt_n=4937 pp=446.4 gen_n=256 tg=21.37 wall=23.3s
+[2026-12-03 18:42:13] layer_pm load ok=1
+[2026-12-03 18:43:02] layer_pm p128k cold prompt_n=121531 pp=2494.0 wall=48.8s
+[2026-12-03 18:43:05] layer_pm p128k turn1 cache_n=121527 prompt_n=4999 pp=1564.7 gen_n=1 tg=0.00 wall=3.3s
+[2026-12-03 18:43:09] layer_pm p128k turn2 cache_n=126522 prompt_n=5204 pp=1532.6 gen_n=1 tg=0.00 wall=3.5s
+[2026-12-03 18:43:18] layer_pm p128k turn3 cache_n=131722 prompt_n=4939 pp=1509.1 gen_n=256 tg=44.44 wall=9.1s
+[2026-12-03 18:45:40] layer_pm p300k cold prompt_n=186107 pp=1311.0 wall=142.1s
+[2026-12-03 18:45:46] layer_pm p300k turn1 cache_n=307118 prompt_n=4999 pp=876.2 gen_n=18 tg=32.50 wall=6.4s
+[2026-12-03 18:46:00] layer_pm p300k turn2 cache_n=312134 prompt_n=5201 pp=864.4 gen_n=256 tg=32.41 wall=14.0s
+[2026-12-03 18:46:14] layer_pm p300k turn3 cache_n=317590 prompt_n=4936 pp=857.4 gen_n=256 tg=32.17 wall=13.8s
+[2026-12-03 18:53:50] layer_pm p637k cold prompt_n=331089 pp=727.4 wall=455.5s
+[2026-12-03 18:54:12] layer_pm p637k turn1 cache_n=637691 prompt_n=4999 pp=489.4 gen_n=256 tg=21.59 wall=22.3s
+[2026-12-03 18:54:35] layer_pm p637k turn2 cache_n=642945 prompt_n=5202 pp=485.0 gen_n=256 tg=21.48 wall=22.9s
+[2026-12-03 18:54:58] layer_pm p637k turn3 cache_n=648402 prompt_n=4937 pp=483.7 gen_n=256 tg=21.36 wall=22.5s
+[2026-12-03 18:55:02] tensor_pm_so load ok=1
+[2026-12-03 18:55:47] tensor_pm_so p128k cold prompt_n=121531 pp=2708.4 wall=44.9s
+[2026-12-03 18:55:50] tensor_pm_so p128k turn1 cache_n=121527 prompt_n=4999 pp=1642.4 gen_n=1 tg=0.00 wall=3.1s
+[2026-12-03 18:55:53] tensor_pm_so p128k turn2 cache_n=126522 prompt_n=5204 pp=1634.2 gen_n=1 tg=0.00 wall=3.2s
+[2026-12-03 18:55:57] tensor_pm_so p128k turn3 cache_n=131722 prompt_n=4939 pp=1606.7 gen_n=83 tg=63.98 wall=4.4s
+[2026-12-03 18:58:18] tensor_pm_so p300k cold prompt_n=186107 pp=1322.8 wall=140.8s
+[2026-12-03 18:58:24] tensor_pm_so p300k turn1 cache_n=307118 prompt_n=4999 pp=908.3 gen_n=17 tg=49.06 wall=6.0s
+[2026-12-03 18:58:30] tensor_pm_so p300k turn2 cache_n=312133 prompt_n=5201 pp=912.3 gen_n=21 tg=49.36 wall=6.3s
+[2026-12-03 18:58:37] tensor_pm_so p300k turn3 cache_n=317354 prompt_n=4936 pp=897.2 gen_n=35 tg=48.78 wall=6.4s
+[2026-12-03 19:06:34] tensor_pm_so p637k cold prompt_n=331089 pp=695.0 wall=476.7s
+[2026-12-03 19:06:51] tensor_pm_so p637k turn1 cache_n=637691 prompt_n=4999 pp=511.1 gen_n=256 tg=35.54 wall=17.3s
+[2026-12-03 19:07:09] tensor_pm_so p637k turn2 cache_n=642945 prompt_n=5202 pp=508.2 gen_n=256 tg=35.34 wall=17.8s
+[2026-12-03 19:07:26] tensor_pm_so p637k turn3 cache_n=648402 prompt_n=4937 pp=506.4 gen_n=256 tg=35.12 wall=17.3s
+[2026-12-03 19:07:31] tensor_mtp3_pm_so load ok=1
+[2026-12-03 19:08:25] tensor_mtp3_pm_so p128k cold prompt_n=121531 pp=2265.9 wall=53.7s
+[2026-12-03 19:08:28] tensor_mtp3_pm_so p128k turn1 cache_n=121527 prompt_n=4999 pp=1422.2 gen_n=1 tg=0.00 wall=3.6s
+[2026-12-03 19:08:32] tensor_mtp3_pm_so p128k turn2 cache_n=126522 prompt_n=5204 pp=1401.5 gen_n=1 tg=0.00 wall=3.8s
+[2026-12-03 19:08:36] tensor_mtp3_pm_so p128k turn3 cache_n=131722 prompt_n=4939 pp=1378.2 gen_n=83 tg=105.25 wall=4.4s
+[2026-12-03 19:11:13] tensor_mtp3_pm_so p300k cold prompt_n=186107 pp=1187.4 wall=156.9s
+[2026-12-03 19:11:22] tensor_mtp3_pm_so p300k turn1 cache_n=307118 prompt_n=4999 pp=816.4 gen_n=256 tg=106.47 wall=8.7s
+[2026-12-03 19:11:30] tensor_mtp3_pm_so p300k turn2 cache_n=312113 prompt_n=5460 pp=818.7 gen_n=94 tg=89.48 wall=7.9s
+[2026-12-03 19:11:38] tensor_mtp3_pm_so p300k turn3 cache_n=317666 prompt_n=4936 pp=813.2 gen_n=256 tg=120.18 wall=8.3s
+[2026-12-03 19:20:16] tensor_mtp3_pm_so p637k cold prompt_n=331089 pp=640.2 wall=517.5s
+[2026-12-03 19:20:30] tensor_mtp3_pm_so p637k turn1 cache_n=637691 prompt_n=4999 pp=469.7 gen_n=256 tg=78.88 wall=14.2s
+[2026-12-03 19:20:43] tensor_mtp3_pm_so p637k turn2 cache_n=642945 prompt_n=5202 pp=466.9 gen_n=107 tg=68.12 wall=13.0s
+[2026-12-03 19:20:57] tensor_mtp3_pm_so p637k turn3 cache_n=648253 prompt_n=4936 pp=468.6 gen_n=256 tg=83.07 wall=13.9s
+[2026-12-03 19:20:58] INCR AB DONE
+[2026-12-04 09:12:26] === QA v10 incr (bin_v10) pl=400.00 W 400.00 W 
+[2026-12-04 09:12:29] layer_pm load ok=1
+[2026-12-04 09:13:18] layer_pm p128k cold prompt_n=121531 pp=2502.3 wall=48.6s
+[2026-12-04 09:13:21] layer_pm p128k turn1 cache_n=121527 prompt_n=4999 pp=1568.8 gen_n=1 tg=0.00 wall=3.2s
+[2026-12-04 09:13:25] layer_pm p128k turn2 cache_n=126522 prompt_n=5204 pp=1536.6 gen_n=1 tg=0.00 wall=3.5s
+[2026-12-04 09:13:34] layer_pm p128k turn3 cache_n=131722 prompt_n=4939 pp=1513.3 gen_n=256 tg=44.50 wall=9.1s
+[2026-12-04 09:15:56] layer_pm p300k cold prompt_n=186107 pp=1311.1 wall=142.1s
+[2026-12-04 09:16:02] layer_pm p300k turn1 cache_n=307118 prompt_n=4999 pp=876.9 gen_n=18 tg=32.57 wall=6.4s
+[2026-12-04 09:16:16] layer_pm p300k turn2 cache_n=312134 prompt_n=5201 pp=865.1 gen_n=256 tg=32.52 wall=14.0s
+[2026-12-04 09:16:30] layer_pm p300k turn3 cache_n=317590 prompt_n=4936 pp=858.0 gen_n=256 tg=32.29 wall=13.8s
+[2026-12-04 09:24:06] layer_pm p637k cold prompt_n=331089 pp=726.9 wall=455.8s
+[2026-12-04 09:24:28] layer_pm p637k turn1 cache_n=637691 prompt_n=4999 pp=489.6 gen_n=256 tg=21.69 wall=22.3s
+[2026-12-04 09:24:51] layer_pm p637k turn2 cache_n=642945 prompt_n=5202 pp=485.2 gen_n=256 tg=21.57 wall=22.8s
+[2026-12-04 09:25:13] layer_pm p637k turn3 cache_n=648402 prompt_n=4937 pp=484.2 gen_n=256 tg=21.46 wall=22.4s
+[2026-12-04 09:25:17] tensor_mtp3_pm_so load ok=1
+[2026-12-04 09:26:11] tensor_mtp3_pm_so p128k cold prompt_n=121531 pp=2271.5 wall=53.6s
+[2026-12-04 09:26:14] tensor_mtp3_pm_so p128k turn1 cache_n=121527 prompt_n=4999 pp=1432.2 gen_n=1 tg=0.00 wall=3.6s
+[2026-12-04 09:26:18] tensor_mtp3_pm_so p128k turn2 cache_n=126522 prompt_n=5204 pp=1412.9 gen_n=1 tg=0.00 wall=3.8s
+[2026-12-04 09:26:22] tensor_mtp3_pm_so p128k turn3 cache_n=131722 prompt_n=4939 pp=1394.6 gen_n=83 tg=114.80 wall=4.3s
+[2026-12-04 09:28:59] tensor_mtp3_pm_so p300k cold prompt_n=186107 pp=1190.2 wall=156.5s
+[2026-12-04 09:29:05] tensor_mtp3_pm_so p300k turn1 cache_n=307118 prompt_n=4999 pp=821.2 gen_n=17 tg=110.55 wall=6.4s
+[2026-12-04 09:29:14] tensor_mtp3_pm_so p300k turn2 cache_n=312133 prompt_n=5201 pp=820.7 gen_n=256 tg=112.55 wall=8.8s
+[2026-12-04 09:29:23] tensor_mtp3_pm_so p300k turn3 cache_n=317330 prompt_n=5195 pp=807.7 gen_n=256 tg=122.99 wall=8.7s
+[2026-12-04 09:38:00] tensor_mtp3_pm_so p637k cold prompt_n=331089 pp=640.2 wall=517.5s
+[2026-12-04 09:38:15] tensor_mtp3_pm_so p637k turn1 cache_n=637691 prompt_n=4999 pp=471.3 gen_n=256 tg=77.67 wall=14.2s
+[2026-12-04 09:38:29] tensor_mtp3_pm_so p637k turn2 cache_n=642945 prompt_n=5202 pp=469.2 gen_n=256 tg=80.03 wall=14.6s
+[2026-12-04 09:38:42] tensor_mtp3_pm_so p637k turn3 cache_n=648402 prompt_n=4937 pp=470.3 gen_n=142 tg=67.88 wall=12.9s
+[2026-12-04 09:38:46] tensor_mtp3_v10 load ok=1
+[2026-12-04 09:39:31] tensor_mtp3_v10 p128k cold prompt_n=121531 pp=2721.1 wall=44.7s
+[2026-12-04 09:39:34] tensor_mtp3_v10 p128k turn1 cache_n=121527 prompt_n=4999 pp=1636.8 gen_n=1 tg=0.00 wall=3.1s
+[2026-12-04 09:39:37] tensor_mtp3_v10 p128k turn2 cache_n=126522 prompt_n=5204 pp=1646.3 gen_n=1 tg=0.00 wall=3.2s
+[2026-12-04 09:39:42] tensor_mtp3_v10 p128k turn3 cache_n=131722 prompt_n=4939 pp=1615.2 gen_n=256 tg=116.68 wall=5.3s
+[2026-12-04 09:41:48] tensor_mtp3_v10 p300k cold prompt_n=186107 pp=1485.8 wall=125.4s
+[2026-12-04 09:41:55] tensor_mtp3_v10 p300k turn1 cache_n=307118 prompt_n=4999 pp=1018.6 gen_n=256 tg=106.86 wall=7.4s
+[2026-12-04 09:42:01] tensor_mtp3_v10 p300k turn2 cache_n=312372 prompt_n=5202 pp=1033.3 gen_n=83 tg=106.48 wall=6.0s
+[2026-12-04 09:42:08] tensor_mtp3_v10 p300k turn3 cache_n=317656 prompt_n=4936 pp=1013.4 gen_n=256 tg=122.44 wall=7.1s
+[2026-12-04 09:48:50] tensor_mtp3_v10 p637k cold prompt_n=331089 pp=824.8 wall=401.7s
+[2026-12-04 09:49:02] tensor_mtp3_v10 p637k turn1 cache_n=637691 prompt_n=4999 pp=597.0 gen_n=256 tg=79.25 wall=11.9s
+[2026-12-04 09:49:14] tensor_mtp3_v10 p637k turn2 cache_n=642945 prompt_n=5202 pp=602.7 gen_n=256 tg=72.77 wall=12.4s
+[2026-12-04 09:49:26] tensor_mtp3_v10 p637k turn3 cache_n=648402 prompt_n=4937 pp=595.6 gen_n=182 tg=71.32 wall=11.1s
+[2026-12-04 09:49:27] INCR AB DONE
+[2026-12-04 13:26:29] tensor_mtp3_v10_prio load ok=1
+[2026-12-04 13:27:16] tensor_mtp3_v10_prio p128k cold prompt_n=121531 pp=2543.1 wall=47.9s
+[2026-12-04 13:27:20] tensor_mtp3_v10_prio p128k turn1 cache_n=121527 prompt_n=4999 pp=1612.2 gen_n=1 tg=0.00 wall=3.2s md5=d41d8cd9
+[2026-12-04 13:27:23] tensor_mtp3_v10_prio p128k turn2 cache_n=126522 prompt_n=5204 pp=1602.1 gen_n=1 tg=0.00 wall=3.3s md5=d41d8cd9
+[2026-12-04 13:27:28] tensor_mtp3_v10_prio p128k turn3 cache_n=131722 prompt_n=4939 pp=1588.2 gen_n=256 tg=115.63 wall=5.4s md5=15ae1e34
+[2026-12-04 13:29:38] tensor_mtp3_v10_prio p300k cold prompt_n=186107 pp=1430.7 wall=130.2s
+[2026-12-04 13:29:46] tensor_mtp3_v10_prio p300k turn1 cache_n=307118 prompt_n=4999 pp=1006.9 gen_n=256 tg=106.64 wall=7.5s md5=02416790
+[2026-12-04 13:29:52] tensor_mtp3_v10_prio p300k turn2 cache_n=312372 prompt_n=5202 pp=1012.8 gen_n=83 tg=106.34 wall=6.1s md5=53294679
+[2026-12-04 13:29:59] tensor_mtp3_v10_prio p300k turn3 cache_n=317656 prompt_n=4936 pp=998.4 gen_n=256 tg=122.29 wall=7.2s md5=47b7cbeb
+[2026-12-04 13:30:03] tensor_mtp3_v10 load ok=1
+[2026-12-04 13:30:48] tensor_mtp3_v10 p128k cold prompt_n=121531 pp=2717.3 wall=44.8s
+[2026-12-04 13:30:51] tensor_mtp3_v10 p128k turn1 cache_n=121527 prompt_n=4999 pp=1638.6 gen_n=1 tg=0.00 wall=3.1s md5=d41d8cd9
+[2026-12-04 13:30:54] tensor_mtp3_v10 p128k turn2 cache_n=126522 prompt_n=5204 pp=1644.4 gen_n=1 tg=0.00 wall=3.2s md5=d41d8cd9
+[2026-12-04 13:31:00] tensor_mtp3_v10 p128k turn3 cache_n=131722 prompt_n=4939 pp=1614.7 gen_n=256 tg=116.01 wall=5.3s md5=15ae1e34
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 9, in req
+  File "python3", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 489, in open
+    response = self._open(req, data)
+  File "python3", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "python3", line 466, in _call_chain
+    result = func(*args)
+  File "python3", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "python3", line 1323, in do_open
+    r = h.getresponse()
+  File "python3", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "python3", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "python3", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+[2026-12-04 13:36:21] tensor_mtp3_v10 load ok=1
+[2026-12-04 13:37:06] tensor_mtp3_v10 p128k cold prompt_n=121531 pp=2725.8 wall=44.6s
+[2026-12-04 13:37:09] tensor_mtp3_v10 p128k turn1 cache_n=121527 prompt_n=4999 pp=1643.5 gen_n=1 tg=0.00 wall=3.1s md5=d41d8cd9
+[2026-12-04 13:37:12] tensor_mtp3_v10 p128k turn2 cache_n=126522 prompt_n=5204 pp=1643.9 gen_n=1 tg=0.00 wall=3.2s md5=d41d8cd9
+[2026-12-04 13:37:18] tensor_mtp3_v10 p128k turn3 cache_n=131722 prompt_n=4939 pp=1617.2 gen_n=256 tg=116.03 wall=5.3s md5=15ae1e34
+[2026-12-04 13:39:23] tensor_mtp3_v10 p300k cold prompt_n=186107 pp=1485.5 wall=125.4s
+[2026-12-04 13:39:30] tensor_mtp3_v10 p300k turn1 cache_n=307118 prompt_n=4999 pp=1017.4 gen_n=256 tg=106.50 wall=7.5s md5=02416790
+[2026-12-04 13:39:36] tensor_mtp3_v10 p300k turn2 cache_n=312372 prompt_n=5202 pp=1033.0 gen_n=83 tg=105.84 wall=6.0s md5=53294679
+[2026-12-04 13:39:44] tensor_mtp3_v10 p300k turn3 cache_n=317656 prompt_n=4936 pp=1010.8 gen_n=256 tg=121.93 wall=7.1s md5=47b7cbeb
+[2026-12-04 13:39:48] tensor_mtp3_v10_strict load ok=1
+[2026-12-04 13:40:32] tensor_mtp3_v10_strict p128k cold prompt_n=121531 pp=2719.2 wall=44.8s
+[2026-12-04 13:40:35] tensor_mtp3_v10_strict p128k turn1 cache_n=121527 prompt_n=4999 pp=1637.9 gen_n=1 tg=0.00 wall=3.1s md5=d41d8cd9
+[2026-12-04 13:40:39] tensor_mtp3_v10_strict p128k turn2 cache_n=126522 prompt_n=5204 pp=1640.8 gen_n=1 tg=0.00 wall=3.2s md5=d41d8cd9
+[2026-12-04 13:40:44] tensor_mtp3_v10_strict p128k turn3 cache_n=131722 prompt_n=4939 pp=1614.5 gen_n=256 tg=116.13 wall=5.3s md5=15ae1e34
+[2026-12-04 13:42:50] tensor_mtp3_v10_strict p300k cold prompt_n=186107 pp=1484.7 wall=125.5s
+[2026-12-04 13:42:57] tensor_mtp3_v10_strict p300k turn1 cache_n=307118 prompt_n=4999 pp=1015.4 gen_n=256 tg=104.93 wall=7.5s md5=02416790
+[2026-12-04 13:43:03] tensor_mtp3_v10_strict p300k turn2 cache_n=312372 prompt_n=5202 pp=1029.3 gen_n=83 tg=104.49 wall=6.0s md5=53294679
+[2026-12-04 13:43:10] tensor_mtp3_v10_strict p300k turn3 cache_n=317656 prompt_n=4936 pp=1009.7 gen_n=256 tg=120.02 wall=7.2s md5=47b7cbeb
+[2026-12-04 13:43:14] tensor_mtp3_v10_getn load ok=1
+[2026-12-04 13:43:59] tensor_mtp3_v10_getn p128k cold prompt_n=121531 pp=2721.5 wall=44.7s
+[2026-12-04 13:44:02] tensor_mtp3_v10_getn p128k turn1 cache_n=121527 prompt_n=4999 pp=1682.9 gen_n=1 tg=0.00 wall=3.0s md5=d41d8cd9
+[2026-12-04 13:44:05] tensor_mtp3_v10_getn p128k turn2 cache_n=126522 prompt_n=5204 pp=1686.6 gen_n=1 tg=0.00 wall=3.1s md5=d41d8cd9
+[2026-12-04 13:44:10] tensor_mtp3_v10_getn p128k turn3 cache_n=131722 prompt_n=4939 pp=1661.7 gen_n=256 tg=115.84 wall=5.2s md5=15ae1e34
+[2026-12-04 13:46:16] tensor_mtp3_v10_getn p300k cold prompt_n=186107 pp=1485.8 wall=125.4s
+[2026-12-04 13:46:23] tensor_mtp3_v10_getn p300k turn1 cache_n=307118 prompt_n=4999 pp=1034.1 gen_n=256 tg=106.81 wall=7.4s md5=02416790
+[2026-12-04 13:46:29] tensor_mtp3_v10_getn p300k turn2 cache_n=312372 prompt_n=5202 pp=1046.6 gen_n=83 tg=106.05 wall=5.9s md5=53294679
+[2026-12-04 13:46:36] tensor_mtp3_v10_getn p300k turn3 cache_n=317656 prompt_n=4936 pp=1026.8 gen_n=256 tg=121.00 wall=7.1s md5=47b7cbeb
+[2026-12-04 13:46:37] INCR AB DONE
+[2026-12-04 15:02:27] tensor_v12_nomtp load ok=1
+[2026-12-04 15:03:08] tensor_v12_nomtp p128k cold prompt_n=121531 pp=3006.8 wall=40.5s
+[2026-12-04 15:03:10] tensor_v12_nomtp p128k turn1 cache_n=121527 prompt_n=4999 pp=1872.4 gen_n=1 tg=0.00 wall=2.7s md5=d41d8cd9
+[2026-12-04 15:03:13] tensor_v12_nomtp p128k turn2 cache_n=126522 prompt_n=5204 pp=1873.6 gen_n=1 tg=0.00 wall=2.8s md5=d41d8cd9
+[2026-12-04 15:03:20] tensor_v12_nomtp p128k turn3 cache_n=131722 prompt_n=4939 pp=1841.5 gen_n=256 tg=68.18 wall=6.5s md5=9f88a2e1
+[2026-12-04 15:05:16] tensor_v12_nomtp p300k cold prompt_n=186107 pp=1604.8 wall=116.1s
+[2026-12-04 15:05:25] tensor_v12_nomtp p300k turn1 cache_n=307118 prompt_n=4999 pp=1122.5 gen_n=256 tg=52.28 wall=9.5s md5=c4b2c515
+[2026-12-04 15:05:32] tensor_v12_nomtp p300k turn2 cache_n=312372 prompt_n=5202 pp=1115.0 gen_n=106 tg=51.94 wall=6.8s md5=f18b1660
+[2026-12-04 15:05:42] tensor_v12_nomtp p300k turn3 cache_n=317679 prompt_n=4936 pp=1108.9 gen_n=256 tg=51.33 wall=9.6s md5=47b7cbeb
+[2026-12-04 15:05:43] INCR AB DONE
+[2026-12-04 15:14:03] tensor_mtp3_v12_w512 load ok=1
+[2026-12-04 15:14:46] tensor_mtp3_v12_w512 p128k cold prompt_n=121531 pp=2861.0 wall=42.5s
+[2026-12-04 15:14:49] tensor_mtp3_v12_w512 p128k turn1 cache_n=121527 prompt_n=4999 pp=1776.1 gen_n=1 tg=0.00 wall=2.9s md5=d41d8cd9
+[2026-12-04 15:14:52] tensor_mtp3_v12_w512 p128k turn2 cache_n=126522 prompt_n=5204 pp=1778.5 gen_n=1 tg=0.00 wall=3.0s md5=d41d8cd9
+[2026-12-04 15:14:57] tensor_mtp3_v12_w512 p128k turn3 cache_n=131722 prompt_n=4939 pp=1746.0 gen_n=256 tg=125.08 wall=4.9s md5=15ae1e34
+[2026-12-04 15:16:55] tensor_mtp3_v12_w512 p300k cold prompt_n=186107 pp=1571.4 wall=118.6s
+[2026-12-04 15:17:03] tensor_mtp3_v12_w512 p300k turn1 cache_n=307118 prompt_n=4999 pp=1088.7 gen_n=256 tg=95.45 wall=7.4s md5=02416790
+[2026-12-04 15:17:08] tensor_mtp3_v12_w512 p300k turn2 cache_n=312372 prompt_n=5202 pp=1103.2 gen_n=83 tg=122.36 wall=5.5s md5=53294679
+[2026-12-04 15:17:15] tensor_mtp3_v12_w512 p300k turn3 cache_n=317656 prompt_n=4936 pp=1078.8 gen_n=256 tg=144.33 wall=6.5s md5=47b7cbeb
+[2026-12-04 15:17:16] INCR AB DONE

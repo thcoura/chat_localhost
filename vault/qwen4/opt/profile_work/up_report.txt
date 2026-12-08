@@ -1,0 +1,184 @@
+
+## UPSTREAM prefill 4.731-96.318 s = 91.587 s
+|GPU|kernel busy s|%|
+|0|55.102|60.2|
+|1|36.791|40.2|
+|state|s|%|
+|both busy|14.671|16.0|
+|only GPU0|40.431|44.1|
+|only GPU1|22.120|24.2|
+|none|14.365|15.7|
+GPU0 kernel sum 55.358 s, 2597219 kernels
+|category|s|%|count|
+|MMQ MoE expert IQ3_S (x=8)|14.825|26.8|57552|
+|MMQ MoE expert Q4_K (x=8)|6.314|11.4|28776|
+|MMQ dense/shared Q8_0 (x=128)|6.050|10.9|294774|
+|FlashAttention|4.369|7.9|14388|
+|lightning indexer|4.235|7.7|7194|
+|KV q4_0->F16 dequant (FA prep)|3.529|6.4|14388|
+|MMQ stream-k fixup Q8_0|2.162|3.9|294954|
+|FA sparse-index build|1.970|3.6|6426|
+|top-k|1.900|3.4|78756|
+|GDN (gated delta net)|1.465|2.6|43164|
+GPU0 idle 36.485 s
+|gap class|count|s|% idle|
+|<5us|2148796|1.329|3.6|
+|5-20us|3623|0.019|0.1|
+|20-100us|7|0.000|0.0|
+|0.1-1ms|8|0.004|0.0|
+|1-5ms|8|0.020|0.1|
+|5-20ms|670|10.349|28.4|
+|>20ms|535|24.763|67.9|
+|host state during GPU0 idle|s|%|
+|StreamSync(GPU1 stream)|14.557|39.9|
+|CPU code (no CUDA API)|10.240|28.1|
+|kernel/graph launch|7.372|20.2|
+|EventSync|2.752|7.5|
+|StreamSync(GPU0 stream)|1.038|2.8|
+|cudaMemcpy*|0.366|1.0|
+|other CUDA API|0.154|0.4|
+|alloc/free/register|0.004|0.0|
+other GPU busy during idle: 60.6%
+GPU1 kernel sum 37.241 s, 1770057 kernels
+|category|s|%|count|
+|MMQ MoE expert IQ4_XS (x=8)|6.459|17.3|19184|
+|MMQ MoE expert Q4_K (x=8)|4.869|13.1|21582|
+|MMQ dense/shared Q8_0 (x=128)|4.035|10.8|196516|
+|FlashAttention|3.742|10.0|11990|
+|lightning indexer|3.508|9.4|5995|
+|KV q4_0->F16 dequant (FA prep)|2.903|7.8|11990|
+|FA sparse-index build|1.661|4.5|5355|
+|top-k|1.613|4.3|65630|
+|MMQ stream-k fixup Q8_0|1.433|3.8|196636|
+|GDN (gated delta net)|0.999|2.7|28776|
+GPU1 idle 54.797 s
+|gap class|count|s|% idle|
+|<5us|1251966|0.314|0.6|
+|5-20us|201|0.002|0.0|
+|20-100us|15|0.001|0.0|
+|0.1-1ms|56|0.041|0.1|
+|1-5ms|597|1.774|3.2|
+|5-20ms|562|3.980|7.3|
+|>20ms|1199|48.684|88.8|
+|host state during GPU1 idle|s|%|
+|StreamSync(GPU1 stream)|35.893|65.5|
+|kernel/graph launch|14.753|26.9|
+|CPU code (no CUDA API)|3.615|6.6|
+|cudaMemcpy*|0.262|0.5|
+|StreamSync(GPU0 stream)|0.132|0.2|
+|other CUDA API|0.118|0.2|
+|EventSync|0.024|0.0|
+other GPU busy during idle: 73.8%
+copy kind 1 dev 1: n 36121, 71715.8 MB, 7.611 s
+copy kind 2 dev 0: n 2398, 20110.5 MB, 0.077 s
+copy kind 2 dev 1: n 150, 4.9 MB, 0.001 s
+copy kind 8 dev 0: n 116382, 4914.3 MB, 0.072 s
+copy kind 8 dev 1: n 77994, 3082.4 MB, 0.050 s
+copy kind 10 dev 0: n 20366, 29564.8 MB, 1.049 s
+host API totals:
+  EventSync 2.752 s (3.0%)
+  StreamSync(GPU0 stream) 1.038 s (1.1%)
+  StreamSync(GPU1 stream) 39.604 s (43.2%)
+  cudaMemcpy* 0.738 s (0.8%)
+  kernel/graph launch 34.357 s (37.5%)
+  other CUDA API 0.274 s (0.3%)
+
+## UPSTREAM decode 96.648-98.559 s = 1.911 s
+|GPU|kernel busy s|%|
+|0|0.712|37.3|
+|1|0.862|45.1|
+|state|s|%|
+|both busy|0.000|0.0|
+|only GPU0|0.712|37.3|
+|only GPU1|0.862|45.1|
+|none|0.337|17.7|
+GPU0 kernel sum 0.740 s, 97341 kernels
+|category|s|%|count|
+|KV q4_0->F16 dequant (FA prep)|0.325|43.9|660|
+|MMVQ dense Q8_0|0.098|13.2|13530|
+|FA sparse-index build|0.053|7.1|330|
+|get_rows|0.040|5.4|4760|
+|MMVQ MoE expert IQ3_S|0.037|4.9|1320|
+|FlashAttention|0.023|3.2|672|
+|lightning indexer|0.022|3.0|336|
+|elementwise|0.022|2.9|25727|
+|MMVQ MoE expert Q4_K|0.019|2.6|1320|
+|MMV/MMF float|0.019|2.6|2193|
+GPU0 idle 1.199 s
+|gap class|count|s|% idle|
+|<5us|48751|0.023|1.9|
+|5-20us|18|0.000|0.0|
+|20-100us|2|0.000|0.0|
+|0.1-1ms|6|0.003|0.3|
+|1-5ms|0|0.000|0.0|
+|5-20ms|13|0.252|21.1|
+|>20ms|43|0.920|76.7|
+|host state during GPU0 idle|s|%|
+|StreamSync(GPU1 stream)|0.903|75.3|
+|CPU code (no CUDA API)|0.211|17.6|
+|kernel/graph launch|0.023|1.9|
+|cudaMemcpy*|0.022|1.8|
+|graph mgmt|0.011|0.9|
+|EventSync|0.011|0.9|
+|alloc/free/register|0.009|0.8|
+|StreamSync(GPU0 stream)|0.008|0.7|
+|other CUDA API|0.002|0.2|
+other GPU busy during idle: 71.9%
+GPU1 kernel sum 1.281 s, 86347 kernels
+|category|s|%|count|
+|FlashAttention|0.391|30.5|884|
+|KV q4_0->F16 dequant (FA prep)|0.259|20.3|550|
+|Hadamard (fwht)|0.187|14.6|1768|
+|MMVQ dense Q6_K|0.069|5.4|164|
+|MMVQ dense Q8_0|0.069|5.4|9079|
+|get_rows|0.050|3.9|4007|
+|FA sparse-index build|0.045|3.5|275|
+|MMQ few Q6_K|0.023|1.8|53|
+|lightning indexer|0.022|1.7|442|
+|elementwise|0.021|1.6|21702|
+GPU1 idle 1.049 s
+|gap class|count|s|% idle|
+|<5us|34513|0.007|0.7|
+|5-20us|45|0.000|0.0|
+|20-100us|3|0.000|0.0|
+|0.1-1ms|159|0.099|9.4|
+|1-5ms|61|0.097|9.2|
+|5-20ms|54|0.766|73.0|
+|>20ms|2|0.080|7.6|
+|host state during GPU1 idle|s|%|
+|StreamSync(GPU1 stream)|0.819|78.0|
+|CPU code (no CUDA API)|0.150|14.3|
+|kernel/graph launch|0.032|3.0|
+|cudaMemcpy*|0.017|1.6|
+|graph mgmt|0.013|1.2|
+|alloc/free/register|0.009|0.9|
+|StreamSync(GPU0 stream)|0.008|0.7|
+|other CUDA API|0.002|0.2|
+other GPU busy during idle: 67.8%
+copy kind 1 dev 1: n 4059, 545.5 MB, 0.080 s
+copy kind 2 dev 0: n 203, 59.8 MB, 0.002 s
+copy kind 2 dev 1: n 707, 251.5 MB, 0.035 s
+copy kind 8 dev 0: n 1472, 253.5 MB, 0.001 s
+copy kind 8 dev 1: n 1290, 156.0 MB, 0.001 s
+copy kind 10 dev 0: n 935, 121.6 MB, 0.006 s
+host API totals:
+  EventSync 0.011 s (0.6%)
+  StreamSync(GPU1 stream) 1.576 s (82.4%)
+  cudaMemcpy* 0.023 s (1.2%)
+  graph mgmt 0.018 s (0.9%)
+  kernel/graph launch 0.046 s (2.4%)
+dev 0 segments 1207
+dev 1 segments 2050
+
+upstream per-ubatch (steady n=1056, boundary n=150)
+|metric ms|median|mean|
+|cycle|64.67|64.78|
+|GPU0 busy|45.75|45.65|
+|handoff GPU0 end->GPU1 start|5.67|6.27|
+|GPU1 busy|26.41|26.41|
+|GPU0 idle|17.97|18.01|
+|GPU1 start->next GPU0 start|12.29|11.74|
+boundary ubatch GPU0 idle median 105.20 ms
+ubatch 0-100: cycle 44.96 GPU0 32.22 GPU1 17.66
+ubatch 500-600: cycle 63.63 GPU0 45.21 GPU1 26.05
+ubatch 1100-1200: cycle 80.88 GPU0 55.62 GPU1 32.82

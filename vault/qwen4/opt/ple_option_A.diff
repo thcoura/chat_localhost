@@ -1,0 +1,334 @@
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 11c5656..5e1b95e 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -596,17 +596,23 @@ llama_context::llama_context(
+ 
+         // TODO: move these checks to ggml_backend_sched
+         // enabling pipeline parallelism in the scheduler increases memory usage, so it is only done when necessary
++        // LLAMA_PP=0: no pipeline parallelism (it is automatic otherwise, and llama_model::has_tensor_overrides() no
++        // longer counts overrides that move nothing, such as -ot per_layer_token_embd=CPU)
++        // LLAMA_PP=1 (or LLAMA_PP_ALLOW_OVERRIDES=1): keep it with tensor overrides; their CPU splits run synchronously
++        const int pp_env = []{
++            if (const char * e = getenv("LLAMA_PP")) {
++                return atoi(e) != 0 ? 1 : 0;
++            }
++            const char * e = getenv("LLAMA_PP_ALLOW_OVERRIDES");
++            return e != nullptr && atoi(e) != 0 ? 1 : -1;
++        }();
+         bool pipeline_parallel =
++            pp_env != 0 &&
+             model.n_devices() > 1 &&
+             model.n_gpu_layers() > model.hparams.n_layer_all &&
+             model.split_mode() == LLAMA_SPLIT_MODE_LAYER &&
+             cparams.offload_kqv &&
+-            (!model.has_tensor_overrides() || []{
+-                // LLAMA_PP_ALLOW_OVERRIDES=1: keep pipeline parallelism with tensor overrides (e.g. the qwen4exp PLE n-gram
+-                // embedding on the CPU, a lookup at the start of the graph); the CPU split runs synchronously as before
+-                const char * e = getenv("LLAMA_PP_ALLOW_OVERRIDES");
+-                return e != nullptr && atoi(e) != 0;
+-            }()) &&
++            (!model.has_tensor_overrides() || pp_env == 1) &&
+             cparams.moe_cache_size == 0; // not supported by the MoE cache
+ 
+         // pipeline parallelism requires support for async compute and events in all devices
+@@ -3390,6 +3396,17 @@ llm_graph_cb llama_context::graph_get_cb() const {
+             ggml_set_name(cur, name);
+         }
+ 
++        // the device GET_ROWS of the qwen4exp PLE host gather (LLAMA_PLE_HOST_GATHER): its sources are host inputs, so the
++        // scheduler could put it on the CPU next to the token embeddings; run it on the device of the PLE layer instead
++        if (il >= 0 && strcmp(name, "ple_embd_dev") == 0) {
++            const auto & dev_layer = model.dev_layer(il);
++            for (ggml_backend_t backend : backend_ptrs) {
++                if (ggml_backend_get_device(backend) == dev_layer && ggml_backend_supports_op(backend, cur)) {
++                    ggml_backend_sched_set_tensor_backend(sched.get(), cur, backend);
++                }
++            }
++        }
++
+         // - norm may be automatically assigned to the backend of the previous layer, increasing data transfer between backends
+         // - force the last op of the layer on the specified backend to avoid running it on the backend of the next layer due to scheduling
+         // FIXME: fix in ggml_backend_sched
+diff --git a/src/llama-model-loader.cpp b/src/llama-model-loader.cpp
+index ca75d58..0d32018 100644
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -1404,6 +1404,10 @@ struct ggml_tensor * llama_model_loader::create_tensor(
+                         buft = overrides->buft;
+                     }
+ 
++                    if (info.layer != LLM_TENSOR_LAYER_INPUT) {
++                        n_overrides_applied++;
++                    }
++
+                     LLAMA_LOG_DEBUG("tensor %s (%zu MiB %s) buffer type overridden to %s\n",
+                             tensor_name.c_str(),
+                             ggml_nbytes(t_meta) / 1024 / 1024, ggml_type_name(t_meta->type),
+diff --git a/src/llama-model-loader.h b/src/llama-model-loader.h
+index e2db739..7ffd5a3 100644
+--- a/src/llama-model-loader.h
++++ b/src/llama-model-loader.h
+@@ -168,6 +168,10 @@ struct llama_model_loader {
+ 
+     // track tensors that had to be moved for debugging:
+     size_t n_tensors_moved = 0;
++
++    // tensors whose buffer type a --override-tensor pattern changed, not counting the input layer (its default is the
++    // CPU already) nor the TENSOR_READ_LAZY tensors (always in the CPU lazy buffer, decided before the overrides)
++    size_t n_overrides_applied = 0;
+     std::string first_tensor_moved_name;
+     std::string first_tensor_moved_type_name;
+     ggml_backend_buffer_type_t first_moved_from_buft = nullptr;
+diff --git a/src/llama-model.cpp b/src/llama-model.cpp
+index 4de6e71..a44f023 100644
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1988,6 +1988,13 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
+ 
+     ml.done_getting_tensors();
+ 
++    // only the overrides that moved a tensor count, e.g. -ot per_layer_token_embd=CPU is a no-op (input layer, lazy read)
++    // and must not turn off pipeline parallelism and the split-overlap lanes
++    if (pimpl->has_tensor_overrides && ml.n_overrides_applied == 0) {
++        LLAMA_LOG_INFO("%s: the tensor overrides did not move any tensor\n", __func__);
++        pimpl->has_tensor_overrides = false;
++    }
++
+     if (per_layer_tok_embd && ml.lazy.has(per_layer_tok_embd)) {
+         LLAMA_LOG_INFO("%s: enabling prefetch for '%s'\n", __func__, per_layer_tok_embd->name);
+ 
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index e88a12e..2763e25 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -5,6 +5,16 @@
+ 
+ #include <algorithm>
+ #include <cinttypes>
++#include <cstdlib>
++#include <cstring>
++#include <mutex>
++
++#if !defined(_WIN32)
++#include <unistd.h>
++#endif
++
++// LLAMA_PLE_HOST_GATHER, see llm_graph_input_qwen4exp_ple
++static bool qwen4exp_ple_host_gather(const llama_model & model);
+ 
+ // bad metadata must be catchable: GGML_ASSERT aborts the whole process
+ static void qwen4exp_require_nonzero(const llama_model_loader & ml, llm_kv kid, uint32_t value) {
+@@ -478,8 +488,11 @@ llama_model_qwen4exp::graph::graph(const llm_graph_params & params) :
+     ggml_tensor * ple_emb = nullptr;
+     if (hparams.ple_n_heads > 0) {
+         ple_emb = build_inp_ple(mctx_hyb);
+-        // make sure ple_emb and build_inp_embd are in the same graph split
+-        ggml_build_forward_expand(gf, ple_emb);
++        // the CPU gather: make sure ple_emb and build_inp_embd are in the same graph split
++        // the host gather: leave the device GET_ROWS where build_ple() uses it, between the nodes of the PLE layer
++        if (!qwen4exp_ple_host_gather(model)) {
++            ggml_build_forward_expand(gf, ple_emb);
++        }
+     }
+ 
+     ggml_tensor * inpL = build_inp_embd(model.tok_embd);
+@@ -1283,6 +1296,81 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
+ // PLE n-gram hash embedding: each token gathers ple_n_heads rows of a shared table.
+ //   mixed_n = (t[p]*m[0]) ^ ... ^ (t[p-n+1]*m[n-1]);  row = mixed_n % vocab[h] + offset[h]
+ // The hash runs host-side because ggml has no int64 and no xor. EOS resets the window.
++//
++// LLAMA_PLE_HOST_GATHER=1 (2026-12-04, design in qwen4/opt/ple_design.md): set_input() copies the raw rows (still in the
++// table type, IQ4_NL: 1152 bytes per token instead of 8192 as F32) into an input tensor [ple_head_dim*n_heads, n_tokens],
++// one row per token, and a GET_ROWS with the identity ids dequantizes it on the device of the PLE layer. The table stays in
++// host memory, the graph has no CPU node for the PLE, and the upload is an ordinary host input (async when the scheduler
++// allows it). IQ4_NL blocks are independent 32-value blocks, so 16 rows of 128 values are one row of 2048 values, which
++// also meets the ne[0] % QK_K requirement of the CUDA IQ4_NL GET_ROWS. Same values as the CPU GET_ROWS (d * kvalue is
++// exact in F32 on both).
++//
++// LLAMA_PLE_PREFETCH_ONCE=1: madvise(WILLNEED) each page of the lazily mapped table once per process instead of every
++// row of every ubatch (0.7-0.9 ms of syscalls per 256-token ubatch on a warm page cache, nsys 121K prefill). An evicted
++// page then faults in synchronously on its next use, as without the prefetch.
++
++static bool qwen4exp_env_flag(const char * name) {
++    const char * e = getenv(name);
++    return e != nullptr && atoi(e) != 0;
++}
++
++static bool qwen4exp_ple_host_gather(const llama_model & model) {
++    static const bool env = qwen4exp_env_flag("LLAMA_PLE_HOST_GATHER");
++    const ggml_tensor * t = model.per_layer_tok_embd;
++    if (!env || t == nullptr || t->buffer == nullptr || t->data == nullptr || !ggml_backend_buffer_is_host(t->buffer)) {
++        return false;
++    }
++    const int64_t n_embd_ple = (int64_t) model.hparams.ple_head_dim * model.hparams.ple_n_heads;
++    // the rows of one token must concatenate into one row of the same type
++    return ggml_is_contiguous(t) && t->ne[0] % ggml_blck_size(t->type) == 0 &&
++        ggml_row_size(t->type, t->ne[0]) * model.hparams.ple_n_heads == ggml_row_size(t->type, n_embd_ple);
++}
++
++// llama_prefetch_rows() restricted to the pages not advised before (see LLAMA_PLE_PREFETCH_ONCE above)
++static void qwen4exp_prefetch_rows(const ggml_tensor * t, const int32_t * rows, size_t n_rows) {
++    static const bool once = qwen4exp_env_flag("LLAMA_PLE_PREFETCH_ONCE");
++    if (!once) {
++        llama_prefetch_rows(t, rows, n_rows);
++        return;
++    }
++#if defined(_WIN32)
++    llama_prefetch_rows(t, rows, n_rows);
++#else
++    static std::mutex mtx;
++    static const ggml_tensor * owner = nullptr;
++    static std::vector<uint64_t> seen; // one bit per page of the table
++    static const size_t page = (size_t) sysconf(_SC_PAGESIZE);
++
++    const size_t row_bytes = ggml_row_size(t->type, t->ne[0]);
++    const uintptr_t base   = (uintptr_t) t->data / page * page;
++
++    std::vector<int32_t> todo;
++    {
++        std::lock_guard<std::mutex> lock(mtx);
++        if (owner != t) {
++            owner = t;
++            seen.assign((ggml_nbytes(t) + ((uintptr_t) t->data - base)) / page / 64 + 2, 0);
++        }
++        for (size_t i = 0; i < n_rows; ++i) {
++            const uintptr_t a  = (uintptr_t) t->data + (size_t) rows[i] * t->nb[1];
++            const size_t    p0 = (a - base) / page;
++            const size_t    p1 = (a + row_bytes - 1 - base) / page;
++            bool fresh = false;
++            for (size_t p = p0; p <= p1; ++p) {
++                const uint64_t bit = 1ull << (p % 64);
++                fresh |= (seen[p / 64] & bit) == 0;
++                seen[p / 64] |= bit;
++            }
++            if (fresh) {
++                todo.push_back(rows[i]);
++            }
++        }
++    }
++    if (!todo.empty()) {
++        llama_prefetch_rows(t, todo.data(), todo.size());
++    }
++#endif
++}
+ 
+ class llm_graph_input_qwen4exp_ple : public llm_graph_input_i {
+ public:
+@@ -1294,10 +1382,16 @@ public:
+ 
+     bool can_reuse(const llm_graph_params & params) override {
+         mctx = static_cast<const llama_memory_hybrid_idx_context *>(params.mctx)->get_attn();
++        if (raw) {
++            return raw->ne[1] == (int64_t) params.ubatch.n_tokens && qwen4exp_ple_host_gather(model);
++        }
+         return rows->ne[0] == (int64_t) model.hparams.ple_n_heads * params.ubatch.n_tokens;
+     }
+ 
+-    ggml_tensor * rows = nullptr;   // I32 [ple_n_heads * n_tokens]
++    ggml_tensor * rows = nullptr;   // I32 [ple_n_heads * n_tokens]; the host gather: I32 [n_tokens], the identity
++
++    // the host gather: the raw rows of the table, one row of ple_head_dim*ple_n_heads values per token
++    ggml_tensor * raw = nullptr;
+ 
+     const llama_model & model;
+ 
+@@ -1306,6 +1400,7 @@ public:
+ 
+     // scratch, reused across set_input() calls
+     std::vector<llama_token> prev;
++    std::vector<uint8_t>     staging; // the host gather, when raw is not in a host buffer
+ };
+ 
+ void llm_graph_input_qwen4exp_ple::set_input(const llama_ubatch * ubatch) {
+@@ -1369,13 +1464,47 @@ void llm_graph_input_qwen4exp_ple::set_input(const llama_ubatch * ubatch) {
+         }
+     }
+ 
+-    {
+-        ggml_tensor * ple = model.per_layer_tok_embd;
++    const ggml_tensor * ple = model.per_layer_tok_embd;
+ 
+-        const bool prefetch = model.can_prefetch.count(ple);
+-        if (prefetch) {
+-            llama_prefetch_rows(ple, idx.data(), idx.size());
++    if (model.can_prefetch.count(ple)) {
++        qwen4exp_prefetch_rows(ple, idx.data(), idx.size());
++    }
++
++    if (raw) {
++        const size_t row_bytes = ggml_row_size(ple->type, ple->ne[0]);
++        GGML_ASSERT((size_t) raw->nb[1] == row_bytes * (size_t) n_heads);
++
++        const char * src = (const char *) ple->data;
++
++        // issue the cache misses of all rows before the copies, the rows are scattered over the whole table
++#if defined(__GNUC__) || defined(__clang__)
++        for (size_t k = 0; k < idx.size(); ++k) {
++            const char * r = src + (size_t) idx[k] * ple->nb[1];
++            __builtin_prefetch(r);
++            __builtin_prefetch(r + row_bytes - 1);
++        }
++#endif
++
++        const bool direct = raw->buffer && ggml_backend_buffer_is_host(raw->buffer);
++        if (!direct) {
++            staging.resize(ggml_nbytes(raw));
++        }
++        char * dst = direct ? (char *) raw->data : (char *) staging.data();
++
++        for (size_t k = 0; k < idx.size(); ++k) {
++            memcpy(dst + k * row_bytes, src + (size_t) idx[k] * ple->nb[1], row_bytes);
++        }
++        if (!direct) {
++            ggml_backend_tensor_set(raw, staging.data(), 0, staging.size());
++        }
++
++        // the device GET_ROWS takes the gathered rows in order
++        std::vector<int32_t> ids(n_tokens);
++        for (int64_t i = 0; i < n_tokens; ++i) {
++            ids[i] = (int32_t) i;
+         }
++        ggml_backend_tensor_set(rows, ids.data(), 0, ids.size()*ggml_element_size(rows));
++        return;
+     }
+ 
+     ggml_backend_tensor_set(rows, idx.data(), 0, idx.size()*ggml_element_size(rows));
+@@ -1423,6 +1552,37 @@ ggml_tensor * llama_model_qwen4exp::graph::build_inp_ple(
+     // the attention cells see every ubatch regardless of the layer types
+     auto ple_inp = std::make_unique<llm_graph_input_qwen4exp_ple>(model, mctx_hyb->get_attn());
+ 
++    if (qwen4exp_ple_host_gather(model)) {
++        const ggml_tensor * table = model.per_layer_tok_embd;
++
++        ple_inp->raw = ggml_new_tensor_2d(ctx0, table->type, hparams.ple_head_dim * n_heads, n_tokens);
++        ggml_set_name(ple_inp->raw, "ple_raw");
++        ggml_set_input(ple_inp->raw);
++
++        ple_inp->rows = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, n_tokens);
++        ggml_set_input(ple_inp->rows);
++
++        ggml_tensor * raw  = ple_inp->raw;
++        ggml_tensor * rows = ple_inp->rows;
++        res->add_input(std::move(ple_inp));
++
++        // the first PLE layer: llama_context's graph callback pins "ple_embd_dev" to the device of that layer
++        int il_ple = 0;
++        while (il_ple < (int) n_layer && !hparams.is_ple(il_ple)) {
++            ++il_ple;
++        }
++
++        // the token rows are already in the head-slowest order of the reference
++        ggml_tensor * emb = ggml_get_rows(ctx0, raw, rows);
++        cb(emb, "ple_embd_dev", il_ple);
++        if (model.per_layer_tok_embd_s) {
++            emb = ggml_scale(ctx0, emb, model.per_layer_tok_embd_scale);
++        }
++        cb(emb, "ple_embd", -1);
++
++        return emb;
++    }
++
+     ple_inp->rows = ggml_new_tensor_1d(ctx0, GGML_TYPE_I32, n_heads * n_tokens);
+     ggml_set_input(ple_inp->rows);
+     ggml_tensor * rows = ple_inp->rows;

@@ -1,0 +1,22 @@
+qwen4exp: LLAMA_KPOOL_RANGE_MASK_MULTI scores each decode token only against its own sequence's pools
+
+With several generating sequences a decode ubatch has 3-15 tokens, which took the F16 pool mask [n_pool, n_tokens]:
+the host filled it and uploaded it to both devices every step (3.9 MB at 977K with 8 tokens), and the indexer scored
+every token against the pools of all sequences before the mask removed the other sequences. With
+LLAMA_KPOOL_RANGE_MASK_MULTI=1 these ubatches take the I32 range mask [2, n_tokens] that decode with 1-2 tokens already
+uses. In the CUDA backend the vector kernel (3-7 tokens) skips the key blocks outside the token's range, and the new
+lightning_indexer_kernel_tile_rng (8-15 tokens) takes 2 tokens per block and skips the key tiles outside the ranges of
+its tokens. Both compute every in-range (token, key) score with the arithmetic and order of the F16 path (vector
+kernel, tile kernel), so the scores, the selected pools and the output are unchanged. Default off.
+
+Measured (test server -ub 512, 4 lanes, LLAMA_MTP_MERGE_MAX_SEQS=1, temperature 0, ~977K tokens over the agents,
+fresh servers, round 2 = all agents warm, 1500 tokens each):
+- 4 agents, round 2 with a fixed batch history (ms_full --ids2): 461.4 / 459.7 (two base runs) -> 503.5 tok/s, step
+  16.24 / 16.30 -> 14.81 ms (GPU0 79 % 188 W -> 76 % 183 W, GPU1 85 % 174 W -> 79 % 166 W), VRAM peak 15532 MiB both
+- 2 agents: 252.7 -> 279.5 tok/s, step 14.14 -> 12.69 ms
+- 1 agent: 234.4 -> 233.8 tok/s (path not used)
+- md5: the 8 requests of the 4-agent run identical to both base runs (round 2 with --ids2, whose batch history does not
+  depend on the server speed), the 9 short-context ms_bench requests identical, 977K single request md5 cc7e71c4
+  (prefill 9067.5, generation 261.8 tok/s), state_func A/B of the switch: 14 identical answers.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

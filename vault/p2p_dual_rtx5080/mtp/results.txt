@@ -1,0 +1,78 @@
+[2026-12-03 11:18:55] L_base load ok=1 vram=8376 8290 
+[2026-12-03 11:19:08] L_base code t=0.0 prompt_n=79 pp=316 gen_n=768 tg=62.46 draft=- acc=- md5=c3b37c20
+[2026-12-03 11:19:20] L_base pt t=0.0 prompt_n=81 pp=505 gen_n=768 tg=62.67 draft=- acc=- md5=2eef3dc3
+[2026-12-03 11:19:39] L_base edit t=0.0 prompt_n=7773 pp=3304 gen_n=1024 tg=61.07 draft=- acc=- md5=89d1444f
+[2026-12-03 11:20:38] L_base long t=0.0 prompt_n=121582 pp=2402 gen_n=384 tg=46.23 draft=- acc=- md5=46a23259
+[2026-12-03 11:20:51] L_base code t=1.0 prompt_n=79 pp=470 gen_n=768 tg=62.65 draft=- acc=- md5=023b167c
+[2026-12-03 11:21:10] L_base edit t=1.0 prompt_n=7773 pp=3283 gen_n=1024 tg=61.03 draft=- acc=- md5=cb87e438
+[2026-12-03 11:21:15] L_mtp1 load ok=1 vram=8388 9548 
+[2026-12-03 11:21:23] L_mtp1 code t=0.0 prompt_n=79 pp=253 gen_n=768 tg=89.95 draft=445 acc=322 md5=f6b279e9
+[2026-12-03 11:21:32] L_mtp1 pt t=0.0 prompt_n=81 pp=486 gen_n=768 tg=86.51 draft=464 acc=302 md5=7c0b227c
+[2026-12-03 11:21:46] L_mtp1 edit t=0.0 prompt_n=7773 pp=2851 gen_n=1024 tg=98.23 draft=533 acc=489 md5=91b891d6
+[2026-12-03 11:22:54] L_mtp1 long t=0.0 prompt_n=121582 pp=1915 gen_n=384 tg=75.89 draft=205 acc=178 md5=528ecd71
+[2026-12-03 11:23:04] L_mtp1 code t=1.0 prompt_n=79 pp=434 gen_n=768 tg=88.04 draft=456 acc=311 md5=0d777c2e
+[2026-12-03 11:23:17] L_mtp1 edit t=1.0 prompt_n=7773 pp=2863 gen_n=1024 tg=98.59 draft=532 acc=491 md5=f986f7ee
+[2026-12-03 11:23:21] L_mtp2 load ok=1 vram=8396 9554 
+[2026-12-03 11:23:28] L_mtp2 code t=0.0 prompt_n=79 pp=253 gen_n=768 tg=110.06 draft=626 acc=453 md5=e119de25
+[2026-12-03 11:23:37] L_mtp2 pt t=0.0 prompt_n=81 pp=480 gen_n=768 tg=94.23 draft=739 acc=397 md5=91839d0e
+[2026-12-03 11:23:48] L_mtp2 edit t=0.0 prompt_n=7773 pp=2847 gen_n=1024 tg=124.29 draft=726 acc=659 md5=4de529ff
+[2026-12-03 11:24:56] L_mtp2 long t=0.0 prompt_n=121582 pp=1915 gen_n=384 tg=92.09 draft=290 acc=237 md5=41c24a63
+[2026-12-03 11:25:04] L_mtp2 code t=1.0 prompt_n=79 pp=425 gen_n=768 tg=103.92 draft=667 acc=433 md5=83f6f9a5
+[2026-12-03 11:25:16] L_mtp2 edit t=1.0 prompt_n=7773 pp=2856 gen_n=1024 tg=105.75 draft=858 acc=594 md5=1beb3a94
+[2026-12-03 11:25:20] L_mtp3 load ok=1 vram=8404 9560 
+[2026-12-03 11:25:29] L_mtp3 code t=0.0 prompt_n=79 pp=247 gen_n=768 tg=96.69 draft=980 acc=440 md5=53ce1b59
+[2026-12-03 11:25:37] L_mtp3 pt t=0.0 prompt_n=81 pp=477 gen_n=768 tg=95.24 draft=999 acc=433 md5=a863d459
+[2026-12-03 11:25:47] L_mtp3 edit t=0.0 prompt_n=7773 pp=2844 gen_n=1024 tg=144.04 draft=852 acc=738 md5=b54a1b64
+[2026-12-03 11:26:54] L_mtp3 long t=0.0 prompt_n=121582 pp=1914 gen_n=384 tg=99.57 draft=368 acc=260 md5=c5b11f72
+[2026-12-03 11:27:02] L_mtp3 code t=1.0 prompt_n=79 pp=424 gen_n=768 tg=103.87 draft=912 acc=462 md5=a5c4866e
+[2026-12-03 11:27:13] L_mtp3 edit t=1.0 prompt_n=7773 pp=2860 gen_n=1024 tg=140.56 draft=876 acc=731 md5=571e1660
+[2026-12-03 11:27:17] L_mtp4 load ok=1 vram=8412 9566 
+[2026-12-03 11:27:25] L_mtp4 code t=0.0 prompt_n=79 pp=248 gen_n=768 tg=96.30 draft=1228 acc=460 md5=b8a1313a
+[2026-12-03 11:27:33] L_mtp4 pt t=0.0 prompt_n=81 pp=472 gen_n=768 tg=96.22 draft=1233 acc=458 md5=45d1b12b
+[2026-12-03 11:27:42] L_mtp4 edit t=0.0 prompt_n=7773 pp=2842 gen_n=1024 tg=158.91 draft=958 acc=783 md5=c7c04036
+[2026-12-03 11:28:50] L_mtp4 long t=0.0 prompt_n=121582 pp=1915 gen_n=384 tg=96.74 draft=452 acc=268 md5=dfdf17d9
+[2026-12-03 11:28:59] L_mtp4 code t=1.0 prompt_n=79 pp=419 gen_n=768 tg=95.04 draft=1242 acc=454 md5=0323f3f7
+[2026-12-03 11:29:08] L_mtp4 edit t=1.0 prompt_n=7773 pp=2855 gen_n=1024 tg=157.06 draft=972 acc=780 md5=57593d4d
+[2026-12-03 11:29:12] L_ngram load ok=1 vram=8376 8290 
+[2026-12-03 11:29:25] L_ngram code t=0.0 prompt_n=79 pp=313 gen_n=768 tg=61.83 draft=64 acc=0 md5=c68f9b3d
+[2026-12-03 11:29:37] L_ngram pt t=0.0 prompt_n=81 pp=509 gen_n=768 tg=62.53 draft=- acc=- md5=2eef3dc3
+[2026-12-03 11:29:56] L_ngram edit t=0.0 prompt_n=7773 pp=3288 gen_n=1024 tg=63.04 draft=320 acc=62 md5=c7c04036
+[2026-12-03 11:30:55] L_ngram long t=0.0 prompt_n=121582 pp=2392 gen_n=384 tg=48.33 draft=64 acc=26 md5=f4f13a49
+[2026-12-03 11:31:08] L_ngram code t=1.0 prompt_n=79 pp=470 gen_n=768 tg=62.33 draft=64 acc=3 md5=45790958
+[2026-12-03 11:31:16] L_ngram edit t=1.0 prompt_n=7773 pp=3280 gen_n=1024 tg=178.07 draft=791 acc=730 md5=6e8589bb
+[2026-12-03 11:31:20] L_mtp3ng load ok=1 vram=8404 9560 
+[2026-12-03 11:31:27] L_mtp3ng code t=0.0 prompt_n=79 pp=250 gen_n=768 tg=115.89 draft=859 acc=500 md5=adabafba
+[2026-12-03 11:31:36] L_mtp3ng pt t=0.0 prompt_n=81 pp=478 gen_n=768 tg=94.69 draft=1005 acc=431 md5=a863d459
+[2026-12-03 11:31:46] L_mtp3ng edit t=0.0 prompt_n=7773 pp=2843 gen_n=1024 tg=137.70 draft=1167 acc=744 md5=43ee529e
+[2026-12-03 11:32:53] L_mtp3ng long t=0.0 prompt_n=121582 pp=1914 gen_n=384 tg=99.60 draft=408 acc=265 md5=c5b11f72
+[2026-12-03 11:33:02] L_mtp3ng code t=1.0 prompt_n=79 pp=422 gen_n=768 tg=103.58 draft=915 acc=461 md5=a5c4866e
+[2026-12-03 11:33:12] L_mtp3ng edit t=1.0 prompt_n=7773 pp=2857 gen_n=1024 tg=140.89 draft=1376 acc=770 md5=909d1b2b
+[2026-12-03 11:33:16] T_base load ok=1 vram=8400 8400 
+[2026-12-03 11:33:25] T_base code t=0.0 prompt_n=79 pp=228 gen_n=768 tg=86.47 draft=- acc=- md5=ca283b9b
+[2026-12-03 11:33:34] T_base pt t=0.0 prompt_n=81 pp=336 gen_n=768 tg=87.00 draft=- acc=- md5=b4c17f1d
+[2026-12-03 11:33:49] T_base edit t=0.0 prompt_n=7773 pp=2538 gen_n=1024 tg=85.02 draft=- acc=- md5=ab7b3b52
+[2026-12-03 11:34:54] T_base long t=0.0 prompt_n=121582 pp=2051 gen_n=384 tg=68.42 draft=- acc=- md5=687eaf54
+[2026-12-03 11:35:04] T_base code t=1.0 prompt_n=79 pp=314 gen_n=768 tg=87.07 draft=- acc=- md5=d26822a0
+[2026-12-03 11:35:20] T_base edit t=1.0 prompt_n=7773 pp=2523 gen_n=1024 tg=85.00 draft=- acc=- md5=0360bffb
+[2026-12-03 11:35:24] T_mtp2 load ok=1 vram=9422 9422 
+[2026-12-03 11:35:30] T_mtp2 code t=0.0 prompt_n=79 pp=164 gen_n=768 tg=129.27 draft=697 acc=418 md5=d2b9ffa4
+[2026-12-03 11:35:36] T_mtp2 pt t=0.0 prompt_n=81 pp=227 gen_n=768 tg=133.77 draft=682 acc=426 md5=b26ebba8
+[2026-12-03 11:35:46] T_mtp2 edit t=0.0 prompt_n=7773 pp=2187 gen_n=1024 tg=160.80 draft=725 acc=660 md5=c45354b6
+[2026-12-03 11:36:59] T_mtp2 long t=0.0 prompt_n=121582 pp=1768 gen_n=384 tg=120.27 draft=294 acc=235 md5=7c7c3c53
+[2026-12-03 11:37:06] T_mtp2 code t=1.0 prompt_n=79 pp=208 gen_n=768 tg=124.41 draft=729 acc=402 md5=737127d1
+[2026-12-03 11:37:16] T_mtp2 edit t=1.0 prompt_n=7773 pp=2198 gen_n=1024 tg=163.47 draft=712 acc=666 md5=7589a46c
+[2026-12-03 11:37:21] T_mtp3 load ok=1 vram=9430 9430 
+[2026-12-03 11:37:26] T_mtp3 code t=0.0 prompt_n=79 pp=157 gen_n=768 tg=146.57 draft=810 acc=496 md5=86c060c6
+[2026-12-03 11:37:33] T_mtp3 pt t=0.0 prompt_n=81 pp=213 gen_n=768 tg=126.17 draft=956 acc=447 md5=b9ef305d
+[2026-12-03 11:37:42] T_mtp3 edit t=0.0 prompt_n=7773 pp=2177 gen_n=1024 tg=173.73 draft=890 acc=726 md5=2aa2cae6
+[2026-12-03 11:38:55] T_mtp3 long t=0.0 prompt_n=121582 pp=1767 gen_n=384 tg=125.92 draft=372 acc=258 md5=dd31dd24
+[2026-12-03 11:39:02] T_mtp3 code t=1.0 prompt_n=79 pp=195 gen_n=768 tg=130.82 draft=927 acc=458 md5=039a2e67
+[2026-12-03 11:39:12] T_mtp3 edit t=1.0 prompt_n=7773 pp=2171 gen_n=1024 tg=168.00 draft=921 acc=715 md5=bd8efce3
+[2026-12-03 11:39:16] T_mtp4 load ok=1 vram=9436 9436 
+[2026-12-03 11:39:23] T_mtp4 code t=0.0 prompt_n=79 pp=148 gen_n=768 tg=129.73 draft=1132 acc=483 md5=28708b7b
+[2026-12-03 11:39:29] T_mtp4 pt t=0.0 prompt_n=81 pp=200 gen_n=768 tg=124.89 draft=1196 acc=468 md5=afb0ce94
+[2026-12-03 11:39:38] T_mtp4 edit t=0.0 prompt_n=7773 pp=2144 gen_n=1024 tg=201.21 draft=936 acc=789 md5=b6f413c7
+[2026-12-03 11:40:50] T_mtp4 long t=0.0 prompt_n=121582 pp=1766 gen_n=384 tg=122.86 draft=457 acc=268 md5=be94c775
+[2026-12-03 11:40:56] T_mtp4 code t=1.0 prompt_n=79 pp=184 gen_n=768 tg=166.52 draft=861 acc=550 md5=7dd13d2d
+[2026-12-03 11:41:06] T_mtp4 edit t=1.0 prompt_n=7773 pp=2149 gen_n=1024 tg=169.00 draft=1120 acc=743 md5=19cb92ce
+[2026-12-03 11:41:07] MTP AB DONE

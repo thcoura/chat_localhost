@@ -1,0 +1,28 @@
+=== COOLING PERFORMANCE CURVE ===
+  fan_curve    5/5   ok
+  gpu_fan      4/4   ok
+  guard        1/1   ok
+  -----------------------
+  TOTAL       10/10  ok (0 fail)
+
+=== CPU PERFORMANCE ===
+  governor           32/32  ok
+  epp                32/32  ok
+  scaling_max_freq   32/32  ok
+  scaling_min_freq   32/32  ok
+  turbo               1/1   ok
+  cstate            128/128 ok
+  ------------------------------
+  TOTAL             257/257 ok (0 fail)
+
+=== GPU PERFORMANCE ===
+  persistence_mode      2/2   ok
+  power_limit           2/2   ok
+  oc_gpc_offset         2/2   ok
+  oc_mem_offset         2/2   ok
+  lock_gpu_clocks       2/2   ok
+  lock_memory_clocks    2/2   ok
+  aspm_policy           1/1   ok
+  pci_power_control     2/2   ok
+  --------------------------------
+  TOTAL                15/15  ok (0 fail)

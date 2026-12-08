@@ -1,0 +1,34 @@
+[2026-12-04 13:52:27] exp load ok=1
+[2026-12-04 14:04:23] exp cold N=4 prompt_tokens=486183 wall=180.3s aggregate_pp=2696 tok/s
+[2026-12-04 14:04:23] exp round1 wall=171.3s prompt=141535 gen=20 aggregate_gen=0.1 tok/s [pp=2276 tg=0.0 n=1 w=170.4] [pp=447 tg=0.0 n=1 w=170.4] [pp=427 tg=56.4 n=17 w=171.3] [pp=726 tg=0.0 n=1 w=171.2]
+[2026-12-04 14:04:23] exp round2 wall=178.5s prompt=147347 gen=26 aggregate_gen=0.1 tok/s [pp=2248 tg=0.0 n=1 w=178.1] [pp=508 tg=0.0 n=1 w=178.1] [pp=501 tg=127.8 n=23 w=178.5] [pp=937 tg=0.0 n=1 w=178.3]
+[2026-12-04 14:04:23] exp round3 wall=186.6s prompt=151490 gen=30 aggregate_gen=0.2 tok/s [pp=522 tg=0.0 n=1 w=133.6] [pp=2199 tg=0.0 n=1 w=186.3] [pp=607 tg=80.3 n=27 w=186.6] [pp=598 tg=0.0 n=1 w=186.4]
+[2026-12-04 14:04:28] layer load ok=1
+[2026-12-04 14:11:07] layer cold N=4 prompt_tokens=486183 wall=214.9s aggregate_pp=2262 tok/s
+[2026-12-04 14:11:07] layer round1 wall=19.3s prompt=19996 gen=20 aggregate_gen=1.0 tok/s [pp=672 tg=0.0 n=1 w=10.4] [pp=629 tg=0.0 n=1 w=13.4] [pp=576 tg=8.6 n=17 w=19.3] [pp=1044 tg=0.0 n=1 w=18.2]
+[2026-12-04 14:11:07] layer round2 wall=80.5s prompt=147350 gen=26 aggregate_gen=0.3 tok/s [pp=908 tg=0.0 n=1 w=8.4] [pp=1927 tg=0.0 n=1 w=73.7] [pp=560 tg=9.2 n=23 w=80.5] [pp=996 tg=0.0 n=1 w=78.9]
+[2026-12-04 14:11:07] layer round3 wall=84.3s prompt=151487 gen=30 aggregate_gen=0.4 tok/s [pp=1925 tg=0.0 n=1 w=73.8] [pp=594 tg=0.0 n=1 w=77.1] [pp=527 tg=9.3 n=27 w=84.3] [pp=933 tg=0.0 n=1 w=82.4]
+[2026-12-04 14:11:08] CONC DONE
+[2026-12-04 14:11:51] exp_fix load ok=1 args=--no-cache-idle-slots --cache-ram 32768
+[2026-12-04 14:15:31] exp cold N=4 prompt_tokens=486183 wall=180.5s aggregate_pp=2694 tok/s
+[2026-12-04 14:15:31] exp round1 wall=13.2s prompt=19996 gen=20 aggregate_gen=1.5 tok/s [pp=607 tg=0.0 n=1 w=12.9] [pp=424 tg=0.0 n=1 w=11.9] [pp=602 tg=103.3 n=17 w=13.2] [pp=385 tg=0.0 n=1 w=13.1]
+[2026-12-04 14:15:31] exp round2 wall=13.4s prompt=20813 gen=26 aggregate_gen=1.9 tok/s [pp=436 tg=0.0 n=1 w=12.0] [pp=505 tg=0.0 n=1 w=13.0] [pp=498 tg=126.8 n=23 w=13.4] [pp=936 tg=0.0 n=1 w=13.2]
+[2026-12-04 14:15:31] exp round3 wall=13.2s prompt=19753 gen=30 aggregate_gen=2.3 tok/s [pp=410 tg=0.0 n=1 w=12.1] [pp=389 tg=0.0 n=1 w=12.8] [pp=621 tg=71.5 n=27 w=13.2] [pp=609 tg=0.0 n=1 w=13.0]
+[2026-12-04 14:15:36] layer_fix load ok=1 args=--no-cache-idle-slots --cache-ram 32768
+[2026-12-04 14:20:03] layer cold N=4 prompt_tokens=486183 wall=215.2s aggregate_pp=2259 tok/s
+[2026-12-04 14:20:03] layer round1 wall=16.5s prompt=19996 gen=20 aggregate_gen=1.2 tok/s [pp=671 tg=0.0 n=1 w=7.5] [pp=628 tg=0.0 n=1 w=10.6] [pp=575 tg=8.6 n=17 w=16.5] [pp=1042 tg=0.0 n=1 w=15.4]
+[2026-12-04 14:20:03] layer round2 wall=17.9s prompt=20813 gen=26 aggregate_gen=1.5 tok/s [pp=676 tg=0.0 n=1 w=7.8] [pp=634 tg=0.0 n=1 w=10.9] [pp=553 tg=9.2 n=23 w=17.9] [pp=964 tg=0.0 n=1 w=16.3]
+[2026-12-04 14:20:03] layer round3 wall=18.1s prompt=19753 gen=33 aggregate_gen=1.8 tok/s [pp=631 tg=0.0 n=1 w=7.9] [pp=587 tg=0.0 n=1 w=11.2] [pp=605 tg=7.8 n=30 w=18.1] [pp=762 tg=0.0 n=1 w=16.0]
+[2026-12-04 14:20:04] CONC DONE
+[2026-12-04 14:20:45] expb_b load ok=1 args=--cache-ram 32768
+[2026-12-04 14:31:34] expb cold N=4 prompt_tokens=486183 wall=180.3s aggregate_pp=2696 tok/s
+[2026-12-04 14:31:34] expb round1 wall=150.2s prompt=19996 gen=36 aggregate_gen=0.2 tok/s [pp=427 tg=14.8 n=17 w=150.1] [pp=400 tg=0.0 n=1 w=149.8] [pp=632 tg=49.8 n=17 w=150.2] [pp=621 tg=0.0 n=1 w=150.0]
+[2026-12-04 14:31:34] expb round2 wall=156.1s prompt=20810 gen=48 aggregate_gen=0.3 tok/s [pp=421 tg=20.5 n=23 w=156.0] [pp=397 tg=0.0 n=1 w=155.7] [pp=617 tg=62.6 n=23 w=156.1] [pp=607 tg=0.0 n=1 w=155.8]
+[2026-12-04 14:31:34] expb round3 wall=162.1s prompt=19750 gen=56 aggregate_gen=0.3 tok/s [pp=415 tg=22.4 n=27 w=162.0] [pp=390 tg=0.0 n=1 w=161.7] [pp=623 tg=59.4 n=27 w=162.1] [pp=613 tg=0.0 n=1 w=161.8]
+[2026-12-04 14:31:35] CONC DONE
+[2026-12-04 14:35:40] expb_b2 load ok=1 args=--cache-ram 32768
+[2026-12-04 14:39:48] expb cold N=4 prompt_tokens=486183 wall=180.4s aggregate_pp=2695 tok/s
+[2026-12-04 14:39:48] expb round1 wall=21.6s prompt=19996 gen=36 aggregate_gen=1.7 tok/s [pp=425 tg=14.6 n=17 w=21.6] [pp=398 tg=0.0 n=1 w=21.3] [pp=628 tg=49.6 n=17 w=21.6] [pp=616 tg=0.0 n=1 w=21.5]
+[2026-12-04 14:39:48] expb round2 wall=22.5s prompt=20810 gen=48 aggregate_gen=2.1 tok/s [pp=421 tg=20.5 n=23 w=22.5] [pp=397 tg=0.0 n=1 w=22.2] [pp=614 tg=62.5 n=23 w=22.5] [pp=605 tg=0.0 n=1 w=22.3]
+[2026-12-04 14:39:48] expb round3 wall=22.5s prompt=19750 gen=56 aggregate_gen=2.5 tok/s [pp=415 tg=22.4 n=27 w=22.5] [pp=390 tg=0.0 n=1 w=22.1] [pp=620 tg=59.0 n=27 w=22.5] [pp=610 tg=0.0 n=1 w=22.2]
+[2026-12-04 14:39:49] CONC DONE

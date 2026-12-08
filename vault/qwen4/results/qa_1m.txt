@@ -1,0 +1,753 @@
+[2026-12-04 19:20:41] 1M load ok=1 mem 14650 MiB 15634 MiB 
+A1 400s finish=stop err=None usage={'completion_tokens': 902, 'prompt_tokens': 977403, 'total_tokens': 978305, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 8s finish=stop err=None usage={'completion_tokens': 704, 'prompt_tokens': 977376, 'total_tokens': 978080, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 18s finish=stop err=None usage={'completion_tokens': 1515, 'prompt_tokens': 977399, 'total_tokens': 978914, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 15s finish=stop err=None usage={'completion_tokens': 1246, 'prompt_tokens': 977383, 'total_tokens': 978629, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 17s finish=stop err=None usage={'completion_tokens': 1427, 'prompt_tokens': 977380, 'total_tokens': 978807, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 11s finish=stop err=None usage={'completion_tokens': 929, 'prompt_tokens': 977387, 'total_tokens': 978316, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 67s finish=stop err=None usage={'completion_tokens': 5764, 'prompt_tokens': 977371, 'total_tokens': 983135, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 40s finish=stop err=None usage={'completion_tokens': 3351, 'prompt_tokens': 977363, 'total_tokens': 980714, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 11s finish=stop err=None usage={'completion_tokens': 966, 'prompt_tokens': 977380, 'total_tokens': 978346, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 15s finish=stop err=None usage={'completion_tokens': 1258, 'prompt_tokens': 977413, 'total_tokens': 978671, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 12s finish=stop err=None usage={'completion_tokens': 1043, 'prompt_tokens': 977379, 'total_tokens': 978422, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 14s finish=stop err=None usage={'completion_tokens': 1130, 'prompt_tokens': 977378, 'total_tokens': 978508, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 14s finish=stop err=None usage={'completion_tokens': 1194, 'prompt_tokens': 977358, 'total_tokens': 978552, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 8s finish=stop err=None usage={'completion_tokens': 683, 'prompt_tokens': 977363, 'total_tokens': 978046, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 10s finish=stop err=None usage={'completion_tokens': 831, 'prompt_tokens': 977363, 'total_tokens': 978194, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 13s finish=stop err=None usage={'completion_tokens': 1077, 'prompt_tokens': 977354, 'total_tokens': 978431, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 12s finish=stop err=None usage={'completion_tokens': 983, 'prompt_tokens': 977350, 'total_tokens': 978333, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 12s finish=stop err=None usage={'completion_tokens': 980, 'prompt_tokens': 977358, 'total_tokens': 978338, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 20s finish=stop err=None usage={'completion_tokens': 1670, 'prompt_tokens': 977350, 'total_tokens': 979020, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 14s finish=stop err=None usage={'completion_tokens': 1108, 'prompt_tokens': 977355, 'total_tokens': 978463, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 13s finish=stop err=None usage={'completion_tokens': 1018, 'prompt_tokens': 977374, 'total_tokens': 978392, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 6s finish=stop err=None usage={'completion_tokens': 504, 'prompt_tokens': 977372, 'total_tokens': 977876, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 31s finish=stop err=None usage={'completion_tokens': 2608, 'prompt_tokens': 977378, 'total_tokens': 979986, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 19s finish=stop err=None usage={'completion_tokens': 1630, 'prompt_tokens': 977361, 'total_tokens': 978991, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 112s finish=stop err=None usage={'completion_tokens': 9127, 'prompt_tokens': 977370, 'total_tokens': 986497, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-04 19:35:54] qa exit=0
+[2026-12-04 19:35:55] QA 1M DONE
+--- rows sorted + NOOT QA 00:27:27
+[2026-12-05 00:27:31] 1M load ok=1 mem 14844 MiB 15608 MiB 
+A1 336s finish=stop err=None usage={'completion_tokens': 813, 'prompt_tokens': 977403, 'total_tokens': 978216, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 9s finish=stop err=None usage={'completion_tokens': 950, 'prompt_tokens': 977376, 'total_tokens': 978326, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 8s finish=stop err=None usage={'completion_tokens': 848, 'prompt_tokens': 977399, 'total_tokens': 978247, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 16s finish=stop err=None usage={'completion_tokens': 1656, 'prompt_tokens': 977383, 'total_tokens': 979039, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 10s finish=stop err=None usage={'completion_tokens': 1013, 'prompt_tokens': 977380, 'total_tokens': 978393, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 7s finish=stop err=None usage={'completion_tokens': 691, 'prompt_tokens': 977387, 'total_tokens': 978078, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 12s finish=stop err=None usage={'completion_tokens': 1230, 'prompt_tokens': 977371, 'total_tokens': 978601, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 14s finish=stop err=None usage={'completion_tokens': 1437, 'prompt_tokens': 977363, 'total_tokens': 978800, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 13s finish=stop err=None usage={'completion_tokens': 1353, 'prompt_tokens': 977380, 'total_tokens': 978733, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 7s finish=stop err=None usage={'completion_tokens': 684, 'prompt_tokens': 977413, 'total_tokens': 978097, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 10s finish=stop err=None usage={'completion_tokens': 1102, 'prompt_tokens': 977379, 'total_tokens': 978481, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 14s finish=stop err=None usage={'completion_tokens': 1429, 'prompt_tokens': 977378, 'total_tokens': 978807, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 17s finish=stop err=None usage={'completion_tokens': 1721, 'prompt_tokens': 977358, 'total_tokens': 979079, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 8s finish=stop err=None usage={'completion_tokens': 779, 'prompt_tokens': 977363, 'total_tokens': 978142, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 8s finish=stop err=None usage={'completion_tokens': 835, 'prompt_tokens': 977363, 'total_tokens': 978198, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 9s finish=stop err=None usage={'completion_tokens': 927, 'prompt_tokens': 977354, 'total_tokens': 978281, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 33s finish=stop err=None usage={'completion_tokens': 3618, 'prompt_tokens': 977350, 'total_tokens': 980968, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 8s finish=stop err=None usage={'completion_tokens': 835, 'prompt_tokens': 977358, 'total_tokens': 978193, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 23s finish=stop err=None usage={'completion_tokens': 2504, 'prompt_tokens': 977350, 'total_tokens': 979854, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 14s finish=stop err=None usage={'completion_tokens': 1435, 'prompt_tokens': 977355, 'total_tokens': 978790, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 16s finish=stop err=None usage={'completion_tokens': 1578, 'prompt_tokens': 977374, 'total_tokens': 978952, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 30s finish=stop err=None usage={'completion_tokens': 3140, 'prompt_tokens': 977372, 'total_tokens': 980512, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 14s finish=stop err=None usage={'completion_tokens': 1414, 'prompt_tokens': 977378, 'total_tokens': 978792, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 63s finish=stop err=None usage={'completion_tokens': 6718, 'prompt_tokens': 977361, 'total_tokens': 984079, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 94s finish=stop err=None usage={'completion_tokens': 10070, 'prompt_tokens': 977370, 'total_tokens': 987440, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 00:40:42] qa exit=0
+[2026-12-05 00:40:43] QA 1M DONE
+--- key kernel (v9 + indexer key kernel) QA 01:55:39
+[2026-12-05 01:55:43] 1M load ok=1 mem 14844 MiB 15608 MiB 
+A1 333s finish=stop err=None usage={'completion_tokens': 813, 'prompt_tokens': 977403, 'total_tokens': 978216, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 5s finish=stop err=None usage={'completion_tokens': 731, 'prompt_tokens': 977376, 'total_tokens': 978107, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 6s finish=stop err=None usage={'completion_tokens': 936, 'prompt_tokens': 977399, 'total_tokens': 978335, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 7s finish=stop err=None usage={'completion_tokens': 1084, 'prompt_tokens': 977383, 'total_tokens': 978467, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 8s finish=stop err=None usage={'completion_tokens': 1283, 'prompt_tokens': 977380, 'total_tokens': 978663, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 6s finish=stop err=None usage={'completion_tokens': 966, 'prompt_tokens': 977387, 'total_tokens': 978353, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 19s finish=stop err=None usage={'completion_tokens': 2950, 'prompt_tokens': 977371, 'total_tokens': 980321, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 15s finish=stop err=None usage={'completion_tokens': 2301, 'prompt_tokens': 977363, 'total_tokens': 979664, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 798, 'prompt_tokens': 977380, 'total_tokens': 978178, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 665, 'prompt_tokens': 977413, 'total_tokens': 978078, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 9s finish=stop err=None usage={'completion_tokens': 1283, 'prompt_tokens': 977379, 'total_tokens': 978662, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 10s finish=stop err=None usage={'completion_tokens': 1467, 'prompt_tokens': 977378, 'total_tokens': 978845, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 13s finish=stop err=None usage={'completion_tokens': 1917, 'prompt_tokens': 977358, 'total_tokens': 979275, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 5s finish=stop err=None usage={'completion_tokens': 695, 'prompt_tokens': 977363, 'total_tokens': 978058, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 6s finish=stop err=None usage={'completion_tokens': 852, 'prompt_tokens': 977363, 'total_tokens': 978215, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 7s finish=stop err=None usage={'completion_tokens': 1102, 'prompt_tokens': 977354, 'total_tokens': 978456, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 10s finish=stop err=None usage={'completion_tokens': 1470, 'prompt_tokens': 977350, 'total_tokens': 978820, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 847, 'prompt_tokens': 977358, 'total_tokens': 978205, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 15s finish=stop err=None usage={'completion_tokens': 2316, 'prompt_tokens': 977350, 'total_tokens': 979666, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 8s finish=stop err=None usage={'completion_tokens': 1115, 'prompt_tokens': 977355, 'total_tokens': 978470, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1033, 'prompt_tokens': 977374, 'total_tokens': 978407, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 7s finish=stop err=None usage={'completion_tokens': 980, 'prompt_tokens': 977372, 'total_tokens': 978352, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 8s finish=stop err=None usage={'completion_tokens': 1103, 'prompt_tokens': 977378, 'total_tokens': 978481, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 33s finish=stop err=None usage={'completion_tokens': 5206, 'prompt_tokens': 977361, 'total_tokens': 982567, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 69s finish=stop err=None usage={'completion_tokens': 11074, 'prompt_tokens': 977370, 'total_tokens': 988444, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 02:06:02] qa exit=0
+[2026-12-05 02:06:03] QA 1M DONE
+--- v12 QA 03:20:13
+[2026-12-05 03:20:17] 1M load ok=1 mem 14828 MiB 15588 MiB 
+A1 330s finish=stop err=None usage={'completion_tokens': 799, 'prompt_tokens': 977403, 'total_tokens': 978202, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 5s finish=stop err=None usage={'completion_tokens': 928, 'prompt_tokens': 977376, 'total_tokens': 978304, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 785, 'prompt_tokens': 977399, 'total_tokens': 978184, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 17s finish=stop err=None usage={'completion_tokens': 2935, 'prompt_tokens': 977383, 'total_tokens': 980318, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1013, 'prompt_tokens': 977380, 'total_tokens': 978393, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 4s finish=stop err=None usage={'completion_tokens': 691, 'prompt_tokens': 977387, 'total_tokens': 978078, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1200, 'prompt_tokens': 977371, 'total_tokens': 978571, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 8s finish=stop err=None usage={'completion_tokens': 1275, 'prompt_tokens': 977363, 'total_tokens': 978638, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 7s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977380, 'total_tokens': 978585, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 6s finish=stop err=None usage={'completion_tokens': 932, 'prompt_tokens': 977413, 'total_tokens': 978345, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 8s finish=stop err=None usage={'completion_tokens': 1469, 'prompt_tokens': 977379, 'total_tokens': 978848, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 8s finish=stop err=None usage={'completion_tokens': 1285, 'prompt_tokens': 977378, 'total_tokens': 978663, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 10s finish=stop err=None usage={'completion_tokens': 1721, 'prompt_tokens': 977358, 'total_tokens': 979079, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 5s finish=stop err=None usage={'completion_tokens': 779, 'prompt_tokens': 977363, 'total_tokens': 978142, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 5s finish=stop err=None usage={'completion_tokens': 904, 'prompt_tokens': 977363, 'total_tokens': 978267, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 6s finish=stop err=None usage={'completion_tokens': 968, 'prompt_tokens': 977354, 'total_tokens': 978322, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 39s finish=stop err=None usage={'completion_tokens': 6990, 'prompt_tokens': 977350, 'total_tokens': 984340, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 840, 'prompt_tokens': 977358, 'total_tokens': 978198, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 11s finish=stop err=None usage={'completion_tokens': 1855, 'prompt_tokens': 977350, 'total_tokens': 979205, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 848, 'prompt_tokens': 977355, 'total_tokens': 978203, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1195, 'prompt_tokens': 977374, 'total_tokens': 978569, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 7s finish=stop err=None usage={'completion_tokens': 1187, 'prompt_tokens': 977372, 'total_tokens': 978559, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 9s finish=stop err=None usage={'completion_tokens': 1428, 'prompt_tokens': 977378, 'total_tokens': 978806, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 33s finish=stop err=None usage={'completion_tokens': 5620, 'prompt_tokens': 977361, 'total_tokens': 982981, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 31s finish=stop err=None usage={'completion_tokens': 5330, 'prompt_tokens': 977370, 'total_tokens': 982700, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 03:29:59] qa exit=0
+[2026-12-05 03:30:00] QA 1M DONE
+--- QA 977K int8 mma indexer + direct prompt (bin_wip_i8) 07:27:02
+[2026-12-05 07:27:06] 1M load ok=1 mem 14828 MiB 15592 MiB 
+A1 259s finish=stop err=None usage={'completion_tokens': 638, 'prompt_tokens': 977403, 'total_tokens': 978041, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 2s finish=stop err=None usage={'completion_tokens': 421, 'prompt_tokens': 977376, 'total_tokens': 977797, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 1095, 'prompt_tokens': 977399, 'total_tokens': 978494, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977383, 'total_tokens': 978302, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 5s finish=stop err=None usage={'completion_tokens': 1067, 'prompt_tokens': 977380, 'total_tokens': 978447, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 4s finish=stop err=None usage={'completion_tokens': 896, 'prompt_tokens': 977387, 'total_tokens': 978283, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 10s finish=stop err=None usage={'completion_tokens': 2091, 'prompt_tokens': 977371, 'total_tokens': 979462, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 8s finish=stop err=None usage={'completion_tokens': 1591, 'prompt_tokens': 977363, 'total_tokens': 978954, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1253, 'prompt_tokens': 977380, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977413, 'total_tokens': 978366, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1238, 'prompt_tokens': 977379, 'total_tokens': 978617, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 7s finish=stop err=None usage={'completion_tokens': 1470, 'prompt_tokens': 977378, 'total_tokens': 978848, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 8s finish=stop err=None usage={'completion_tokens': 1724, 'prompt_tokens': 977358, 'total_tokens': 979082, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 603, 'prompt_tokens': 977363, 'total_tokens': 977966, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 700, 'prompt_tokens': 977363, 'total_tokens': 978063, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 978, 'prompt_tokens': 977354, 'total_tokens': 978332, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 5s finish=stop err=None usage={'completion_tokens': 1119, 'prompt_tokens': 977350, 'total_tokens': 978469, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 4s finish=stop err=None usage={'completion_tokens': 760, 'prompt_tokens': 977358, 'total_tokens': 978118, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 6s finish=stop err=None usage={'completion_tokens': 1229, 'prompt_tokens': 977350, 'total_tokens': 978579, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 962, 'prompt_tokens': 977355, 'total_tokens': 978317, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1364, 'prompt_tokens': 977374, 'total_tokens': 978738, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 1116, 'prompt_tokens': 977372, 'total_tokens': 978488, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 10s finish=stop err=None usage={'completion_tokens': 1973, 'prompt_tokens': 977378, 'total_tokens': 979351, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 29s finish=stop err=None usage={'completion_tokens': 6351, 'prompt_tokens': 977361, 'total_tokens': 983712, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 7s finish=stop err=None usage={'completion_tokens': 1341, 'prompt_tokens': 977370, 'total_tokens': 978711, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 07:34:08] qa exit=0
+[2026-12-05 07:34:09] QA 1M DONE
+--- QA 977K TENSOR (bin_wip_tns6, lanes+direct+i8+geom) 10:52:59
+[2026-12-05 10:53:11] 1M load ok=1 mem 15172 MiB 15172 MiB 
+A1 253s finish=stop err=None usage={'completion_tokens': 756, 'prompt_tokens': 977403, 'total_tokens': 978159, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 670, 'prompt_tokens': 977376, 'total_tokens': 978046, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 982, 'prompt_tokens': 977399, 'total_tokens': 978381, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 881, 'prompt_tokens': 977383, 'total_tokens': 978264, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 8s finish=stop err=None usage={'completion_tokens': 1598, 'prompt_tokens': 977380, 'total_tokens': 978978, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 6s finish=stop err=None usage={'completion_tokens': 1096, 'prompt_tokens': 977387, 'total_tokens': 978483, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 8s finish=stop err=None usage={'completion_tokens': 1504, 'prompt_tokens': 977371, 'total_tokens': 978875, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 17s finish=stop err=None usage={'completion_tokens': 3432, 'prompt_tokens': 977363, 'total_tokens': 980795, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 3s finish=stop err=None usage={'completion_tokens': 584, 'prompt_tokens': 977380, 'total_tokens': 977964, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 815, 'prompt_tokens': 977413, 'total_tokens': 978228, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 5s finish=stop err=None usage={'completion_tokens': 935, 'prompt_tokens': 977379, 'total_tokens': 978314, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 10s finish=stop err=None usage={'completion_tokens': 1932, 'prompt_tokens': 977378, 'total_tokens': 979310, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 9s finish=stop err=None usage={'completion_tokens': 1640, 'prompt_tokens': 977358, 'total_tokens': 978998, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 5s finish=stop err=None usage={'completion_tokens': 823, 'prompt_tokens': 977363, 'total_tokens': 978186, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 651, 'prompt_tokens': 977363, 'total_tokens': 978014, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 903, 'prompt_tokens': 977354, 'total_tokens': 978257, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 34s finish=stop err=None usage={'completion_tokens': 6858, 'prompt_tokens': 977350, 'total_tokens': 984208, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 864, 'prompt_tokens': 977358, 'total_tokens': 978222, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 8s finish=stop err=None usage={'completion_tokens': 1473, 'prompt_tokens': 977350, 'total_tokens': 978823, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 4s finish=stop err=None usage={'completion_tokens': 763, 'prompt_tokens': 977355, 'total_tokens': 978118, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 6s finish=stop err=None usage={'completion_tokens': 1153, 'prompt_tokens': 977374, 'total_tokens': 978527, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 7s finish=stop err=None usage={'completion_tokens': 1281, 'prompt_tokens': 977372, 'total_tokens': 978653, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1392, 'prompt_tokens': 977378, 'total_tokens': 978770, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 34s finish=stop err=None usage={'completion_tokens': 6974, 'prompt_tokens': 977361, 'total_tokens': 984335, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 31s finish=stop err=None usage={'completion_tokens': 6219, 'prompt_tokens': 977370, 'total_tokens': 983589, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 11:01:15] qa exit=0
+[2026-12-05 11:01:16] QA 1M DONE
+--- QA 977K TENSOR lanes+chunk (bin_wip_tns10) 12:05:04
+[2026-12-05 12:05:16] 1M load ok=1 mem 15252 MiB 15252 MiB 
+A1 213s finish=stop err=None usage={'completion_tokens': 756, 'prompt_tokens': 977403, 'total_tokens': 978159, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 670, 'prompt_tokens': 977376, 'total_tokens': 978046, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 982, 'prompt_tokens': 977399, 'total_tokens': 978381, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 881, 'prompt_tokens': 977383, 'total_tokens': 978264, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 8s finish=stop err=None usage={'completion_tokens': 1598, 'prompt_tokens': 977380, 'total_tokens': 978978, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 6s finish=stop err=None usage={'completion_tokens': 1096, 'prompt_tokens': 977387, 'total_tokens': 978483, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 8s finish=stop err=None usage={'completion_tokens': 1504, 'prompt_tokens': 977371, 'total_tokens': 978875, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 17s finish=stop err=None usage={'completion_tokens': 3432, 'prompt_tokens': 977363, 'total_tokens': 980795, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 3s finish=stop err=None usage={'completion_tokens': 584, 'prompt_tokens': 977380, 'total_tokens': 977964, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 815, 'prompt_tokens': 977413, 'total_tokens': 978228, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 5s finish=stop err=None usage={'completion_tokens': 935, 'prompt_tokens': 977379, 'total_tokens': 978314, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 9s finish=stop err=None usage={'completion_tokens': 1932, 'prompt_tokens': 977378, 'total_tokens': 979310, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 8s finish=stop err=None usage={'completion_tokens': 1640, 'prompt_tokens': 977358, 'total_tokens': 978998, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 4s finish=stop err=None usage={'completion_tokens': 823, 'prompt_tokens': 977363, 'total_tokens': 978186, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 651, 'prompt_tokens': 977363, 'total_tokens': 978014, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 903, 'prompt_tokens': 977354, 'total_tokens': 978257, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 33s finish=stop err=None usage={'completion_tokens': 6858, 'prompt_tokens': 977350, 'total_tokens': 984208, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 864, 'prompt_tokens': 977358, 'total_tokens': 978222, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 8s finish=stop err=None usage={'completion_tokens': 1473, 'prompt_tokens': 977350, 'total_tokens': 978823, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 4s finish=stop err=None usage={'completion_tokens': 763, 'prompt_tokens': 977355, 'total_tokens': 978118, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 6s finish=stop err=None usage={'completion_tokens': 1153, 'prompt_tokens': 977374, 'total_tokens': 978527, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 7s finish=stop err=None usage={'completion_tokens': 1281, 'prompt_tokens': 977372, 'total_tokens': 978653, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1392, 'prompt_tokens': 977378, 'total_tokens': 978770, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 33s finish=stop err=None usage={'completion_tokens': 6974, 'prompt_tokens': 977361, 'total_tokens': 984335, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 30s finish=stop err=None usage={'completion_tokens': 6219, 'prompt_tokens': 977370, 'total_tokens': 983589, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 12:12:37] qa exit=0
+[2026-12-05 12:12:38] QA 1M DONE
+--- QA 977K TENSOR lanes+chunk EXACT AR (bin_wip_tns10) 12:13:08
+[2026-12-05 12:13:20] 1M load ok=1 mem 15252 MiB 15252 MiB 
+A1 314s finish=stop err=None usage={'completion_tokens': 802, 'prompt_tokens': 977403, 'total_tokens': 978205, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 631, 'prompt_tokens': 977376, 'total_tokens': 978007, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 825, 'prompt_tokens': 977399, 'total_tokens': 978224, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 6s finish=stop err=None usage={'completion_tokens': 1057, 'prompt_tokens': 977383, 'total_tokens': 978440, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 7s finish=stop err=None usage={'completion_tokens': 1460, 'prompt_tokens': 977380, 'total_tokens': 978840, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 987, 'prompt_tokens': 977387, 'total_tokens': 978374, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 5s finish=stop err=None usage={'completion_tokens': 943, 'prompt_tokens': 977371, 'total_tokens': 978314, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 7s finish=stop err=None usage={'completion_tokens': 1450, 'prompt_tokens': 977363, 'total_tokens': 978813, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1249, 'prompt_tokens': 977380, 'total_tokens': 978629, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 988, 'prompt_tokens': 977413, 'total_tokens': 978401, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1157, 'prompt_tokens': 977379, 'total_tokens': 978536, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 7s finish=stop err=None usage={'completion_tokens': 1430, 'prompt_tokens': 977378, 'total_tokens': 978808, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 5s finish=stop err=None usage={'completion_tokens': 1007, 'prompt_tokens': 977358, 'total_tokens': 978365, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 591, 'prompt_tokens': 977363, 'total_tokens': 977954, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 5s finish=stop err=None usage={'completion_tokens': 916, 'prompt_tokens': 977363, 'total_tokens': 978279, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 6s finish=stop err=None usage={'completion_tokens': 1224, 'prompt_tokens': 977354, 'total_tokens': 978578, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 8s finish=stop err=None usage={'completion_tokens': 1589, 'prompt_tokens': 977350, 'total_tokens': 978939, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 7s finish=stop err=None usage={'completion_tokens': 1422, 'prompt_tokens': 977358, 'total_tokens': 978780, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 10s finish=stop err=None usage={'completion_tokens': 1920, 'prompt_tokens': 977350, 'total_tokens': 979270, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 961, 'prompt_tokens': 977355, 'total_tokens': 978316, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 6s finish=stop err=None usage={'completion_tokens': 1135, 'prompt_tokens': 977374, 'total_tokens': 978509, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 894, 'prompt_tokens': 977372, 'total_tokens': 978266, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 14s finish=stop err=None usage={'completion_tokens': 2862, 'prompt_tokens': 977378, 'total_tokens': 980240, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 17s finish=stop err=None usage={'completion_tokens': 3516, 'prompt_tokens': 977361, 'total_tokens': 980877, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 10s finish=stop err=None usage={'completion_tokens': 1992, 'prompt_tokens': 977370, 'total_tokens': 979362, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 12:21:21] qa exit=0
+[2026-12-05 12:21:22] QA 1M DONE
+--- QA 977K TENSOR lanes+chunk Q8 outliers 4 (bin_wip_tns10) 12:22:03
+[2026-12-05 12:22:15] 1M load ok=1 mem 15252 MiB 15252 MiB 
+A1 217s finish=stop err=None usage={'completion_tokens': 654, 'prompt_tokens': 977403, 'total_tokens': 978057, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 625, 'prompt_tokens': 977376, 'total_tokens': 978001, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 6s finish=stop err=None usage={'completion_tokens': 1121, 'prompt_tokens': 977399, 'total_tokens': 978520, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 1001, 'prompt_tokens': 977383, 'total_tokens': 978384, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 8s finish=stop err=None usage={'completion_tokens': 1495, 'prompt_tokens': 977380, 'total_tokens': 978875, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 6s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1255, 'prompt_tokens': 977371, 'total_tokens': 978626, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 7s finish=stop err=None usage={'completion_tokens': 1309, 'prompt_tokens': 977363, 'total_tokens': 978672, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1200, 'prompt_tokens': 977380, 'total_tokens': 978580, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 1025, 'prompt_tokens': 977413, 'total_tokens': 978438, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 7s finish=stop err=None usage={'completion_tokens': 1334, 'prompt_tokens': 977379, 'total_tokens': 978713, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 6s finish=stop err=None usage={'completion_tokens': 1126, 'prompt_tokens': 977378, 'total_tokens': 978504, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 6s finish=stop err=None usage={'completion_tokens': 1217, 'prompt_tokens': 977358, 'total_tokens': 978575, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 5s finish=stop err=None usage={'completion_tokens': 902, 'prompt_tokens': 977363, 'total_tokens': 978265, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 690, 'prompt_tokens': 977363, 'total_tokens': 978053, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 860, 'prompt_tokens': 977354, 'total_tokens': 978214, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 6s finish=stop err=None usage={'completion_tokens': 1223, 'prompt_tokens': 977350, 'total_tokens': 978573, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1122, 'prompt_tokens': 977358, 'total_tokens': 978480, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 10s finish=stop err=None usage={'completion_tokens': 1873, 'prompt_tokens': 977350, 'total_tokens': 979223, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 877, 'prompt_tokens': 977355, 'total_tokens': 978232, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1415, 'prompt_tokens': 977374, 'total_tokens': 978789, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 6s finish=stop err=None usage={'completion_tokens': 1159, 'prompt_tokens': 977372, 'total_tokens': 978531, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 9s finish=stop err=None usage={'completion_tokens': 1751, 'prompt_tokens': 977378, 'total_tokens': 979129, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 22s finish=stop err=None usage={'completion_tokens': 4578, 'prompt_tokens': 977361, 'total_tokens': 981939, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 52s finish=stop err=None usage={'completion_tokens': 10778, 'prompt_tokens': 977370, 'total_tokens': 988148, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 12:29:21] qa exit=0
+[2026-12-05 12:29:22] QA 1M DONE
+--- QA 977K TENSOR full (topk64+q8prod+slotcache, exact AR) bin_wip_slotc 16:28:09
+[2026-12-05 16:28:31] 1M load ok=1 mem 15260 MiB 15260 MiB 
+A1 414s finish=stop err=None usage={'completion_tokens': 715, 'prompt_tokens': 977403, 'total_tokens': 978118, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 528, 'prompt_tokens': 977376, 'total_tokens': 977904, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 726, 'prompt_tokens': 977399, 'total_tokens': 978125, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 6s finish=stop err=None usage={'completion_tokens': 1191, 'prompt_tokens': 977383, 'total_tokens': 978574, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 7s finish=stop err=None usage={'completion_tokens': 1393, 'prompt_tokens': 977380, 'total_tokens': 978773, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1495, 'prompt_tokens': 977371, 'total_tokens': 978866, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 10s finish=stop err=None usage={'completion_tokens': 2114, 'prompt_tokens': 977363, 'total_tokens': 979477, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 7s finish=stop err=None usage={'completion_tokens': 1386, 'prompt_tokens': 977380, 'total_tokens': 978766, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977413, 'total_tokens': 978332, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1258, 'prompt_tokens': 977379, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 9s finish=stop err=None usage={'completion_tokens': 1524, 'prompt_tokens': 977378, 'total_tokens': 978902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 14s finish=stop err=None usage={'completion_tokens': 1477, 'prompt_tokens': 977358, 'total_tokens': 978835, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 541, 'prompt_tokens': 977363, 'total_tokens': 977904, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 828, 'prompt_tokens': 977363, 'total_tokens': 978191, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 6s finish=stop err=None usage={'completion_tokens': 1002, 'prompt_tokens': 977354, 'total_tokens': 978356, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 5s finish=stop err=None usage={'completion_tokens': 930, 'prompt_tokens': 977350, 'total_tokens': 978280, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 1010, 'prompt_tokens': 977358, 'total_tokens': 978368, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 4s finish=stop err=None usage={'completion_tokens': 723, 'prompt_tokens': 977350, 'total_tokens': 978073, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 7s finish=stop err=None usage={'completion_tokens': 1151, 'prompt_tokens': 977355, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1514, 'prompt_tokens': 977374, 'total_tokens': 978888, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 970, 'prompt_tokens': 977372, 'total_tokens': 978342, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1352, 'prompt_tokens': 977378, 'total_tokens': 978730, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 51s finish=stop err=None usage={'completion_tokens': 8643, 'prompt_tokens': 977361, 'total_tokens': 986004, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 10s finish=stop err=None usage={'completion_tokens': 1983, 'prompt_tokens': 977370, 'total_tokens': 979353, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 16:38:42] qa exit=0
+[2026-12-05 16:38:43] QA 1M DONE
+--- QA 977K TENSOR t4 (lane reuse + fast host input + scale_silu, exact AR) bin_wip_lanereuse 18:33:16
+[2026-12-05 18:33:28] 1M load ok=1 mem 15260 MiB 15260 MiB 
+A1 277s finish=stop err=None usage={'completion_tokens': 715, 'prompt_tokens': 977403, 'total_tokens': 978118, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 528, 'prompt_tokens': 977376, 'total_tokens': 977904, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 726, 'prompt_tokens': 977399, 'total_tokens': 978125, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 6s finish=stop err=None usage={'completion_tokens': 1191, 'prompt_tokens': 977383, 'total_tokens': 978574, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1393, 'prompt_tokens': 977380, 'total_tokens': 978773, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1495, 'prompt_tokens': 977371, 'total_tokens': 978866, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 10s finish=stop err=None usage={'completion_tokens': 2114, 'prompt_tokens': 977363, 'total_tokens': 979477, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1386, 'prompt_tokens': 977380, 'total_tokens': 978766, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977413, 'total_tokens': 978332, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1258, 'prompt_tokens': 977379, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 7s finish=stop err=None usage={'completion_tokens': 1524, 'prompt_tokens': 977378, 'total_tokens': 978902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1477, 'prompt_tokens': 977358, 'total_tokens': 978835, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 541, 'prompt_tokens': 977363, 'total_tokens': 977904, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 828, 'prompt_tokens': 977363, 'total_tokens': 978191, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 1002, 'prompt_tokens': 977354, 'total_tokens': 978356, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 4s finish=stop err=None usage={'completion_tokens': 930, 'prompt_tokens': 977350, 'total_tokens': 978280, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 1010, 'prompt_tokens': 977358, 'total_tokens': 978368, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 4s finish=stop err=None usage={'completion_tokens': 723, 'prompt_tokens': 977350, 'total_tokens': 978073, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1151, 'prompt_tokens': 977355, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1514, 'prompt_tokens': 977374, 'total_tokens': 978888, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 970, 'prompt_tokens': 977372, 'total_tokens': 978342, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 6s finish=stop err=None usage={'completion_tokens': 1352, 'prompt_tokens': 977378, 'total_tokens': 978730, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 37s finish=stop err=None usage={'completion_tokens': 8643, 'prompt_tokens': 977361, 'total_tokens': 986004, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 9s finish=stop err=None usage={'completion_tokens': 1983, 'prompt_tokens': 977370, 'total_tokens': 979353, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 18:40:49] qa exit=0
+[2026-12-05 18:40:50] QA 1M DONE
+--- QA 977K TENSOR t5 (BF16 async wire) bin_wip_q12 18:57:17
+[2026-12-05 18:57:29] 1M load ok=1 mem 15260 MiB 15260 MiB 
+A1 203s finish=stop err=None usage={'completion_tokens': 715, 'prompt_tokens': 977403, 'total_tokens': 978118, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 528, 'prompt_tokens': 977376, 'total_tokens': 977904, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 726, 'prompt_tokens': 977399, 'total_tokens': 978125, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 6s finish=stop err=None usage={'completion_tokens': 1191, 'prompt_tokens': 977383, 'total_tokens': 978574, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1393, 'prompt_tokens': 977380, 'total_tokens': 978773, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1495, 'prompt_tokens': 977371, 'total_tokens': 978866, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 9s finish=stop err=None usage={'completion_tokens': 2114, 'prompt_tokens': 977363, 'total_tokens': 979477, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1386, 'prompt_tokens': 977380, 'total_tokens': 978766, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977413, 'total_tokens': 978332, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1258, 'prompt_tokens': 977379, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 7s finish=stop err=None usage={'completion_tokens': 1524, 'prompt_tokens': 977378, 'total_tokens': 978902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1477, 'prompt_tokens': 977358, 'total_tokens': 978835, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 541, 'prompt_tokens': 977363, 'total_tokens': 977904, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 828, 'prompt_tokens': 977363, 'total_tokens': 978191, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 1002, 'prompt_tokens': 977354, 'total_tokens': 978356, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 4s finish=stop err=None usage={'completion_tokens': 930, 'prompt_tokens': 977350, 'total_tokens': 978280, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 1010, 'prompt_tokens': 977358, 'total_tokens': 978368, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 4s finish=stop err=None usage={'completion_tokens': 723, 'prompt_tokens': 977350, 'total_tokens': 978073, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1151, 'prompt_tokens': 977355, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 7s finish=stop err=None usage={'completion_tokens': 1514, 'prompt_tokens': 977374, 'total_tokens': 978888, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 970, 'prompt_tokens': 977372, 'total_tokens': 978342, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 6s finish=stop err=None usage={'completion_tokens': 1352, 'prompt_tokens': 977378, 'total_tokens': 978730, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 37s finish=stop err=None usage={'completion_tokens': 8643, 'prompt_tokens': 977361, 'total_tokens': 986004, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 9s finish=stop err=None usage={'completion_tokens': 1983, 'prompt_tokens': 977370, 'total_tokens': 979353, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 19:03:33] qa exit=0
+[2026-12-05 19:03:34] QA 1M DONE
+--- QA 977K TENSOR t5 + Q12 wire (block 64) bin_wip_q12 19:09:53
+[2026-12-05 19:10:05] 1M load ok=1 mem 15260 MiB 15260 MiB 
+A1 200s finish=stop err=None usage={'completion_tokens': 828, 'prompt_tokens': 977403, 'total_tokens': 978231, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 782, 'prompt_tokens': 977376, 'total_tokens': 978158, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 827, 'prompt_tokens': 977399, 'total_tokens': 978226, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 1083, 'prompt_tokens': 977383, 'total_tokens': 978466, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 5s finish=stop err=None usage={'completion_tokens': 1081, 'prompt_tokens': 977380, 'total_tokens': 978461, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 997, 'prompt_tokens': 977387, 'total_tokens': 978384, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 6s finish=stop err=None usage={'completion_tokens': 1359, 'prompt_tokens': 977371, 'total_tokens': 978730, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 5s finish=stop err=None usage={'completion_tokens': 1033, 'prompt_tokens': 977363, 'total_tokens': 978396, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 1141, 'prompt_tokens': 977380, 'total_tokens': 978521, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 1047, 'prompt_tokens': 977413, 'total_tokens': 978460, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 4s finish=stop err=None usage={'completion_tokens': 757, 'prompt_tokens': 977379, 'total_tokens': 978136, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 6s finish=stop err=None usage={'completion_tokens': 1272, 'prompt_tokens': 977378, 'total_tokens': 978650, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1432, 'prompt_tokens': 977358, 'total_tokens': 978790, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 6s finish=stop err=None usage={'completion_tokens': 1307, 'prompt_tokens': 977363, 'total_tokens': 978670, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 829, 'prompt_tokens': 977363, 'total_tokens': 978192, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 960, 'prompt_tokens': 977354, 'total_tokens': 978314, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 7s finish=stop err=None usage={'completion_tokens': 1622, 'prompt_tokens': 977350, 'total_tokens': 978972, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 944, 'prompt_tokens': 977358, 'total_tokens': 978302, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 5s finish=stop err=None usage={'completion_tokens': 1124, 'prompt_tokens': 977350, 'total_tokens': 978474, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 4s finish=stop err=None usage={'completion_tokens': 873, 'prompt_tokens': 977355, 'total_tokens': 978228, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 4s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977374, 'total_tokens': 978327, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 4s finish=stop err=None usage={'completion_tokens': 760, 'prompt_tokens': 977372, 'total_tokens': 978132, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 5s finish=stop err=None usage={'completion_tokens': 1102, 'prompt_tokens': 977378, 'total_tokens': 978480, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 9s finish=stop err=None usage={'completion_tokens': 2029, 'prompt_tokens': 977361, 'total_tokens': 979390, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 26s finish=stop err=None usage={'completion_tokens': 6024, 'prompt_tokens': 977370, 'total_tokens': 983394, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 19:15:51] qa exit=0
+[2026-12-05 19:15:52] QA 1M DONE
+--- QA 977K TENSOR t7 (-ub 512, sel chunk 128, sampled top-k, evict 1s) bin_wip_t9 20:17:33
+[2026-12-05 20:17:45] 1M load ok=1 mem 15096 MiB 15096 MiB 
+A1 159s finish=stop err=None usage={'completion_tokens': 986, 'prompt_tokens': 977403, 'total_tokens': 978389, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 722, 'prompt_tokens': 977376, 'total_tokens': 978098, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 848, 'prompt_tokens': 977399, 'total_tokens': 978247, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 4s finish=stop err=None usage={'completion_tokens': 775, 'prompt_tokens': 977383, 'total_tokens': 978158, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 5s finish=stop err=None usage={'completion_tokens': 920, 'prompt_tokens': 977380, 'total_tokens': 978300, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1004, 'prompt_tokens': 977387, 'total_tokens': 978391, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 10s finish=stop err=None usage={'completion_tokens': 2221, 'prompt_tokens': 977371, 'total_tokens': 979592, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 5s finish=stop err=None usage={'completion_tokens': 915, 'prompt_tokens': 977363, 'total_tokens': 978278, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 7s finish=stop err=None usage={'completion_tokens': 1403, 'prompt_tokens': 977380, 'total_tokens': 978783, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 8s finish=stop err=None usage={'completion_tokens': 1688, 'prompt_tokens': 977413, 'total_tokens': 979101, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1232, 'prompt_tokens': 977379, 'total_tokens': 978611, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 7s finish=stop err=None usage={'completion_tokens': 1537, 'prompt_tokens': 977378, 'total_tokens': 978915, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 9s finish=stop err=None usage={'completion_tokens': 1933, 'prompt_tokens': 977358, 'total_tokens': 979291, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 639, 'prompt_tokens': 977363, 'total_tokens': 978002, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 5s finish=stop err=None usage={'completion_tokens': 1018, 'prompt_tokens': 977363, 'total_tokens': 978381, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 4s finish=stop err=None usage={'completion_tokens': 860, 'prompt_tokens': 977354, 'total_tokens': 978214, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 6s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977350, 'total_tokens': 978555, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 4s finish=stop err=None usage={'completion_tokens': 843, 'prompt_tokens': 977358, 'total_tokens': 978201, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 8s finish=stop err=None usage={'completion_tokens': 1587, 'prompt_tokens': 977350, 'total_tokens': 978937, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 990, 'prompt_tokens': 977355, 'total_tokens': 978345, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 6s finish=stop err=None usage={'completion_tokens': 1307, 'prompt_tokens': 977374, 'total_tokens': 978681, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 902, 'prompt_tokens': 977372, 'total_tokens': 978274, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 8s finish=stop err=None usage={'completion_tokens': 1737, 'prompt_tokens': 977378, 'total_tokens': 979115, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 42s finish=stop err=None usage={'completion_tokens': 9619, 'prompt_tokens': 977361, 'total_tokens': 986980, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 21s finish=stop err=None usage={'completion_tokens': 4637, 'prompt_tokens': 977370, 'total_tokens': 982007, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 20:23:34] qa exit=0
+[2026-12-05 20:23:36] QA 1M DONE
+--- QA 977K TENSOR t7b (-ub 512, sel chunk 128, AR overlap off, sampled top-k, evict 1s) bin_wip_t12 20:48:15
+[2026-12-05 20:48:27] 1M load ok=1 mem 15096 MiB 15096 MiB 
+A1 159s finish=stop err=None usage={'completion_tokens': 1104, 'prompt_tokens': 977403, 'total_tokens': 978507, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 2s finish=stop err=None usage={'completion_tokens': 286, 'prompt_tokens': 977376, 'total_tokens': 977662, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 987, 'prompt_tokens': 977399, 'total_tokens': 978386, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 4s finish=stop err=None usage={'completion_tokens': 868, 'prompt_tokens': 977383, 'total_tokens': 978251, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1255, 'prompt_tokens': 977380, 'total_tokens': 978635, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977387, 'total_tokens': 978306, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1547, 'prompt_tokens': 977371, 'total_tokens': 978918, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 6s finish=stop err=None usage={'completion_tokens': 1251, 'prompt_tokens': 977363, 'total_tokens': 978614, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 1075, 'prompt_tokens': 977380, 'total_tokens': 978455, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 1144, 'prompt_tokens': 977413, 'total_tokens': 978557, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 8s finish=stop err=None usage={'completion_tokens': 1608, 'prompt_tokens': 977379, 'total_tokens': 978987, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 10s finish=stop err=None usage={'completion_tokens': 2054, 'prompt_tokens': 977378, 'total_tokens': 979432, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1534, 'prompt_tokens': 977358, 'total_tokens': 978892, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 6s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977363, 'total_tokens': 978568, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 756, 'prompt_tokens': 977363, 'total_tokens': 978119, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 907, 'prompt_tokens': 977354, 'total_tokens': 978261, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 33s finish=stop err=None usage={'completion_tokens': 7384, 'prompt_tokens': 977350, 'total_tokens': 984734, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1278, 'prompt_tokens': 977358, 'total_tokens': 978636, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 6s finish=stop err=None usage={'completion_tokens': 1252, 'prompt_tokens': 977350, 'total_tokens': 978602, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1210, 'prompt_tokens': 977355, 'total_tokens': 978565, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 5s finish=stop err=None usage={'completion_tokens': 1086, 'prompt_tokens': 977374, 'total_tokens': 978460, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 6s finish=stop err=None usage={'completion_tokens': 1265, 'prompt_tokens': 977372, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1472, 'prompt_tokens': 977378, 'total_tokens': 978850, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 10s finish=stop err=None usage={'completion_tokens': 2288, 'prompt_tokens': 977361, 'total_tokens': 979649, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 27s finish=stop err=None usage={'completion_tokens': 6032, 'prompt_tokens': 977370, 'total_tokens': 983402, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 20:54:19] qa exit=0
+[2026-12-05 20:54:20] QA 1M DONE
+--- QA 977K TENSOR t7c (-ub 512, sel chunk 64, AR overlap off, sampled top-k, evict 1s) bin_wip_t12 20:54:55
+[2026-12-05 20:55:07] 1M load ok=1 mem 15000 MiB 15000 MiB 
+A1 161s finish=None err=None usage=None
+A2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+A3 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+A4 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+A5 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+A6 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+A7 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+A8 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+B1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+B2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+B3 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+B4 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+B5 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+C1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+C2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+D1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+D2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+E1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+E2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+F1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+F2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+G1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+G2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+H1 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+H2 0s finish=None err=URLError(ConnectionRefusedError(111, 'Connection refused')) usage=None
+[2026-12-05 20:57:48] qa exit=0
+[2026-12-05 20:57:49] QA 1M DONE
+--- QA 977K TENSOR t7c2 (-ub 512, sel chunk 64, AR overlap off, remainder fix) bin_wip_t13 20:58:49
+[2026-12-05 20:59:02] 1M load ok=1 mem 15000 MiB 15000 MiB 
+A1 165s finish=stop err=None usage={'completion_tokens': 1104, 'prompt_tokens': 977403, 'total_tokens': 978507, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 2s finish=stop err=None usage={'completion_tokens': 286, 'prompt_tokens': 977376, 'total_tokens': 977662, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 987, 'prompt_tokens': 977399, 'total_tokens': 978386, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 4s finish=stop err=None usage={'completion_tokens': 868, 'prompt_tokens': 977383, 'total_tokens': 978251, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1255, 'prompt_tokens': 977380, 'total_tokens': 978635, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977387, 'total_tokens': 978306, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 1547, 'prompt_tokens': 977371, 'total_tokens': 978918, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 6s finish=stop err=None usage={'completion_tokens': 1251, 'prompt_tokens': 977363, 'total_tokens': 978614, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 1075, 'prompt_tokens': 977380, 'total_tokens': 978455, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 5s finish=stop err=None usage={'completion_tokens': 1040, 'prompt_tokens': 977413, 'total_tokens': 978453, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 7s finish=stop err=None usage={'completion_tokens': 1608, 'prompt_tokens': 977379, 'total_tokens': 978987, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 9s finish=stop err=None usage={'completion_tokens': 2054, 'prompt_tokens': 977378, 'total_tokens': 979432, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1534, 'prompt_tokens': 977358, 'total_tokens': 978892, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 6s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977363, 'total_tokens': 978568, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 756, 'prompt_tokens': 977363, 'total_tokens': 978119, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 907, 'prompt_tokens': 977354, 'total_tokens': 978261, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 32s finish=stop err=None usage={'completion_tokens': 7384, 'prompt_tokens': 977350, 'total_tokens': 984734, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1278, 'prompt_tokens': 977358, 'total_tokens': 978636, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 6s finish=stop err=None usage={'completion_tokens': 1252, 'prompt_tokens': 977350, 'total_tokens': 978602, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1210, 'prompt_tokens': 977355, 'total_tokens': 978565, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 5s finish=stop err=None usage={'completion_tokens': 1086, 'prompt_tokens': 977374, 'total_tokens': 978460, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 6s finish=stop err=None usage={'completion_tokens': 1265, 'prompt_tokens': 977372, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1472, 'prompt_tokens': 977378, 'total_tokens': 978850, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 10s finish=stop err=None usage={'completion_tokens': 2288, 'prompt_tokens': 977361, 'total_tokens': 979649, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 27s finish=stop err=None usage={'completion_tokens': 6032, 'prompt_tokens': 977370, 'total_tokens': 983402, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-05 21:04:54] qa exit=0
+[2026-12-05 21:04:56] QA 1M DONE
+--- QA 977K TENSOR t10 + PLE conv shift (-ub 512, 2 lanes) bin_wip_t28_ur 09:17:01
+[2026-12-06 09:17:18] 1M load ok=1 mem 14998 MiB 14998 MiB 
+A1 140s finish=stop err=None usage={'completion_tokens': 793, 'prompt_tokens': 977403, 'total_tokens': 978196, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 658, 'prompt_tokens': 977376, 'total_tokens': 978034, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 6s finish=stop err=None usage={'completion_tokens': 1121, 'prompt_tokens': 977399, 'total_tokens': 978520, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 7s finish=stop err=None usage={'completion_tokens': 1439, 'prompt_tokens': 977383, 'total_tokens': 978822, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 7s finish=stop err=None usage={'completion_tokens': 1315, 'prompt_tokens': 977380, 'total_tokens': 978695, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 880, 'prompt_tokens': 977387, 'total_tokens': 978267, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 6s finish=stop err=None usage={'completion_tokens': 1123, 'prompt_tokens': 977371, 'total_tokens': 978494, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 6s finish=stop err=None usage={'completion_tokens': 1043, 'prompt_tokens': 977363, 'total_tokens': 978406, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 905, 'prompt_tokens': 977380, 'total_tokens': 978285, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 7s finish=stop err=None usage={'completion_tokens': 1327, 'prompt_tokens': 977413, 'total_tokens': 978740, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 6s finish=stop err=None usage={'completion_tokens': 1254, 'prompt_tokens': 977379, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 8s finish=stop err=None usage={'completion_tokens': 1626, 'prompt_tokens': 977378, 'total_tokens': 979004, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1436, 'prompt_tokens': 977358, 'total_tokens': 978794, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 622, 'prompt_tokens': 977363, 'total_tokens': 977985, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 639, 'prompt_tokens': 977363, 'total_tokens': 978002, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 841, 'prompt_tokens': 977354, 'total_tokens': 978195, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 12s finish=stop err=None usage={'completion_tokens': 2398, 'prompt_tokens': 977350, 'total_tokens': 979748, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1067, 'prompt_tokens': 977358, 'total_tokens': 978425, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 10s finish=stop err=None usage={'completion_tokens': 1838, 'prompt_tokens': 977350, 'total_tokens': 979188, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 1009, 'prompt_tokens': 977355, 'total_tokens': 978364, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 5s finish=stop err=None usage={'completion_tokens': 854, 'prompt_tokens': 977374, 'total_tokens': 978228, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 4s finish=stop err=None usage={'completion_tokens': 828, 'prompt_tokens': 977372, 'total_tokens': 978200, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 10s finish=stop err=None usage={'completion_tokens': 2022, 'prompt_tokens': 977378, 'total_tokens': 979400, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 13s finish=stop err=None usage={'completion_tokens': 2751, 'prompt_tokens': 977361, 'total_tokens': 980112, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 53s finish=stop err=None usage={'completion_tokens': 11410, 'prompt_tokens': 977370, 'total_tokens': 988780, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-06 09:23:03] qa exit=0
+[2026-12-06 09:23:04] QA 1M DONE
+--- QA 977K TENSOR t10 (-ub 512, 2 lanes) bin_wip_t27_ur 09:23:46
+[2026-12-06 09:23:59] 1M load ok=1 mem 14998 MiB 14998 MiB 
+A1 139s finish=stop err=None usage={'completion_tokens': 1104, 'prompt_tokens': 977403, 'total_tokens': 978507, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 2s finish=stop err=None usage={'completion_tokens': 286, 'prompt_tokens': 977376, 'total_tokens': 977662, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 987, 'prompt_tokens': 977399, 'total_tokens': 978386, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 4s finish=stop err=None usage={'completion_tokens': 868, 'prompt_tokens': 977383, 'total_tokens': 978251, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1255, 'prompt_tokens': 977380, 'total_tokens': 978635, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977387, 'total_tokens': 978306, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 8s finish=stop err=None usage={'completion_tokens': 1547, 'prompt_tokens': 977371, 'total_tokens': 978918, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 6s finish=stop err=None usage={'completion_tokens': 1251, 'prompt_tokens': 977363, 'total_tokens': 978614, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 1075, 'prompt_tokens': 977380, 'total_tokens': 978455, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 6s finish=stop err=None usage={'completion_tokens': 1144, 'prompt_tokens': 977413, 'total_tokens': 978557, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 8s finish=stop err=None usage={'completion_tokens': 1608, 'prompt_tokens': 977379, 'total_tokens': 978987, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 10s finish=stop err=None usage={'completion_tokens': 2054, 'prompt_tokens': 977378, 'total_tokens': 979432, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 8s finish=stop err=None usage={'completion_tokens': 1534, 'prompt_tokens': 977358, 'total_tokens': 978892, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 6s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977363, 'total_tokens': 978568, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 756, 'prompt_tokens': 977363, 'total_tokens': 978119, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 907, 'prompt_tokens': 977354, 'total_tokens': 978261, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 33s finish=stop err=None usage={'completion_tokens': 7384, 'prompt_tokens': 977350, 'total_tokens': 984734, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1278, 'prompt_tokens': 977358, 'total_tokens': 978636, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 6s finish=stop err=None usage={'completion_tokens': 1252, 'prompt_tokens': 977350, 'total_tokens': 978602, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1210, 'prompt_tokens': 977355, 'total_tokens': 978565, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 6s finish=stop err=None usage={'completion_tokens': 1086, 'prompt_tokens': 977374, 'total_tokens': 978460, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 6s finish=stop err=None usage={'completion_tokens': 1265, 'prompt_tokens': 977372, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 8s finish=stop err=None usage={'completion_tokens': 1472, 'prompt_tokens': 977378, 'total_tokens': 978850, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 11s finish=stop err=None usage={'completion_tokens': 2288, 'prompt_tokens': 977361, 'total_tokens': 979649, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 28s finish=stop err=None usage={'completion_tokens': 6032, 'prompt_tokens': 977370, 'total_tokens': 983402, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-06 09:29:35] qa exit=0
+[2026-12-06 09:29:36] QA 1M DONE
+--- QA 977K TENSOR t10 (-ub 512, 3 lanes) bin_wip_t27_ur 09:29:36
+[2026-12-06 09:29:50] 1M load ok=1 mem 15326 MiB 15326 MiB 
+A1 128s finish=stop err=None usage={'completion_tokens': 1104, 'prompt_tokens': 977403, 'total_tokens': 978507, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 2s finish=stop err=None usage={'completion_tokens': 286, 'prompt_tokens': 977376, 'total_tokens': 977662, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 987, 'prompt_tokens': 977399, 'total_tokens': 978386, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 4s finish=stop err=None usage={'completion_tokens': 868, 'prompt_tokens': 977383, 'total_tokens': 978251, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1255, 'prompt_tokens': 977380, 'total_tokens': 978635, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 919, 'prompt_tokens': 977387, 'total_tokens': 978306, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 8s finish=stop err=None usage={'completion_tokens': 1547, 'prompt_tokens': 977371, 'total_tokens': 978918, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 6s finish=stop err=None usage={'completion_tokens': 1251, 'prompt_tokens': 977363, 'total_tokens': 978614, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 5s finish=stop err=None usage={'completion_tokens': 1075, 'prompt_tokens': 977380, 'total_tokens': 978455, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 6s finish=stop err=None usage={'completion_tokens': 1144, 'prompt_tokens': 977413, 'total_tokens': 978557, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 8s finish=stop err=None usage={'completion_tokens': 1608, 'prompt_tokens': 977379, 'total_tokens': 978987, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 10s finish=stop err=None usage={'completion_tokens': 2054, 'prompt_tokens': 977378, 'total_tokens': 979432, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 8s finish=stop err=None usage={'completion_tokens': 1534, 'prompt_tokens': 977358, 'total_tokens': 978892, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 6s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977363, 'total_tokens': 978568, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 756, 'prompt_tokens': 977363, 'total_tokens': 978119, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 907, 'prompt_tokens': 977354, 'total_tokens': 978261, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 33s finish=stop err=None usage={'completion_tokens': 7384, 'prompt_tokens': 977350, 'total_tokens': 984734, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1278, 'prompt_tokens': 977358, 'total_tokens': 978636, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 6s finish=stop err=None usage={'completion_tokens': 1252, 'prompt_tokens': 977350, 'total_tokens': 978602, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1210, 'prompt_tokens': 977355, 'total_tokens': 978565, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 6s finish=stop err=None usage={'completion_tokens': 1086, 'prompt_tokens': 977374, 'total_tokens': 978460, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 6s finish=stop err=None usage={'completion_tokens': 1265, 'prompt_tokens': 977372, 'total_tokens': 978637, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1472, 'prompt_tokens': 977378, 'total_tokens': 978850, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 10s finish=stop err=None usage={'completion_tokens': 2288, 'prompt_tokens': 977361, 'total_tokens': 979649, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 27s finish=stop err=None usage={'completion_tokens': 6032, 'prompt_tokens': 977370, 'total_tokens': 983402, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-06 09:35:13] qa exit=0
+[2026-12-06 09:35:14] QA 1M DONE
+--- QA 977K TENSOR t31 go (-ub 512, 2 lanes) bin_wip_t31_ur 16:17:04
+[2026-12-06 16:20:27] 1M load ok=1 mem 14998 MiB 14998 MiB 
+A1 250s finish=stop err=None usage={'completion_tokens': 711, 'prompt_tokens': 977403, 'total_tokens': 978114, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 6s finish=stop err=None usage={'completion_tokens': 526, 'prompt_tokens': 977376, 'total_tokens': 977902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 9s finish=stop err=None usage={'completion_tokens': 934, 'prompt_tokens': 977399, 'total_tokens': 978333, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 14s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977383, 'total_tokens': 978336, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 19s finish=stop err=None usage={'completion_tokens': 1253, 'prompt_tokens': 977380, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 10s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 10s finish=stop err=None usage={'completion_tokens': 983, 'prompt_tokens': 977371, 'total_tokens': 978354, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 41s finish=stop err=None usage={'completion_tokens': 4583, 'prompt_tokens': 977363, 'total_tokens': 981946, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 15s finish=stop err=None usage={'completion_tokens': 1288, 'prompt_tokens': 977380, 'total_tokens': 978668, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 12s finish=stop err=None usage={'completion_tokens': 839, 'prompt_tokens': 977413, 'total_tokens': 978252, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 10s finish=stop err=None usage={'completion_tokens': 683, 'prompt_tokens': 977379, 'total_tokens': 978062, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 19s finish=stop err=None usage={'completion_tokens': 1726, 'prompt_tokens': 977378, 'total_tokens': 979104, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 19s finish=stop err=None usage={'completion_tokens': 1657, 'prompt_tokens': 977358, 'total_tokens': 979015, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 16s finish=stop err=None usage={'completion_tokens': 759, 'prompt_tokens': 977363, 'total_tokens': 978122, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 12s finish=stop err=None usage={'completion_tokens': 827, 'prompt_tokens': 977363, 'total_tokens': 978190, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 14s finish=stop err=None usage={'completion_tokens': 1152, 'prompt_tokens': 977354, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 39s finish=stop err=None usage={'completion_tokens': 3323, 'prompt_tokens': 977350, 'total_tokens': 980673, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 16s finish=stop err=None usage={'completion_tokens': 1060, 'prompt_tokens': 977358, 'total_tokens': 978418, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 29s finish=stop err=None usage={'completion_tokens': 1169, 'prompt_tokens': 977350, 'total_tokens': 978519, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 21s finish=stop err=None usage={'completion_tokens': 1065, 'prompt_tokens': 977355, 'total_tokens': 978420, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 25s finish=stop err=None usage={'completion_tokens': 2067, 'prompt_tokens': 977374, 'total_tokens': 979441, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 10s finish=stop err=None usage={'completion_tokens': 700, 'prompt_tokens': 977372, 'total_tokens': 978072, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 24s finish=stop err=None usage={'completion_tokens': 1560, 'prompt_tokens': 977378, 'total_tokens': 978938, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 28s finish=stop err=None usage={'completion_tokens': 1845, 'prompt_tokens': 977361, 'total_tokens': 979206, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 75s finish=stop err=None usage={'completion_tokens': 6377, 'prompt_tokens': 977370, 'total_tokens': 983747, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-06 16:32:49] qa exit=0
+[2026-12-06 16:32:54] QA 1M DONE
+--- QA 977K TENSOR t31 split (-ub 512, 2 lanes) bin_wip_t31_ur 16:32:55
+[2026-12-06 16:35:37] 1M load ok=1 mem 15002 MiB 15002 MiB 
+A1 284s finish=stop err=None usage={'completion_tokens': 711, 'prompt_tokens': 977403, 'total_tokens': 978114, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 4s finish=stop err=None usage={'completion_tokens': 526, 'prompt_tokens': 977376, 'total_tokens': 977902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 7s finish=stop err=None usage={'completion_tokens': 934, 'prompt_tokens': 977399, 'total_tokens': 978333, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 6s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977383, 'total_tokens': 978336, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 8s finish=stop err=None usage={'completion_tokens': 1253, 'prompt_tokens': 977380, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 7s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 7s finish=stop err=None usage={'completion_tokens': 983, 'prompt_tokens': 977371, 'total_tokens': 978354, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 25s finish=stop err=None usage={'completion_tokens': 4583, 'prompt_tokens': 977363, 'total_tokens': 981946, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 8s finish=stop err=None usage={'completion_tokens': 1288, 'prompt_tokens': 977380, 'total_tokens': 978668, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 6s finish=stop err=None usage={'completion_tokens': 839, 'prompt_tokens': 977413, 'total_tokens': 978252, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 5s finish=stop err=None usage={'completion_tokens': 683, 'prompt_tokens': 977379, 'total_tokens': 978062, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 11s finish=stop err=None usage={'completion_tokens': 1726, 'prompt_tokens': 977378, 'total_tokens': 979104, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 10s finish=stop err=None usage={'completion_tokens': 1657, 'prompt_tokens': 977358, 'total_tokens': 979015, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 5s finish=stop err=None usage={'completion_tokens': 759, 'prompt_tokens': 977363, 'total_tokens': 978122, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 6s finish=stop err=None usage={'completion_tokens': 827, 'prompt_tokens': 977363, 'total_tokens': 978190, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 8s finish=stop err=None usage={'completion_tokens': 1152, 'prompt_tokens': 977354, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 17s finish=stop err=None usage={'completion_tokens': 3323, 'prompt_tokens': 977350, 'total_tokens': 980673, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1060, 'prompt_tokens': 977358, 'total_tokens': 978418, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 7s finish=stop err=None usage={'completion_tokens': 1169, 'prompt_tokens': 977350, 'total_tokens': 978519, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 7s finish=stop err=None usage={'completion_tokens': 1065, 'prompt_tokens': 977355, 'total_tokens': 978420, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 11s finish=stop err=None usage={'completion_tokens': 2067, 'prompt_tokens': 977374, 'total_tokens': 979441, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 4s finish=stop err=None usage={'completion_tokens': 700, 'prompt_tokens': 977372, 'total_tokens': 978072, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 9s finish=stop err=None usage={'completion_tokens': 1560, 'prompt_tokens': 977378, 'total_tokens': 978938, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 9s finish=stop err=None usage={'completion_tokens': 1845, 'prompt_tokens': 977361, 'total_tokens': 979206, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 32s finish=stop err=None usage={'completion_tokens': 6377, 'prompt_tokens': 977370, 'total_tokens': 983747, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-06 16:44:07] qa exit=0
+[2026-12-06 16:44:09] QA 1M DONE
+--- QA 977K TENSOR t34 l3split (-ub 512, 2 lanes) bin_wip_t34_ur 09:46:47
+[2026-12-07 09:46:59] 1M load ok=1 mem 15176 MiB 15176 MiB 
+A1 126s finish=stop err=None usage={'completion_tokens': 711, 'prompt_tokens': 977403, 'total_tokens': 978114, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 526, 'prompt_tokens': 977376, 'total_tokens': 977902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 5s finish=stop err=None usage={'completion_tokens': 934, 'prompt_tokens': 977399, 'total_tokens': 978333, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977383, 'total_tokens': 978336, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1253, 'prompt_tokens': 977380, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 5s finish=stop err=None usage={'completion_tokens': 983, 'prompt_tokens': 977371, 'total_tokens': 978354, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 21s finish=stop err=None usage={'completion_tokens': 4583, 'prompt_tokens': 977363, 'total_tokens': 981946, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1288, 'prompt_tokens': 977380, 'total_tokens': 978668, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 839, 'prompt_tokens': 977413, 'total_tokens': 978252, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 4s finish=stop err=None usage={'completion_tokens': 683, 'prompt_tokens': 977379, 'total_tokens': 978062, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 9s finish=stop err=None usage={'completion_tokens': 1726, 'prompt_tokens': 977378, 'total_tokens': 979104, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 8s finish=stop err=None usage={'completion_tokens': 1657, 'prompt_tokens': 977358, 'total_tokens': 979015, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 4s finish=stop err=None usage={'completion_tokens': 759, 'prompt_tokens': 977363, 'total_tokens': 978122, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 827, 'prompt_tokens': 977363, 'total_tokens': 978190, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 6s finish=stop err=None usage={'completion_tokens': 1152, 'prompt_tokens': 977354, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 16s finish=stop err=None usage={'completion_tokens': 3323, 'prompt_tokens': 977350, 'total_tokens': 980673, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1060, 'prompt_tokens': 977358, 'total_tokens': 978418, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 6s finish=stop err=None usage={'completion_tokens': 1169, 'prompt_tokens': 977350, 'total_tokens': 978519, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 6s finish=stop err=None usage={'completion_tokens': 1065, 'prompt_tokens': 977355, 'total_tokens': 978420, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 10s finish=stop err=None usage={'completion_tokens': 2067, 'prompt_tokens': 977374, 'total_tokens': 979441, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 4s finish=stop err=None usage={'completion_tokens': 700, 'prompt_tokens': 977372, 'total_tokens': 978072, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 8s finish=stop err=None usage={'completion_tokens': 1560, 'prompt_tokens': 977378, 'total_tokens': 978938, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 9s finish=stop err=None usage={'completion_tokens': 1845, 'prompt_tokens': 977361, 'total_tokens': 979206, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 30s finish=stop err=None usage={'completion_tokens': 6377, 'prompt_tokens': 977370, 'total_tokens': 983747, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-07 09:52:16] qa exit=0
+[2026-12-07 09:52:17] QA 1M DONE
+--- QA 977K TENSOR t39 l3split (-ub 512, 2 lanes) bin_wip_t39_ur 12:58:16
+[2026-12-07 12:58:28] 1M load ok=1 mem 15176 MiB 15176 MiB 
+A1 115s finish=stop err=None usage={'completion_tokens': 711, 'prompt_tokens': 977403, 'total_tokens': 978114, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 526, 'prompt_tokens': 977376, 'total_tokens': 977902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 934, 'prompt_tokens': 977399, 'total_tokens': 978333, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977383, 'total_tokens': 978336, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1253, 'prompt_tokens': 977380, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 5s finish=stop err=None usage={'completion_tokens': 983, 'prompt_tokens': 977371, 'total_tokens': 978354, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 19s finish=stop err=None usage={'completion_tokens': 4583, 'prompt_tokens': 977363, 'total_tokens': 981946, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1288, 'prompt_tokens': 977380, 'total_tokens': 978668, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 839, 'prompt_tokens': 977413, 'total_tokens': 978252, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 3s finish=stop err=None usage={'completion_tokens': 683, 'prompt_tokens': 977379, 'total_tokens': 978062, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 8s finish=stop err=None usage={'completion_tokens': 1726, 'prompt_tokens': 977378, 'total_tokens': 979104, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 8s finish=stop err=None usage={'completion_tokens': 1657, 'prompt_tokens': 977358, 'total_tokens': 979015, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 4s finish=stop err=None usage={'completion_tokens': 759, 'prompt_tokens': 977363, 'total_tokens': 978122, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 827, 'prompt_tokens': 977363, 'total_tokens': 978190, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 6s finish=stop err=None usage={'completion_tokens': 1152, 'prompt_tokens': 977354, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 14s finish=stop err=None usage={'completion_tokens': 3323, 'prompt_tokens': 977350, 'total_tokens': 980673, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 1060, 'prompt_tokens': 977358, 'total_tokens': 978418, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 5s finish=stop err=None usage={'completion_tokens': 1169, 'prompt_tokens': 977350, 'total_tokens': 978519, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 1065, 'prompt_tokens': 977355, 'total_tokens': 978420, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 9s finish=stop err=None usage={'completion_tokens': 2067, 'prompt_tokens': 977374, 'total_tokens': 979441, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 4s finish=stop err=None usage={'completion_tokens': 700, 'prompt_tokens': 977372, 'total_tokens': 978072, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1560, 'prompt_tokens': 977378, 'total_tokens': 978938, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 8s finish=stop err=None usage={'completion_tokens': 1845, 'prompt_tokens': 977361, 'total_tokens': 979206, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 27s finish=stop err=None usage={'completion_tokens': 6377, 'prompt_tokens': 977370, 'total_tokens': 983747, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-07 13:03:17] qa exit=0
+[2026-12-07 13:03:18] QA 1M DONE
+--- QA 977K TENSOR t40 l3split (-ub 512, 2 lanes) bin_wip_t40_ur 13:45:04
+[2026-12-07 13:45:16] 1M load ok=1 mem 14906 MiB 14906 MiB 
+A1 111s finish=stop err=None usage={'completion_tokens': 711, 'prompt_tokens': 977403, 'total_tokens': 978114, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 3s finish=stop err=None usage={'completion_tokens': 526, 'prompt_tokens': 977376, 'total_tokens': 977902, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 934, 'prompt_tokens': 977399, 'total_tokens': 978333, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 4s finish=stop err=None usage={'completion_tokens': 953, 'prompt_tokens': 977383, 'total_tokens': 978336, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 6s finish=stop err=None usage={'completion_tokens': 1253, 'prompt_tokens': 977380, 'total_tokens': 978633, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 5s finish=stop err=None usage={'completion_tokens': 1023, 'prompt_tokens': 977387, 'total_tokens': 978410, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 5s finish=stop err=None usage={'completion_tokens': 983, 'prompt_tokens': 977371, 'total_tokens': 978354, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 19s finish=stop err=None usage={'completion_tokens': 4583, 'prompt_tokens': 977363, 'total_tokens': 981946, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 6s finish=stop err=None usage={'completion_tokens': 1288, 'prompt_tokens': 977380, 'total_tokens': 978668, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 4s finish=stop err=None usage={'completion_tokens': 839, 'prompt_tokens': 977413, 'total_tokens': 978252, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 3s finish=stop err=None usage={'completion_tokens': 683, 'prompt_tokens': 977379, 'total_tokens': 978062, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 8s finish=stop err=None usage={'completion_tokens': 1726, 'prompt_tokens': 977378, 'total_tokens': 979104, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 7s finish=stop err=None usage={'completion_tokens': 1657, 'prompt_tokens': 977358, 'total_tokens': 979015, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 4s finish=stop err=None usage={'completion_tokens': 759, 'prompt_tokens': 977363, 'total_tokens': 978122, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 827, 'prompt_tokens': 977363, 'total_tokens': 978190, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 5s finish=stop err=None usage={'completion_tokens': 1152, 'prompt_tokens': 977354, 'total_tokens': 978506, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 14s finish=stop err=None usage={'completion_tokens': 3323, 'prompt_tokens': 977350, 'total_tokens': 980673, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 5s finish=stop err=None usage={'completion_tokens': 1060, 'prompt_tokens': 977358, 'total_tokens': 978418, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 5s finish=stop err=None usage={'completion_tokens': 1169, 'prompt_tokens': 977350, 'total_tokens': 978519, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 5s finish=stop err=None usage={'completion_tokens': 1065, 'prompt_tokens': 977355, 'total_tokens': 978420, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 9s finish=stop err=None usage={'completion_tokens': 2067, 'prompt_tokens': 977374, 'total_tokens': 979441, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 3s finish=stop err=None usage={'completion_tokens': 700, 'prompt_tokens': 977372, 'total_tokens': 978072, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 7s finish=stop err=None usage={'completion_tokens': 1560, 'prompt_tokens': 977378, 'total_tokens': 978938, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 8s finish=stop err=None usage={'completion_tokens': 1845, 'prompt_tokens': 977361, 'total_tokens': 979206, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 27s finish=stop err=None usage={'completion_tokens': 6377, 'prompt_tokens': 977370, 'total_tokens': 983747, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-07 13:49:58] qa exit=0
+[2026-12-07 13:49:59] QA 1M DONE
+--- QA 977K TENSOR t43 l3split (-ub 512, 2 lanes) bin_wip_t43_ur 15:12:59
+[2026-12-07 15:13:11] 1M load ok=1 mem 14906 MiB 14906 MiB 
+A1 111s finish=stop err=None usage={'completion_tokens': 695, 'prompt_tokens': 977403, 'total_tokens': 978098, 'prompt_tokens_details': {'cached_tokens': 0}}
+A2 2s finish=stop err=None usage={'completion_tokens': 307, 'prompt_tokens': 977376, 'total_tokens': 977683, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A3 4s finish=stop err=None usage={'completion_tokens': 809, 'prompt_tokens': 977399, 'total_tokens': 978208, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A4 5s finish=stop err=None usage={'completion_tokens': 1024, 'prompt_tokens': 977383, 'total_tokens': 978407, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A5 5s finish=stop err=None usage={'completion_tokens': 1080, 'prompt_tokens': 977380, 'total_tokens': 978460, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A6 4s finish=stop err=None usage={'completion_tokens': 900, 'prompt_tokens': 977387, 'total_tokens': 978287, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A7 4s finish=stop err=None usage={'completion_tokens': 939, 'prompt_tokens': 977371, 'total_tokens': 978310, 'prompt_tokens_details': {'cached_tokens': 977325}}
+A8 8s finish=stop err=None usage={'completion_tokens': 1655, 'prompt_tokens': 977363, 'total_tokens': 979018, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B1 7s finish=stop err=None usage={'completion_tokens': 1468, 'prompt_tokens': 977380, 'total_tokens': 978848, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B2 6s finish=stop err=None usage={'completion_tokens': 1412, 'prompt_tokens': 977413, 'total_tokens': 978825, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B3 5s finish=stop err=None usage={'completion_tokens': 1220, 'prompt_tokens': 977379, 'total_tokens': 978599, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B4 6s finish=stop err=None usage={'completion_tokens': 1448, 'prompt_tokens': 977378, 'total_tokens': 978826, 'prompt_tokens_details': {'cached_tokens': 977325}}
+B5 15s finish=stop err=None usage={'completion_tokens': 3406, 'prompt_tokens': 977358, 'total_tokens': 980764, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C1 3s finish=stop err=None usage={'completion_tokens': 626, 'prompt_tokens': 977363, 'total_tokens': 977989, 'prompt_tokens_details': {'cached_tokens': 977325}}
+C2 4s finish=stop err=None usage={'completion_tokens': 899, 'prompt_tokens': 977363, 'total_tokens': 978262, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D1 6s finish=stop err=None usage={'completion_tokens': 1244, 'prompt_tokens': 977354, 'total_tokens': 978598, 'prompt_tokens_details': {'cached_tokens': 977325}}
+D2 6s finish=stop err=None usage={'completion_tokens': 1399, 'prompt_tokens': 977350, 'total_tokens': 978749, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E1 6s finish=stop err=None usage={'completion_tokens': 1205, 'prompt_tokens': 977358, 'total_tokens': 978563, 'prompt_tokens_details': {'cached_tokens': 977325}}
+E2 11s finish=stop err=None usage={'completion_tokens': 2417, 'prompt_tokens': 977350, 'total_tokens': 979767, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F1 10s finish=stop err=None usage={'completion_tokens': 2336, 'prompt_tokens': 977355, 'total_tokens': 979691, 'prompt_tokens_details': {'cached_tokens': 977325}}
+F2 8s finish=stop err=None usage={'completion_tokens': 1916, 'prompt_tokens': 977374, 'total_tokens': 979290, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G1 5s finish=stop err=None usage={'completion_tokens': 1036, 'prompt_tokens': 977372, 'total_tokens': 978408, 'prompt_tokens_details': {'cached_tokens': 977325}}
+G2 8s finish=stop err=None usage={'completion_tokens': 1694, 'prompt_tokens': 977378, 'total_tokens': 979072, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H1 21s finish=stop err=None usage={'completion_tokens': 4933, 'prompt_tokens': 977361, 'total_tokens': 982294, 'prompt_tokens_details': {'cached_tokens': 977325}}
+H2 8s finish=stop err=None usage={'completion_tokens': 1685, 'prompt_tokens': 977370, 'total_tokens': 979055, 'prompt_tokens_details': {'cached_tokens': 977325}}
+[2026-12-07 15:17:49] qa exit=0
+[2026-12-07 15:17:50] QA 1M DONE

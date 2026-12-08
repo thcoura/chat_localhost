@@ -1,0 +1,72 @@
+dev 0 segments 474
+dev 1 segments 468
+paired 474
+ubatches with GPU0 idle >25ms (batch boundaries): 64
+
+|metric (ms, steady ubatches n=409)|median|mean|p10|p90|
+|-|-|-|-|-|
+|cycle GPU0 start->next GPU0 start|53.38|52.73|47.60|58.18|
+|GPU0 span|39.49|38.94|35.73|42.05|
+|GPU0 kernel busy|38.41|37.86|34.66|40.95|
+|handoff GPU0 end->GPU1 first kernel|3.91|5.44|3.02|4.80|
+|GPU1 span|22.04|21.73|19.47|23.68|
+|GPU1 kernel busy|21.80|21.42|19.22|23.44|
+|GPU0 idle (end->next start)|13.96|13.79|11.80|15.97|
+|GPU1 start->next GPU0 start|10.02|8.36|8.81|11.17|
+|overlap GPU1(i) with GPU0(i+1)|12.07|13.37|10.90|12.73|
+
+|metric (ms, batch-boundary ubatches n=64)|median|mean|p10|p90|
+|-|-|-|-|-|
+|cycle|76.61|74.41|66.12|83.48|
+|GPU0 busy|38.29|35.83|33.40|40.87|
+|handoff|3.96|9.85|3.06|4.89|
+|GPU1 busy|26.51|24.61|22.53|29.31|
+|GPU0 idle|36.99|37.43|32.37|41.73|
+
+host during handoff [GPU0 end, GPU1 start]: mean 5.44 ms/ubatch (n=409)
+  sync       3.74 ms/ubatch (69%)
+  cpu        1.03 ms/ubatch (19%)
+  otherapi   0.44 ms/ubatch (8%)
+  launch     0.16 ms/ubatch (3%)
+  memcpy     0.06 ms/ubatch (1%)
+  eventsync  0.00 ms/ubatch (0%)
+
+host during [GPU1 start, next GPU0 start]: mean 9.97 ms/ubatch (n=404)
+  cpu        5.19 ms/ubatch (52%)
+  launch     4.07 ms/ubatch (41%)
+  sync       0.46 ms/ubatch (5%)
+  memcpy     0.20 ms/ubatch (2%)
+  otherapi   0.05 ms/ubatch (1%)
+  eventsync  0.00 ms/ubatch (0%)
+
+host during GPU0 busy span: mean 38.94 ms/ubatch (n=409)
+  launch     18.76 ms/ubatch (48%)
+  sync       17.39 ms/ubatch (45%)
+  cpu        2.34 ms/ubatch (6%)
+  memcpy     0.35 ms/ubatch (1%)
+  otherapi   0.09 ms/ubatch (0%)
+  eventsync  0.00 ms/ubatch (0%)
+
+host during batch-boundary GPU0 idle: mean 37.43 ms/ubatch (n=64)
+  eventsync  14.50 ms/ubatch (39%)
+  cpu        10.27 ms/ubatch (27%)
+  sync       6.70 ms/ubatch (18%)
+  launch     4.25 ms/ubatch (11%)
+  otherapi   1.20 ms/ubatch (3%)
+  memcpy     0.51 ms/ubatch (1%)
+D2H GPU0: 0.06 ms/ubatch, 16.6 MB/ubatch, n=2.3/ubatch
+H2D GPU1: 1.54 ms/ubatch, 25.2 MB/ubatch, n=20.0/ubatch
+P2P ->GPU0: 0.46 ms/ubatch, 11.9 MB/ubatch, n=16.6/ubatch
+ubatch 0-50: cycle 41.87 GPU0 busy 29.70 GPU1 busy 16.36 handoff 18.43 GPU0 idle 11.17
+ubatch 200-250: cycle 52.67 GPU0 busy 37.86 GPU1 busy 21.51 handoff 3.82 GPU0 idle 13.72
+ubatch 400-464: cycle 58.32 GPU0 busy 41.11 GPU1 busy 23.50 handoff 4.80 GPU0 idle 16.10
+
+EventSync: n=179 total 0.928 s, >1ms: 59 totalling 0.928 s
+big EventSyncs inside batch-boundary GPU0-idle windows: 59 of 59
+GPU1 busy fraction during big EventSyncs: 0.99
+GPU0 busy span: slow(>20us) launch 12.65 ms/ubatch, fast launch 5.82 ms/ubatch
+   launches per window: 2087
+[GPU1 start,next GPU0 start]: slow(>20us) launch 1.65 ms/ubatch, fast launch 2.18 ms/ubatch
+   launches per window: 1285
+handoff: slow(>20us) launch 0.09 ms/ubatch, fast launch 0.07 ms/ubatch
+   launches per window: 27

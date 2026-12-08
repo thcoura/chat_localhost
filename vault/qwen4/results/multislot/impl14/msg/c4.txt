@@ -1,0 +1,19 @@
+sched, context: LLAMA_HOST_READ_EVENT_SMALL_UBATCH waits for the input host reads of small ubatches with an event
+
+After the async host input copies of a split the scheduler synchronized the split backend, so the MTP catch-up, queued
+while the target decode still ran, was launched only after the target finished. ggml_backend_sched_set_host_read_mode
+(own header ggml-sched-host-read.h) sets per scheduler how the next computes wait: as GGML_SCHED_HOST_READ_EVENT says,
+synchronize, or record an event that the host waits on only before it can overwrite the host data (the next set_inputs
+via ggml_backend_sched_wait_host_reads, or a CPU split). With LLAMA_HOST_READ_EVENT_SMALL_UBATCH=N a ubatch of N tokens
+or fewer uses the event and a larger one synchronizes: with the event on every ubatch the single 977K prompt lost 2.5 %
+(9093 -> 8862 tok/s), with it on small ubatches only it did not. The device work and its order do not change.
+GGML_SCHED_HOST_READ_STATS=1 (debug) counts per scheduler and number of split inputs the splits that synchronize or
+record the event. Counters at WARN. Off by default.
+
+Measured in the kept bundle of implementation14 (bin_wip_t85_ur, with GGML_SCHED_INPUT_PACK, GGML_BACKEND_SYNC_SKIP_IDLE,
+LLAMA_PLE_PREFETCH_SKIP_SMALL=16 and -t 1 -tb 1), four warm agents at ~977K in all: 605.8 -> 620.2 tok/s, step 12.33
+-> 12.03 ms, GPU0 88 -> 96 % at 204 -> 212 W, GPU1 96 -> 89 % at 186 -> 189 W, the same 8 md5s. Its own share is not
+isolated: with -t 1 -tb 8 the bundle gave 596.5 tok/s without it and 595.7 with it. Single request 977K: prefill 9093.3 -> 9056.0 tok/s, generation
+264.0 -> 267.3 tok/s, md5 cc7e71c4.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
