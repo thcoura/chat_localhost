@@ -54,11 +54,11 @@ GPU columns: utilisation and watts of GPU0 / GPU1.
 
 | Case | Result | GPU0 / GPU1 | Log section in vault/qwen4/RESULTADOS_QWEN4.md |
 |---|---|---|---|
-| 4 agents generating, all at full context | 635.9 tok/s, step 11.94 ms | 90 % 214 W / 95 % 194 W | Modo lento intermitente ... `--lazy-mode off` (2026-12-08 18:47-19:42) |
+| 4 agents generating, all at full context | 635.9 tok/s, step 11.94 ms | 90 % 214 W / 95 % 194 W | section of 2026-12-08 18:47-19:42 |
 | 3 agents generating | 499.9 tok/s | not logged | same section |
-| 4 agents arriving together, aggregate prefill | 8446 tok/s | 96 % 325 W / 98 % 309 W | same section, GPU figures in Servidor de produção no ar (2026-12-08 19:44) |
-| 3 agents generating while a 4th prefills a 227K prompt | 26.53 tok/s per generating agent, 7043 tok/s prefill | 94 % 320 W / 99 % 302 W | CORREÇÃO: geração com 4 agentes ... (2026-12-08 17:13-18:05) |
-| one request at 977K | prefill 9071 tok/s, generation 274.4 tok/s, same output hash as t18 and m75 | not logged | Promoção do m88 para a produção (2026-12-08 16:20) |
+| 4 agents arriving together, aggregate prefill | 8446 tok/s | 96 % 325 W / 98 % 309 W | same section, GPU figures in the section of 2026-12-08 19:44 |
+| 3 agents generating while a 4th prefills a 227K prompt | 26.53 tok/s per generating agent, 7043 tok/s prefill | 94 % 320 W / 99 % 302 W | section of 2026-12-08 17:13-18:05 |
+| one request at 977K | prefill 9071 tok/s, generation 274.4 tok/s, same output hash as t18 and m75 | not logged | section of 2026-12-08 16:20 |
 | AIME, 4 agents with reasoning budget | 155.8 tok/s per slot, 166 of 180 | 76 % 186 W / 75 % 170 W | same section |
 
 Baselines and the comparison: top-level README.md.

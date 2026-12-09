@@ -49,11 +49,11 @@ All from `vault/p2p_dual_rtx5080/RETOMADA_2026-12-04.md`.
 
 | Case | Result | Log section |
 |---|---|---|
-| cold prefill of 637,803 tokens | 1185 tok/s, 0.612 J/token (whole system) | Rodada final de validação (2026-12-04 16:15-16:50) |
+| cold prefill of 637,803 tokens | 1185 tok/s, 0.612 J/token (whole system) | section of 2026-12-04 16:15-16:50 |
 | generation at ~637K | 86.1 tok/s average, 6.04 J/token, MTP acceptance 0.63 | same section |
 | stress QA at ~637K, 25 questions | 25 of 25 without error, 24 correct, 1 partial, 0 invented facts | same section |
 | save / restore of a 637K slot | 3.5 s (12.5 GB) / 9.8 s | same section |
-| cold prefill 121K / 307K | 2861 / 1571 tok/s (v13, same prefill path as v14) | MTP no prefill (2026-12-04 15:00-15:25) |
+| cold prefill 121K / 307K | 2861 / 1571 tok/s (v13, same prefill path as v14) | section of 2026-12-04 15:00-15:25 |
 | 4 agents at 121K, round of 5K-token turns | 12 s | Janelas do rascunho e slots ociosos (2026-12-04 15:35-16:25) |
 
 Per-card GPU utilisation and watts were not logged for v14. Baselines and the comparison: top-level README.md.

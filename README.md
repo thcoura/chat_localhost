@@ -47,14 +47,12 @@ production script of today (m88, clock profile on). GPU columns: utilisation and
 | 3 x ~240K + 227K prompt | 4 | prefill of the agent that arrives | 6022 tok/s | (same row) | 7043 tok/s | (same row) |
 | AIME queue, reasoning budget | 4 | generation per slot | 128.8 tok/s (m75) | 66 % 163 W / 69 % 151 W | 155.8 tok/s | 76 % 186 W / 75 % 170 W |
 
-Sources, all in `vault/qwen4/RESULTADOS_QWEN4.md`: row 1 and 2 baseline "Promoção do t18 para a produção
-(2026-12-07 15:40)". Rows 3 and 5 baseline "Vários agentes com contexto cheio: primeira medição (2026-12-07
-21:45-22:36)". Rows 6 and 7 baseline "Etapa B: escalonamento entre prefill e geração (2026-12-08 00:17-01:30)", base
-t51. Optimised rows 1, 2 and 8 "Promoção do m88 para a produção (2026-12-08 16:20)". Optimised rows 3 and 4 "Modo
-lento intermitente ... corrigida com --lazy-mode off (2026-12-08 18:47-19:42)". Optimised row 5 the same section
-for the tok/s and "Servidor de produção no ar e fechamento da sessão (2026-12-08 19:44)" for the GPU figures.
-Optimised rows 6 and 7 "CORREÇÃO: geração com 4 agentes na produção é 573,6 tok/s ... (2026-12-08 17:13-18:05)".
-The AIME baseline is the previous production (m75), the first multi-agent run had no AIME queue.
+Sources, all in `vault/qwen4/RESULTADOS_QWEN4.md`, each section identified by the date and time in its heading.
+Baseline of rows 1 and 2: section of 2026-12-07 15:40. Baseline of rows 3 and 5: section of 2026-12-07 21:45-22:36.
+Baseline of rows 6 and 7: section of 2026-12-08 00:17-01:30, binary t51. Optimised rows 1, 2 and 8: section of
+2026-12-08 16:20. Optimised rows 3 and 4: section of 2026-12-08 18:47-19:42. Optimised row 5: the same section for
+the tok/s and the section of 2026-12-08 19:44 for the GPU figures. Optimised rows 6 and 7: section of 2026-12-08
+17:13-18:05. The AIME baseline is the previous production (m75), the first multi-agent run had no AIME queue.
 
 ### Qwen3.8-27B UD-Q3_K_XL
 
@@ -72,11 +70,11 @@ row is the whole system, measured at the PSU output.
 | 121K / 307K | 1 | generation | 44.5 / 32.5 tok/s | 117 / 106-122 tok/s (v10, same session as the baseline) |
 | 4 x 121K | 4 | round of 5K-token turns | 16.5-18.1 s (layer, same cache options), 19-84 s (layer, defaults) | 12 s (v14) |
 
-Sources, all in `vault/p2p_dual_rtx5080/RETOMADA_2026-12-04.md`: rows 1 to 3 "QA de estresse 637K (2026-12-04
-09:49-10:43) e energia" for the baseline and "Rodada final de validação (2026-12-04 16:15-16:50)" for v14. Rows 4
-and 5 "QA v10 incremental (2026-12-04 09:12-09:49)" for the baseline and v10, and "MTP no prefill (2026-12-04
-15:00-15:25)" for v13. Row 6 "Serviço com vários agentes (2026-12-04 14:00-14:45)" for the baseline and "Janelas do
-rascunho e slots ociosos (2026-12-04 15:35-16:25)" for v14.
+Sources, all in `vault/p2p_dual_rtx5080/RETOMADA_2026-12-04.md`, each section identified by the date and time in
+its heading. Rows 1 to 3: section of 2026-12-04 09:49-10:43 for the baseline and section of 2026-12-04 16:15-16:50
+for v14. Rows 4 and 5: section of 2026-12-04 09:12-09:49 for the baseline and v10, and section of 2026-12-04
+15:00-15:25 for v13. Row 6: section of 2026-12-04 14:00-14:45 for the baseline and section of 2026-12-04
+15:35-16:25 for v14.
 
 ## More
 
