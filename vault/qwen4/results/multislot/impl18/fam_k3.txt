@@ -1,0 +1,30 @@
+GPU0 region busy (union of launch kernels, raw records) per step: T 8688 us (162.0 launches), M 1041 us (24.2 launches)
+GPU0: 47 complete steps, step span under trace 13917 us, graph launches 4263 with dropped records 0 (0.0%), no template 0, head graph 288052
+GPU1 region busy (union of launch kernels, raw records) per step: T 8687 us (162.0 launches), M 926 us (24.2 launches)
+GPU1: 47 complete steps, step span under trace 13917 us, graph launches 4263 with dropped records 29 (0.7%), no template 0, head graph 288055
+reg  family                               GPU0 us   GPU1 us
+T    mmq_few (+its quantize)               2093.5    1984.0
+T    MoE matvec + routing                  1547.1    1600.8
+T    indexer score                         1389.2    1733.8
+T    other (norm, elementwise, copies)     1130.9    1110.0
+T    all-reduce kernel                     1054.5     645.5
+T    mmvq dense (+quantize)                 627.8     628.5
+T    indexer top-k + fwht                   604.5     634.6
+T    other matmul                           462.6     497.8
+T    GDN core (gdn, conv)                   327.0     325.9
+T    sparse attention (flash_attn)          302.4     345.0
+T    head (output proj graph)               266.3     259.4
+M    mmvq dense (+quantize)                 294.6     294.7
+M    other (norm, elementwise, copies)      178.2     181.1
+M    all-reduce kernel                      166.9      41.7
+M    mmq_few (+its quantize)                120.1     118.0
+M    MoE matvec + routing                   101.0     102.2
+M    head sampling (top-64)                  75.9      75.5
+M    sparse attention (flash_attn)           65.5      65.8
+M    indexer top-k + fwht                    58.0      58.1
+M    other matmul                            47.2      47.5
+M    indexer score                           43.9      51.2
+M    GDN core (gdn, conv)                     7.0       6.9
+T    SUM                                   9805.9    9765.2
+M    SUM                                   1158.2    1042.5
+all  SUM                                  10964.1   10807.8

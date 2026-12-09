@@ -1,0 +1,20 @@
+CUDA: GGML_CUDA_SSM_CONV_STATE fuses the conv state of the GDN layers with SSM_CONV and SILU
+
+Adapted from upstream PR 33868 (first of its two fusions). The conv history of a recurrent layer with rollback
+(build_conv_state_replay: GET_ROWS of the window, CONCAT with the new columns, the store of the last columns, the
+TRANSPOSE and CONT) and the SSM_CONV + SILU run as one kernel, ssm_conv_state_f32, with the arithmetic of ssm_conv_f32.
+A thread reads the window of its channel before it stores, so the store can be the state itself. The variant without
+rollback (build_conv_state) is matched too. d_conv 4, up to 32 tokens per seq; longer ubatches keep the old path.
+graph_optimize gathers the nodes of each chain next to the SSM_CONV and keeps x alive until the SILU (the meta
+backend forwards graph_optimize, so it works with -sm tensor). Counters at WARN and at exit: fused, refused with the
+reason, gathered. Off by default; with the switch off neither the gather nor the match runs.
+
+The tests of upstream test-backend-ops are not taken.
+
+Measured together with GGML_CUDA_GDN_PROLOGUE (next commit), bin_wip_t88_ur, against full_b16d_n4 (t85): four warm
+agents at ~977K in all, round 2: 618.9 -> 634.5 tok/s, step 12.07 -> 11.77 ms, GPU0 97 % 214 W -> 86 % 213 W, GPU1
+97 % 194 W -> 89 % 194 W, the same 8 md5s. The conv fusion fired 23154 times and was refused 66132 times (prompt
+ubatches with more than 32 tokens per seq). Single request 977K: prefill 9056.0 -> 9070.8 tok/s, generation 267.3 ->
+274.4 tok/s, md5 cc7e71c4. The share of each fusion is not isolated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

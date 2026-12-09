@@ -1,0 +1,260 @@
+   1.598 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   1.609 ms gid 287554 nk  29 dur    71.1 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   1.682 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   1.695 ms gid 287560 nk  10 dur    69.3 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   1.766 ms gid  None nk   1 dur     9.1 us li [] ggml_cuda_ar_kernel:1
+   1.777 ms gid 287566 nk  56 dur   342.2 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:4 fwht_cuda:4
+   2.121 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   2.131 ms gid 287572 nk  12 dur    72.9 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   2.207 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   2.217 ms gid 287578 nk  31 dur    66.8 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 mul_mat_vec_q:2 k_bin_bcast:2
+   2.293 ms gid  None nk   1 dur     8.5 us li [] ggml_cuda_ar_kernel:1
+   2.303 ms gid 287584 nk  11 dur    66.8 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   2.373 ms gid  None nk   1 dur    13.5 us li [] ggml_cuda_ar_kernel:1
+   2.387 ms gid 287590 nk  32 dur    72.0 us li [] mul_mat_q_few:6 quantize_mmq_few_q8_1:5 k_get_rows_float:3 mul_mat_vec_q:2
+   2.461 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   2.471 ms gid 287596 nk  13 dur    69.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   2.543 ms gid  None nk   1 dur    11.3 us li [] ggml_cuda_ar_kernel:1
+   2.555 ms gid 287602 nk  27 dur    71.0 us li [] quantize_mmq_few_q8_1:5 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   2.629 ms gid  None nk   1 dur     8.5 us li [] ggml_cuda_ar_kernel:1
+   2.639 ms gid 287608 nk  11 dur    68.9 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   2.710 ms gid  None nk   1 dur    11.2 us li [] ggml_cuda_ar_kernel:1
+   2.723 ms gid 287614 nk  60 dur   341.1 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+   3.067 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   3.077 ms gid 287620 nk  12 dur    67.7 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   3.147 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   3.157 ms gid 287626 nk  32 dur    72.6 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   3.231 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   3.243 ms gid 287632 nk  13 dur    69.6 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   3.314 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   3.324 ms gid 287638 nk  33 dur    70.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   3.396 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   3.408 ms gid 287644 nk  13 dur    68.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   3.477 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   3.488 ms gid 287650 nk  32 dur    70.5 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   3.559 ms gid  None nk   1 dur     9.5 us li [] ggml_cuda_ar_kernel:1
+   3.570 ms gid 287656 nk  10 dur    70.7 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 mul_mat_q_few:1 k_scale_silu:1
+   3.641 ms gid  None nk   1 dur    12.0 us li [] ggml_cuda_ar_kernel:1
+   3.656 ms gid 287662 nk  54 dur   340.4 us li [] mul_mat_q_few:7 quantize_mmq_few_q8_1:6 k_bin_bcast:5 k_set_rows_quant:4
+   3.998 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   4.008 ms gid 287668 nk  13 dur    70.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   4.080 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   4.090 ms gid 287674 nk  33 dur    72.2 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   4.164 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   4.176 ms gid 287680 nk  11 dur    70.9 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 k_scale_silu:1
+   4.250 ms gid  None nk   1 dur     6.6 us li [] ggml_cuda_ar_kernel:1
+   4.258 ms gid 287686 nk  32 dur    71.5 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   4.331 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   4.342 ms gid 287692 nk  12 dur    69.5 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   4.413 ms gid  None nk   1 dur    10.8 us li [] ggml_cuda_ar_kernel:1
+   4.426 ms gid 287698 nk  33 dur    71.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   4.499 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   4.510 ms gid 287704 nk  13 dur    70.7 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   4.583 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   4.594 ms gid 287710 nk  61 dur   341.7 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+   4.938 ms gid  None nk   1 dur     6.6 us li [] ggml_cuda_ar_kernel:1
+   4.946 ms gid 287716 nk  13 dur    67.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   5.015 ms gid  None nk   1 dur    11.0 us li [] ggml_cuda_ar_kernel:1
+   5.028 ms gid 287722 nk  33 dur    71.6 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   5.102 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   5.112 ms gid 287728 nk  12 dur    68.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   5.183 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   5.194 ms gid 287734 nk  33 dur    71.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   5.267 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   5.278 ms gid 287740 nk  12 dur    70.1 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   5.349 ms gid  None nk   1 dur    11.7 us li [] ggml_cuda_ar_kernel:1
+   5.362 ms gid 287746 nk  31 dur    70.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 mul_mat_vec_q:2 k_bin_bcast:2
+   5.434 ms gid  None nk   1 dur     9.5 us li [] ggml_cuda_ar_kernel:1
+   5.445 ms gid 287752 nk  12 dur    69.6 us li [] mul_mat_vec_q_moe:2 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   5.516 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   5.527 ms gid 287758 nk  59 dur   336.5 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+   5.864 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   5.875 ms gid 287764 nk  12 dur    68.3 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   5.944 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   5.955 ms gid 287770 nk  32 dur    71.6 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   6.028 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   6.039 ms gid 287776 nk  13 dur    69.7 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   6.110 ms gid  None nk   1 dur    11.7 us li [] ggml_cuda_ar_kernel:1
+   6.125 ms gid 287782 nk  32 dur    71.5 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   6.198 ms gid  None nk   1 dur     7.2 us li [] ggml_cuda_ar_kernel:1
+   6.207 ms gid 287788 nk  13 dur    69.0 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   6.278 ms gid  None nk   1 dur    13.7 us li [] ggml_cuda_ar_kernel:1
+   6.293 ms gid 287794 nk  29 dur    72.1 us li [] mul_mat_q_few:6 quantize_mmq_few_q8_1:5 k_bin_bcast:2 rms_norm_f32:2
+   6.366 ms gid  None nk   1 dur     9.1 us li [] ggml_cuda_ar_kernel:1
+   6.377 ms gid 287800 nk  12 dur    69.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   6.448 ms gid  None nk   1 dur    11.6 us li [] ggml_cuda_ar_kernel:1
+   6.461 ms gid 287806 nk  53 dur   340.8 us li [] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:4 fwht_cuda:4
+   6.803 ms gid  None nk   1 dur     8.5 us li [] ggml_cuda_ar_kernel:1
+   6.813 ms gid 287812 nk  12 dur    68.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   6.882 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   6.895 ms gid 287818 nk  29 dur    72.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 mul_mat_vec_q:2 k_bin_bcast:2
+   6.968 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   6.979 ms gid 287824 nk   9 dur    64.5 us li [] mul_mat_vec_q_moe:2 rms_norm_f32:1 mul_mat_vec_q:1 dsv4_hc_pre_f32:1
+   7.046 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   7.057 ms gid 287830 nk  27 dur    71.1 us li [] mul_mat_q_few:6 quantize_mmq_few_q8_1:4 mul_mat_vec_q:2 k_bin_bcast:2
+   7.130 ms gid  None nk   1 dur     9.2 us li [] ggml_cuda_ar_kernel:1
+   7.141 ms gid 287836 nk  12 dur    67.9 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   7.210 ms gid  None nk   1 dur     9.5 us li [] ggml_cuda_ar_kernel:1
+   7.221 ms gid 287842 nk  31 dur    71.6 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   7.294 ms gid  None nk   1 dur     9.2 us li [] ggml_cuda_ar_kernel:1
+   7.305 ms gid 287848 nk  11 dur    51.3 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+   7.376 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   7.386 ms gid 287854 nk  61 dur   338.2 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+   7.727 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   7.738 ms gid 287860 nk  12 dur    67.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   7.807 ms gid  None nk   1 dur     8.8 us li [] ggml_cuda_ar_kernel:1
+   7.818 ms gid 287866 nk  25 dur    63.4 us li [] quantize_mmq_few_q8_1:5 mul_mat_q_few:4 mul_mat_vec_q:2 k_bin_bcast:2
+   7.891 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   7.902 ms gid 287872 nk  13 dur    67.9 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   7.971 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   7.981 ms gid 287878 nk  21 dur    62.6 us li [] mul_mat_q_few:5 quantize_mmq_few_q8_1:4 k_get_rows_float:3 unary_gated_op_kernel:1
+   8.055 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   8.066 ms gid 287884 nk  11 dur    65.6 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 mul_mat_q_few:1
+   8.133 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   8.143 ms gid 287890 nk  31 dur    71.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   8.217 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   8.227 ms gid 287896 nk  12 dur    63.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   8.292 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   8.303 ms gid 287902 nk  58 dur   340.4 us li [(3840, 6)] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_bin_bcast:5 k_set_rows_quant:4
+   8.645 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   8.655 ms gid 287908 nk  12 dur    65.9 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   8.722 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   8.736 ms gid 287914 nk  30 dur    71.1 us li [] mul_mat_q_few:6 quantize_mmq_few_q8_1:5 mul_mat_vec_q:2 k_bin_bcast:2
+   8.808 ms gid  None nk   1 dur     7.6 us li [] ggml_cuda_ar_kernel:1
+   8.817 ms gid 287920 nk  13 dur    65.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   8.884 ms gid  None nk   1 dur    10.9 us li [] ggml_cuda_ar_kernel:1
+   8.897 ms gid 287926 nk  32 dur    71.2 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   8.970 ms gid  None nk   1 dur     6.6 us li [] ggml_cuda_ar_kernel:1
+   8.979 ms gid 287932 nk  12 dur    65.3 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   9.046 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   9.057 ms gid 287938 nk  32 dur    71.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   9.130 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   9.141 ms gid 287944 nk  12 dur    63.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   9.206 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+   9.216 ms gid 287950 nk  60 dur   344.5 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+   9.562 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+   9.573 ms gid 287956 nk  13 dur    61.2 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   9.635 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+   9.645 ms gid 287962 nk  31 dur    73.0 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+   9.721 ms gid  None nk   1 dur     7.9 us li [] ggml_cuda_ar_kernel:1
+   9.731 ms gid 287968 nk  12 dur    60.5 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+   9.795 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   9.805 ms gid 287974 nk  33 dur    70.5 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+   9.877 ms gid  None nk   1 dur     9.8 us li [] ggml_cuda_ar_kernel:1
+   9.889 ms gid 287980 nk  11 dur    62.4 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 mul_mat_q_few:1
+   9.952 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+   9.963 ms gid 287986 nk  31 dur    70.7 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  10.036 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+  10.047 ms gid 287992 nk  13 dur    65.9 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  10.114 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+  10.125 ms gid 287998 nk  60 dur   340.9 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+  10.466 ms gid  None nk   1 dur     9.5 us li [] ggml_cuda_ar_kernel:1
+  10.477 ms gid 288004 nk  13 dur    63.7 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  10.542 ms gid  None nk   1 dur    14.6 us li [] ggml_cuda_ar_kernel:1
+  10.559 ms gid 288052 nk  23 dur   256.0 us li [] quantize_mmq_few_q8_1:4 mul_mat_q_few:4 scale_f32:3 k_bin_bcast:3
+  10.822 ms gid 51864 nk   4 dur    39.2 us li [] top_k_sample_pivot:1 top_k_sample_filter:1 top_k_sample_finish:1 k_get_rows_float:1
+  11.091 ms gid  None nk   1 dur     3.5 us li [] ggml_cuda_input_pack_k:1
+  11.131 ms gid 288060 nk  64 dur   146.4 us li [(68, 6)] mul_mat_q_few:6 quantize_mmq_few_q8_1:5 rms_norm_f32:4 k_bin_bcast:4
+  11.279 ms gid  None nk   1 dur    36.6 us li [] ggml_cuda_ar_kernel:1
+  11.319 ms gid 288066 nk  19 dur    74.0 us li [] quantize_mmq_few_q8_1:3 mul_mat_q_few:3 mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1
+  11.394 ms gid  None nk   1 dur     4.6 us li [] ggml_cuda_ar_kernel:1
+  11.407 ms gid 288072 nk   9 dur    10.0 us li [] k_bin_bcast:2 quantize_mmq_q8_1:1 mul_mat_q:1 mul_mat_q_stream_k_fix:1
+  11.705 ms gid  None nk   1 dur     3.2 us li [] ggml_cuda_input_pack_k:1
+  11.756 ms gid 288078 nk  61 dur   127.0 us li [(68, 3)] mul_mat_vec_q:6 rms_norm_f32:4 k_bin_bcast:4 k_set_rows_quant:4
+  11.885 ms gid  None nk   1 dur    38.8 us li [] ggml_cuda_ar_kernel:1
+  11.926 ms gid 288084 nk  15 dur    40.6 us li [] mul_mat_vec_q:4 mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1
+  11.969 ms gid  None nk   1 dur     4.8 us li [] ggml_cuda_ar_kernel:1
+  11.975 ms gid 288090 nk  15 dur   237.4 us li [] mul_mat_vec_q:4 unary_op_kernel:2 k_bin_bcast:2 quantize_q8_1:1
+  12.215 ms gid 51810 nk   4 dur    32.6 us li [] top_k_sample_pivot:1 top_k_sample_filter:1 top_k_sample_finish:1 k_get_rows_float:1
+  12.537 ms gid  None nk   1 dur     2.8 us li [] ggml_cuda_input_pack_k:1
+  12.607 ms gid 287530 nk  20 dur    55.3 us li [] quantize_mmq_few_q8_1:4 mul_mat_q_few:4 k_get_rows_float:3 rms_norm_f32:2
+  12.664 ms gid  None nk   1 dur    24.3 us li [] ggml_cuda_ar_kernel:1
+  12.691 ms gid 287536 nk   9 dur    51.7 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+  12.762 ms gid  None nk   1 dur     7.6 us li [] ggml_cuda_ar_kernel:1
+  12.773 ms gid 287542 nk  42 dur   170.3 us li [] k_bin_bcast:6 mul_mat_q_few:6 rms_norm_f32:4 quantize_mmq_few_q8_1:4
+  12.944 ms gid  None nk   1 dur     9.2 us li [] ggml_cuda_ar_kernel:1
+  12.955 ms gid 287548 nk  11 dur    69.6 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  13.028 ms gid  None nk   1 dur     9.3 us li [] ggml_cuda_ar_kernel:1
+  13.039 ms gid 287554 nk  29 dur    71.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+  13.112 ms gid  None nk   1 dur     7.7 us li [] ggml_cuda_ar_kernel:1
+  13.123 ms gid 287560 nk  10 dur    69.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  13.194 ms gid  None nk   1 dur    10.3 us li [] ggml_cuda_ar_kernel:1
+  13.207 ms gid 287566 nk  56 dur   345.4 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:4 fwht_cuda:4
+  13.555 ms gid  None nk   1 dur     7.8 us li [] ggml_cuda_ar_kernel:1
+  13.565 ms gid 287572 nk  12 dur    72.9 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+  13.641 ms gid  None nk   1 dur     7.8 us li [] ggml_cuda_ar_kernel:1
+  13.651 ms gid 287578 nk  31 dur    66.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 mul_mat_vec_q:2 k_bin_bcast:2
+  13.727 ms gid  None nk   1 dur     8.6 us li [] ggml_cuda_ar_kernel:1
+  13.737 ms gid 287584 nk  11 dur    69.1 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+  13.809 ms gid  None nk   1 dur    10.0 us li [] ggml_cuda_ar_kernel:1
+  13.821 ms gid 287590 nk  32 dur    71.5 us li [] mul_mat_q_few:6 quantize_mmq_few_q8_1:5 k_get_rows_float:3 mul_mat_vec_q:2
+  13.895 ms gid  None nk   1 dur     9.2 us li [] ggml_cuda_ar_kernel:1
+  13.905 ms gid 287596 nk  13 dur    68.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  13.977 ms gid  None nk   1 dur     7.8 us li [] ggml_cuda_ar_kernel:1
+  13.987 ms gid 287602 nk  27 dur    71.6 us li [] quantize_mmq_few_q8_1:5 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+  14.061 ms gid  None nk   1 dur     8.4 us li [] ggml_cuda_ar_kernel:1
+  14.071 ms gid 287608 nk  11 dur    71.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  14.145 ms gid  None nk   1 dur     9.8 us li [] ggml_cuda_ar_kernel:1
+  14.157 ms gid 287614 nk  60 dur   335.3 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+  14.495 ms gid  None nk   1 dur     7.9 us li [] ggml_cuda_ar_kernel:1
+  14.505 ms gid 287620 nk  12 dur    69.2 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  14.577 ms gid  None nk   1 dur     7.8 us li [] ggml_cuda_ar_kernel:1
+  14.587 ms gid 287626 nk  32 dur    72.7 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  14.661 ms gid  None nk   1 dur     9.2 us li [] ggml_cuda_ar_kernel:1
+  14.671 ms gid 287632 nk  13 dur    70.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  14.744 ms gid  None nk   1 dur     8.8 us li [] ggml_cuda_ar_kernel:1
+  14.754 ms gid 287638 nk  33 dur    71.6 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  14.828 ms gid  None nk   1 dur     9.2 us li [] ggml_cuda_ar_kernel:1
+  14.838 ms gid 287644 nk  13 dur    70.2 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  14.910 ms gid  None nk   1 dur    11.6 us li [] ggml_cuda_ar_kernel:1
+  14.922 ms gid 287650 nk  32 dur    71.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+  14.996 ms gid  None nk   1 dur     8.9 us li [] ggml_cuda_ar_kernel:1
+  15.006 ms gid 287656 nk  10 dur    70.8 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 mul_mat_q_few:1 k_scale_silu:1
+  15.079 ms gid  None nk   1 dur     8.7 us li [] ggml_cuda_ar_kernel:1
+  15.090 ms gid 287662 nk  54 dur   336.3 us li [] mul_mat_q_few:7 quantize_mmq_few_q8_1:6 k_bin_bcast:5 k_set_rows_quant:4
+  15.428 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  15.438 ms gid 287668 nk  13 dur    67.5 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  15.508 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  15.520 ms gid 287674 nk  33 dur    72.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  15.594 ms gid  None nk   1 dur     8.8 us li [] ggml_cuda_ar_kernel:1
+  15.604 ms gid 287680 nk  11 dur    70.8 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 k_scale_silu:1
+  15.678 ms gid  None nk   1 dur     6.8 us li [] ggml_cuda_ar_kernel:1
+  15.686 ms gid 287686 nk  32 dur    71.8 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+  15.759 ms gid  None nk   1 dur     8.9 us li [] ggml_cuda_ar_kernel:1
+  15.770 ms gid 287692 nk  12 dur    68.8 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+  15.841 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  15.854 ms gid 287698 nk  33 dur    71.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  15.927 ms gid  None nk   1 dur     6.9 us li [] ggml_cuda_ar_kernel:1
+  15.936 ms gid 287704 nk  13 dur    74.4 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  16.011 ms gid  None nk   1 dur    12.2 us li [] ggml_cuda_ar_kernel:1
+  16.026 ms gid 287710 nk  61 dur   336.3 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+  16.364 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  16.374 ms gid 287716 nk  13 dur    66.5 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  16.442 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  16.454 ms gid 287722 nk  33 dur    72.3 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  16.527 ms gid  None nk   1 dur     7.9 us li [] ggml_cuda_ar_kernel:1
+  16.538 ms gid 287728 nk  12 dur    66.1 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  16.605 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  16.618 ms gid 287734 nk  33 dur    71.2 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  16.691 ms gid  None nk   1 dur     6.8 us li [] ggml_cuda_ar_kernel:1
+  16.700 ms gid 287740 nk  12 dur    69.4 us li [] dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+  16.771 ms gid  None nk   1 dur    12.2 us li [] ggml_cuda_ar_kernel:1
+  16.786 ms gid 287746 nk  31 dur    71.1 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 mul_mat_vec_q:2 k_bin_bcast:2
+  16.858 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  16.869 ms gid 287752 nk  12 dur    70.5 us li [] mul_mat_vec_q_moe:2 rms_norm_f32:1 quantize_mmq_few_q8_1:1 mul_mat_q_few:1
+  16.942 ms gid  None nk   1 dur     9.6 us li [] ggml_cuda_ar_kernel:1
+  16.953 ms gid 287758 nk  59 dur   340.1 us li [(3840, 6)] quantize_mmq_few_q8_1:7 mul_mat_q_few:7 k_bin_bcast:5 k_set_rows_quant:4
+  17.294 ms gid  None nk   1 dur     8.9 us li [] ggml_cuda_ar_kernel:1
+  17.305 ms gid 287764 nk  12 dur    68.5 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  17.374 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  17.385 ms gid 287770 nk  32 dur    72.0 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:6 k_get_rows_float:3 mul_mat_vec_q:2
+  17.458 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  17.469 ms gid 287776 nk  13 dur    69.0 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  17.540 ms gid  None nk   1 dur    15.9 us li [] ggml_cuda_ar_kernel:1
+  17.559 ms gid 287782 nk  32 dur    71.4 us li [] quantize_mmq_few_q8_1:6 mul_mat_q_few:5 k_get_rows_float:3 mul_mat_vec_q:2
+  17.632 ms gid  None nk   1 dur     6.8 us li [] ggml_cuda_ar_kernel:1
+  17.641 ms gid 287788 nk  13 dur    67.5 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1
+  17.710 ms gid  None nk   1 dur     9.7 us li [] ggml_cuda_ar_kernel:1
+  17.723 ms gid 287794 nk  29 dur    71.6 us li [] mul_mat_q_few:6 quantize_mmq_few_q8_1:5 k_bin_bcast:2 rms_norm_f32:2
+  17.796 ms gid  None nk   1 dur     6.9 us li [] ggml_cuda_ar_kernel:1
+  17.805 ms gid 287800 nk  12 dur    69.4 us li [] mul_mat_vec_q_moe:2 dsv4_hc_post_f32:1 rms_norm_f32:1 quantize_mmq_few_q8_1:1

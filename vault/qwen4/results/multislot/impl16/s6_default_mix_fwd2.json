@@ -1,0 +1,42 @@
+[
+ {
+  "k": 0,
+  "ok": true,
+  "md5": "6deab279b3d583f189e6668a26af6351",
+  "text": "The user wants a step-by-step explanation of write-back cache with dirty bit handling a read miss that evicts a dirty line, then compare with write-through cache with write buffer, and compute average memory latency for a workload with 30% stores and 5% miss rate, hit time 1 cycle, miss penalty 40 cycles, write buffer drain 2 cycles per store.\n\nLet me be careful and rigorous.\n\n**Part 1: Write-back cache, read miss evicting a dirty line**\n\nSteps:\n1. CPU issues read request with address A.\n2. Cache does tag lookup (index \u2192 tag compare) in parallel with way selection; hit time 1 cycle.\n3. Miss detected. Need to select victim line (LRU/random).\n4. Check victim's dirty bit (D bit).\n   - If D=0 (clean): victim can be silently dropped, no bus traffic for eviction.\n   - If D=1 (dirty): must write back the victim's data to the next level (memory or L2) before/while the new line is fetched. This is the extra cost.\n5. Issue writeback of victim block (address from victim tag, data from victim data array) \u2014 a writeback transaction on the bus.\n6. Issue read/fetch for the missing block A from memory/L2.\n7. Wait for data to return; allocate into victim slot; update tag\n<<C>>\n",
+  "n": 300,
+  "draft_n": 167,
+  "draft_acc": 131,
+  "wall": 4.183
+ },
+ {
+  "k": 1,
+  "ok": true,
+  "md5": "4dc2d78f3c16491c85ddd5dd5c97fdda",
+  "text": "We need to solve the optimization problem. Farmer has 120 m of fence, rectangular pen along a river, side along river needs no fence. Also split into three equal parts with fences perpendicular to the river.\n\nLet me set up: Let the side parallel to the river have length $L$ (the side along the river, no fence needed). The sides perpendicular to the river: there are 2 outer sides plus internal dividers. To split into three equal parts with fences perpendicular to the river, we need 2 internal dividers, so total 4 perpendicular segments each of length $W$.\n\nWait \u2014 \"split the pen into three equal parts with fences perpendicular to the river\" \u2014 yes, 2 internal fences perpendicular to river, plus 2 outer perpendicular sides = 4 segments of length $W$.\n\nFence used: $L + 4W = 120$.\n\nArea $A = L \\cdot W = (120 - 4W)W = 120W - 4W^2$.\n\n$A'(W) = 120 - 8W = 0 \\Rightarrow W = 15$. Then $L = 120 - 60 = 60$. Area = 900 m\u00b2.\n\n$A''(W) = -8 < 0$, so maximum.\n\nSecond part: \"Then say what changes if the river side\n<<C>>\n",
+  "n": 300,
+  "draft_n": 157,
+  "draft_acc": 141,
+  "wall": 3.86
+ },
+ {
+  "k": 2,
+  "ok": true,
+  "md5": "2640d0e759efd1c6a160d5ef94f00221",
+  "text": "The user wants a C function reversing a singly linked list in place, plus explanation of loop invariant, complexity, what goes wrong if next pointer saved after overwrite, and a recursive version with stack overflow explanation. The pasted llama.cpp build docs are irrelevant context \u2014 just answer the coding question.\n\nLet me write clean code.\n\nIterative:\n\n```c\nstruct node {\n    int value;\n    struct node *next;\n};\n\nstruct node *reverse_list(struct node *head) {\n    struct node *prev = NULL;\n    struct node *curr = head;\n    while (curr != NULL) {\n        struct node *next = curr->next; /* save */\n        curr->next = prev;              /* reverse */\n        prev = curr;                    /* advance prev */\n        curr = next;                    /* advance curr */\n    }\n    return prev;\n}\n```\n\nLoop invariant: at the top of each iteration, the sublist [head ... prev] is the reverse of the original prefix, fully reversed and linked, with prev->next == NULL; and curr points to the first node of the remaining unprocessed suffix; the two lists are disjoint and together contain all original nodes. Termination when curr == NULL means prev is head of fully reversed list.\n\nComplexity: O(n) time, O(1) extra space (three pointers).\n\nWhat goes wrong if you save next after overwriting: if\n<<C>>\n",
+  "n": 300,
+  "draft_n": 163,
+  "draft_acc": 135,
+  "wall": 4.049
+ },
+ {
+  "k": 3,
+  "ok": true,
+  "md5": "5e0b5c6742966ab3e4679c29c74947cc",
+  "text": "We need to solve: trains 300 km apart, closing speed 150 km/h, meet at 10:00, at 150 km from A (since train A travels 80 km/h \u00d7 1 h = 80 km... wait, careful: meeting point is where they meet. Train A travels 80 km in 1 hour, train B travels 70 km, total 150... but 80+70 = 150, not 300. Hmm, 300/150 = 2 hours. So they meet at 11:00. Train A travels 160 km, train B travels 140 km. So meeting point is 160 km from A, 140 km from B.\n\nBird flies at 120 km/h for 2 hours = 240 km.\n\nNow the infinite series way: bird flies from A toward B at 120, meets train B, turns around, etc. Sum of a geometric series.\n\nLet's set up. Let position measured from A, B at 300.\n\nBird starts at 0 moving at +120. Train B starts at 300 moving at -70. Closing speed 190. Gap 300. Time to first meeting: 3\n<<C>>\n",
+  "n": 300,
+  "draft_n": 163,
+  "draft_acc": 136,
+  "wall": 3.962
+ }
+]

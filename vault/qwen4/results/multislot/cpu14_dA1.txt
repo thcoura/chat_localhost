@@ -1,0 +1,54 @@
+19:20:29 main run 98.1% rq-wait 1.9% vol 0 nonvol 21 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 bash[8376/8376] 0.9%
+19:20:30 main run 97.2% rq-wait 2.8% vol 0 nonvol 27 | cpu14 python3[2530828/2530828] 2.8%
+19:20:31 main run 96.9% rq-wait 3.1% vol 0 nonvol 31 | cpu14 python3[2530828/2530828] 2.8%
+19:20:32 main run 97.2% rq-wait 2.8% vol 0 nonvol 29 | cpu14 python3[2530828/2530828] 2.8%
+19:20:33 main run 97.1% rq-wait 2.8% vol 0 nonvol 28 | cpu14 python3[2530828/2530828] 2.8%
+19:20:34 main run 97.0% rq-wait 3.1% vol 0 nonvol 31 | cpu14 python3[2530828/2530828] 2.8%
+19:20:35 main run 97.2% rq-wait 2.8% vol 0 nonvol 31 | cpu14 python3[2530828/2530828] 2.8%
+19:20:36 main run 97.2% rq-wait 2.8% vol 0 nonvol 34 | cpu14 python3[2530828/2530828] 2.8%
+19:20:37 main run 97.2% rq-wait 2.7% vol 0 nonvol 28 | cpu14 python3[2530828/2530828] 2.8%
+19:20:38 main run 87.2% rq-wait 2.7% vol 3 nonvol 24 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 ksoftirqd/15[206/206] 0.9% ; cpu15 bash[8376/8376] 0.9%
+19:20:40 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 ptyxis[7411/7411] 2.8% ; cpu14 mi-scavenger[7639/7645] 0.9% ; cpu14 Chrome_ChildIOT[1411237/1411294] 0.9%
+19:20:41 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 python3[2530828/2530828] 3.8% ; cpu15 ThreadPoolForeg[1411466/1412106] 0.9% ; cpu14 ptyxis[7411/7411] 0.9% ; cpu14 ThreadPoolForeg[1411466/1412108] 0.9%
+19:20:42 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 code[1411466/1411466] 3.8% ; cpu14 python3[2530828/2530828] 2.8% ; cpu14 claude[7639/7639] 1.9% ; cpu15 bash[8376/8376] 0.9% ; cpu14 kworker/u128:0-events_unbound[2475858/2475858] 0.9%
+19:20:43 main run 63.8% rq-wait 5.2% vol 16 nonvol 34 | cpu14 python3[2530828/2530828] 2.8%
+19:20:44 main run 91.3% rq-wait 8.6% vol 24 nonvol 81 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 llama-server[2530843/2531801] 0.9% ; cpu14 llama-server[2530843/2531799] 0.9% ; cpu14 llama-server[2530843/2531795] 0.9%
+19:20:45 main run 92.3% rq-wait 4.8% vol 47 nonvol 47 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531797] 1.9% ; cpu15 llama-server[2530843/2531800] 0.9% ; cpu15 llama-server[2530843/2531798] 0.9% ; cpu15 llama-server[2530843/2531796] 0.9%
+19:20:46 main run 94.5% rq-wait 2.8% vol 63 nonvol 29 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531801] 0.9% ; cpu15 llama-server[2530843/2531800] 0.9% ; cpu15 llama-server[2530843/2531799] 0.9% ; cpu15 llama-server[2530843/2531796] 0.9% ; cpu15 llama-server[2530843/2531795] 0.9%
+19:20:47 main run 95.5% rq-wait 2.7% vol 51 nonvol 24 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531799] 0.9% ; cpu15 llama-server[2530843/2531798] 0.9%
+19:20:48 main run 95.5% rq-wait 2.8% vol 50 nonvol 33 | cpu14 python3[2530828/2530828] 1.9% ; cpu15 bash[8376/8376] 0.9%
+19:20:49 main run 95.0% rq-wait 3.0% vol 47 nonvol 27 | cpu14 python3[2530828/2530828] 3.8% ; cpu15 llama-server[2530843/2531801] 0.9% ; cpu15 llama-server[2530843/2531800] 0.9% ; cpu15 llama-server[2530843/2531798] 0.9% ; cpu15 llama-server[2530843/2531797] 0.9% ; cpu15 llama-server[2530843/2531795] 0.9%
+19:20:50 main run 95.0% rq-wait 2.8% vol 52 nonvol 27 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531796] 1.9% ; cpu15 llama-server[2530843/2531801] 0.9% ; cpu14 kworker/14:0-events[2088366/2088366] 0.9%
+19:20:51 main run 95.3% rq-wait 2.8% vol 52 nonvol 27 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531800] 0.9%
+19:20:52 main run 94.7% rq-wait 3.1% vol 55 nonvol 33 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531799] 0.9% ; cpu15 llama-server[2530843/2531798] 0.9% ; cpu15 llama-server[2530843/2531797] 0.9%
+19:20:53 main run 96.1% rq-wait 2.7% vol 47 nonvol 27 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531799] 0.9% ; cpu15 llama-server[2530843/2531798] 0.9% ; cpu15 llama-server[2530843/2531795] 0.9%
+19:20:54 main run 96.1% rq-wait 2.7% vol 47 nonvol 29 | cpu14 python3[2530828/2530828] 2.8%
+19:20:55 main run 95.5% rq-wait 3.0% vol 55 nonvol 30 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531800] 0.9% ; cpu15 llama-server[2530843/2531796] 0.9%
+19:20:56 main run 95.9% rq-wait 2.8% vol 49 nonvol 27 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 bash[8376/8376] 1.9% ; cpu15 llama-server[2530843/2531801] 0.9% ; cpu15 llama-server[2530843/2531797] 0.9% ; cpu15 llama-server[2530843/2531795] 0.9%
+19:20:58 main run 95.9% rq-wait 2.8% vol 52 nonvol 27 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531801] 0.9%
+19:20:59 main run 47.1% rq-wait 1.3% vol 78 nonvol 13 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 code[1411466/1411466] 1.9%
+19:21:00 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 python3[2530828/2530828] 2.8%
+19:21:01 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 claude[7639/7639] 1.9% ; cpu14 code[1411361/1411361] 0.9%
+19:21:02 main run 63.0% rq-wait 1.7% vol 23 nonvol 17 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2531798] 0.9%
+19:21:03 main run 96.5% rq-wait 3.1% vol 108 nonvol 27 | cpu14 python3[2530828/2530828] 3.8% ; cpu15 llama-server[2530843/2531800] 0.9%
+19:21:04 main run 97.1% rq-wait 2.8% vol 205 nonvol 20 | cpu14 python3[2530828/2530828] 2.8%
+19:21:05 main run 96.8% rq-wait 3.1% vol 210 nonvol 20 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530866] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:06 main run 97.0% rq-wait 2.9% vol 206 nonvol 20 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 0.9% ; cpu15 llama-server[2530843/2530867] 0.9% ; cpu15 bash[8376/8376] 0.9%
+19:21:07 main run 96.8% rq-wait 3.1% vol 210 nonvol 18 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 0.9% ; cpu15 llama-server[2530843/2530866] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:08 main run 97.1% rq-wait 2.8% vol 205 nonvol 22 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 0.9% ; cpu15 llama-server[2530843/2530867] 0.9% ; cpu15 llama-server[2530843/2530866] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:09 main run 97.0% rq-wait 2.8% vol 210 nonvol 14 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530867] 1.9% ; cpu15 llama-server[2530843/2530865] 1.9% ; cpu15 llama-server[2530843/2530869] 0.9% ; cpu15 llama-server[2530843/2530866] 0.9% ; cpu15 bash[8376/8376] 0.9%
+19:21:10 main run 96.8% rq-wait 3.1% vol 205 nonvol 19 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530867] 0.9% ; cpu15 llama-server[2530843/2530866] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:11 main run 97.0% rq-wait 2.9% vol 205 nonvol 20 | cpu14 python3[2530828/2530828] 3.8% ; cpu15 llama-server[2530843/2530869] 1.9% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2531586] 0.9% ; cpu15 llama-server[2530843/2530867] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:12 main run 96.7% rq-wait 3.1% vol 212 nonvol 22 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 1.9% ; cpu15 llama-server[2530843/2530867] 0.9% ; cpu15 llama-server[2530843/2530866] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:13 main run 97.1% rq-wait 2.9% vol 209 nonvol 20 | cpu15 llama-server[2530843/2530865] 2.8% ; cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2530869] 0.9% ; cpu15 llama-server[2530843/2530867] 0.9%
+19:21:14 main run 96.9% rq-wait 3.0% vol 210 nonvol 20 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 1.9% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2530867] 0.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:16 main run 97.0% rq-wait 2.9% vol 204 nonvol 20 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 1.9% ; cpu15 llama-server[2530843/2530867] 1.9% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2530865] 1.9% ; cpu15 bash[8376/8376] 0.9%
+19:21:17 main run 96.8% rq-wait 3.1% vol 205 nonvol 21 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530867] 1.9% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2530865] 1.9% ; cpu15 llama-server[2530843/2530869] 0.9%
+19:21:18 main run 96.9% rq-wait 2.9% vol 210 nonvol 17 | cpu14 python3[2530828/2530828] 2.8% ; cpu15 llama-server[2530843/2530869] 1.9% ; cpu15 llama-server[2530843/2530867] 1.9% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2530865] 1.9%
+19:21:19 main run 96.8% rq-wait 3.0% vol 223 nonvol 23 | cpu14 python3[2530828/2530828] 3.8% ; cpu15 llama-server[2530843/2530869] 2.8% ; cpu15 llama-server[2530843/2530866] 1.9% ; cpu15 llama-server[2530843/2530865] 0.9%
+19:21:20 main run 8.4% rq-wait 0.0% vol 28 nonvol 1 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 code[1411466/1411466] 1.9% ; cpu14 nvidia-smi[2373074/2373077] 0.9% ; cpu14 kworker/u128:4-events_unbound[2498211/2498211] 0.9%
+19:21:21 main run 0.0% rq-wait 0.0% vol 2 nonvol 0 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 kworker/u128:2-i915[2530284/2530284] 0.9%
+19:21:22 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 gnome-shell[4352/4352] 2.8%
+19:21:23 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 code[1411466/1411466] 3.8% ; cpu14 python3[2530828/2530828] 2.8% ; cpu14 VizCompositorTh[1411237/1411295] 0.9%
+19:21:24 main run 15.5% rq-wait 0.3% vol 12 nonvol 10 | cpu14 python3[2530828/2530828] 2.8% ; cpu14 ThreadPoolForeg[1411466/1412088] 1.9%
+server gone 19:21:25

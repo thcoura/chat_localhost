@@ -1,0 +1,88 @@
+main-thread samples 53731 over 12.01 s, 4476 Hz, 914 steps of 13140.0 us
+
+ us/step      %  class
+ 10096.3  76.84  wait: all-reduce event
+   712.6   5.42  wait: sync in ggml_backend_cuda_synchronize
+   378.3   2.88  launch: cudaGraphLaunch
+   303.7   2.31  cpu: llama_memory_hybrid_idx::pslot_diag_ubatch
+   174.9   1.33  launch: kernel in ggml_cuda_ar_allreduce
+   107.8   0.82  wait: sync in ggml_backend_cuda_buffer_set_tensor
+    59.4   0.45  cpu: ggml_compute_forward_get_rows
+    57.0   0.43  cpu: dequantize_row_iq4_nl
+    52.8   0.40  cpu: ggml_backend_meta_get_split_state
+    51.4   0.39  cuda events in ggml_backend_cuda_event_wait
+    50.6   0.39  copy: cudaMemcpy* in ggml_backend_cuda_buffer_set_tensor
+    46.7   0.36  cpu: llama_memory_hybrid_idx_context::set_input_kpool
+    46.0   0.35  cuda other in ggml_cuda_set_device
+    43.8   0.33  copy: cudaMemcpy* in ggml_backend_cuda_buffer_get_tensor
+    31.8   0.24  launch: kernel in lll_mutex_unlock_optimized
+    27.6   0.21  cpu: ggml_backend_meta_graph_compute_impl
+    27.6   0.21  cpu: ggml_cuda_graph_get_key
+    26.4   0.20  cpu: llama_kv_cache::apply_ubatch
+    25.9   0.20  cpu: ggml_backend_cuda_context::cuda_graph
+    23.5   0.18  cpu: void std::__introsort_loop<__gnu_cxx::__normal_iterator<std::pair<float, int>*, std::vector<std::pair<float, i
+    21.0   0.16  copy: cudaMemcpy* in ggml_backend_cuda_set_tensor_async
+    20.8   0.16  launch: kernel in ggml_backend_cuda_set_tensors_packed
+    20.1   0.15  copy: cudaMemcpy* in ggml_backend_cuda_get_tensor_async
+    18.8   0.14  cuda events in ggml_backend_cuda_event_record
+    18.3   0.14  cpu: llama_kv_cache::seq_rm
+    17.9   0.14  cuda events in ggml_cuda_ar_allreduce
+    16.4   0.12  cpu: ggml_backend_meta_buffer_simple_tensor
+    15.9   0.12  cpu: ggml_time_us
+    15.2   0.12  cpu: llama_context::get_logits_candidates_ith
+    13.2   0.10  cpu: ggml_backend_cuda_graph_compute
+    12.5   0.09  wait: sync in ggml_backend_cuda_device_event_synchronize
+    12.2   0.09  cpu: llama_memory_hybrid_idx::kpool_layout_update
+    12.2   0.09  launch: kernel in lll_mutex_lock_optimized
+    12.2   0.09  wait: sync in ggml_backend_cuda_set_batch
+    12.0   0.09  cuda events in lll_mutex_lock_optimized
+    11.7   0.09  copy: cudaMemcpy* in lll_mutex_unlock_optimized
+    11.0   0.08  cpu: ggml_backend_sched_copy_input_impl
+    10.0   0.08  cuda events in lll_mutex_unlock_optimized
+    10.0   0.08  cpu: ggml_cuda_set_device
+    10.0   0.08  cpu: llama_sampler_init
+    10.0   0.08  cpu: void std::vector<llama_kv_cells, std::allocator<llama_kv_cells> >::_M_realloc_append<llama_kv_cells>
+     8.8   0.07  cpu: ggml_cuda_graph_set_enabled
+     8.6   0.07  cpu: __futex_abstimed_wait_common64
+     7.8   0.06  cuda events in __pthread_rwlock_rdunlock
+     7.6   0.06  cpu: llama_kv_cache::prepare
+     7.6   0.06  cpu: std::_Rb_tree<unsigned int, unsigned int, std::_Identity<unsigned int>, std::less<unsigned int>, std::allocato
+     7.3   0.06  cpu: llama_context::decode_impl
+     7.3   0.06  cpu: std::pair<std::_Rb_tree_iterator<unsigned int>, bool> std::_Rb_tree<unsigned int, unsigned int, std::_Identity
+     7.1   0.05  cpu: llama_kv_cells::set
+     7.1   0.05  cuda events in __pthread_rwlock_rdlock_full64
+     6.8   0.05  cuda other in ggml_cuda_ar_allreduce
+     6.8   0.05  cpu: __pthread_rwlock_rdunlock
+     6.8   0.05  cpu: ggml_cuda_ar_allreduce
+     6.4   0.05  cpu: ggml_backend_meta_buffer_init_tensor_impl
+     6.1   0.05  cpu: ggml_backend_cuda_event_wait
+     6.1   0.05  cuda other in ggml_cuda_graph_launch_chunk
+     5.6   0.04  cpu: ggml_backend_event_wait
+     5.6   0.04  cpu: get_rng_seed
+     5.4   0.04  copy: cudaMemcpy* in lll_mutex_lock_optimized
+     5.1   0.04  cpu: llama_kv_cache::get_prev_tokens
+     5.1   0.04  cpu: __pthread_rwlock_rdlock_full64
+     4.6   0.04  cpu: __tls_get_addr
+     4.6   0.04  cpu: llama_batch_allocr::init
+     4.4   0.03  launch: kernel in __pthread_rwlock_rdunlock
+     4.2   0.03  cpu: tcache_get_n
+     4.2   0.03  cpu: ggml_backend_synchronize
+     4.2   0.03  cpu: llama_sampler_dist_reset
+     3.9   0.03  cpu: ggml_nelements
+     3.9   0.03  cpu: server_queue::yield_to_queue
+     3.9   0.03  cpu: llama_batch_allocr::clear
+incl      0.0 us/step   0.00%  frame contains 'llama_process'
+incl    896.3 us/step   6.82%  frame contains 'common_speculative_process'
+incl    748.1 us/step   5.69%  frame contains 'common_speculative_draft'
+incl    111.8 us/step   0.85%  frame contains 'post_decode'
+incl    750.8 us/step   5.71%  frame contains 'pre_decode'
+incl    425.0 us/step   3.23%  frame contains 'decode_prepare'
+incl      8.6 us/step   0.07%  frame contains 'process_token'
+incl     91.2 us/step   0.69%  frame contains 'common_sampler'
+incl    303.7 us/step   2.31%  frame contains 'pslot_diag'
+incl    424.1 us/step   3.23%  frame contains 'set_input'
+incl  11977.9 us/step  91.16%  frame contains 'graph_compute'
+incl  11953.9 us/step  90.97%  frame contains 'ggml_backend_sched_compute_splits'
+incl    124.5 us/step   0.95%  frame contains 'ggml_backend_cpu'
+incl  12869.8 us/step  97.94%  frame contains 'yield_to_queue'
+incl  11596.1 us/step  88.25%  frame contains 'update_slots'

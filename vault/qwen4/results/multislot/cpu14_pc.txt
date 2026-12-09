@@ -1,0 +1,53 @@
+19:27:29 main run 100.0% rq-wait 0.0% vol 0 nonvol 4 | cpu15 kworker/u128:0-i915[2475858/2475858] 0.9% ; cpu15 bash[8376/8376] 0.9% || asleep 0/245: 
+19:27:30 main run 100.0% rq-wait 0.0% vol 0 nonvol 3 |  || asleep 0/245: 
+19:27:31 main run 100.0% rq-wait 0.0% vol 0 nonvol 7 |  || asleep 0/244: 
+19:27:32 main run 100.0% rq-wait 0.0% vol 0 nonvol 8 | cpu15 kworker/u128:0-events_unbound[2475858/2475858] 0.9% || asleep 0/244: 
+19:27:33 main run 100.0% rq-wait 0.0% vol 0 nonvol 2 |  || asleep 0/244: 
+19:27:34 main run 100.0% rq-wait 0.0% vol 0 nonvol 5 |  || asleep 0/245: 
+19:27:36 main run 100.0% rq-wait 0.0% vol 0 nonvol 10 |  || asleep 0/245: 
+19:27:37 main run 100.0% rq-wait 0.0% vol 0 nonvol 4 | cpu15 kworker/u128:0-events_unbound[2475858/2475858] 0.9% || asleep 0/245: 
+19:27:38 main run 100.0% rq-wait 0.0% vol 0 nonvol 2 | cpu15 bash[8376/8376] 0.9% || asleep 0/245: 
+19:27:39 main run 82.2% rq-wait 0.0% vol 3 nonvol 5 |  || asleep 20/245: S:futex_do_wait 20
+19:27:40 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 |  || asleep 243/243: S:futex_do_wait 243
+19:27:41 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 |  || asleep 243/243: S:futex_do_wait 243
+19:27:42 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 Compositor[1411466/1411474] 0.9% || asleep 243/243: S:futex_do_wait 243
+19:27:43 main run 92.8% rq-wait 4.3% vol 21 nonvol 42 |  || asleep 8/244: S:futex_do_wait 5, D:os_acquire_rwlock_write 2, S:0 1
+19:27:45 main run 93.7% rq-wait 1.9% vol 65 nonvol 23 | cpu15 llama-server[2758583/2759587] 0.9% ; cpu15 llama-server[2758583/2759586] 0.9% ; cpu15 llama-server[2758583/2759585] 0.9% ; cpu15 llama-server[2758583/2759584] 0.9% ; cpu15 llama-server[2758583/2759583] 0.9% ; cpu15 llama-server[2758583/2759582] 0.9% || asleep 10/244: S:futex_do_wait 10
+19:27:46 main run 96.2% rq-wait 0.0% vol 68 nonvol 2 | cpu15 llama-server[2758583/2759587] 0.9% ; cpu15 llama-server[2758583/2759586] 0.9% || asleep 7/244: S:futex_do_wait 6, S:0 1
+19:27:47 main run 98.3% rq-wait 0.0% vol 55 nonvol 4 | cpu15 llama-server[2758583/2759585] 0.9% ; cpu15 llama-server[2758583/2759584] 0.9% ; cpu15 llama-server[2758583/2759583] 0.9% ; cpu15 llama-server[2758583/2759582] 0.9% ; cpu15 llama-server[2758583/2759581] 0.9% || asleep 4/245: S:futex_do_wait 4
+19:27:48 main run 98.5% rq-wait 0.0% vol 53 nonvol 4 | cpu15 llama-server[2758583/2759586] 0.9% ; cpu15 llama-server[2758583/2759585] 0.9% ; cpu15 llama-server[2758583/2759583] 0.9% ; cpu15 llama-server[2758583/2759582] 0.9% || asleep 4/244: S:futex_do_wait 4
+19:27:49 main run 98.0% rq-wait 0.0% vol 55 nonvol 2 | cpu15 llama-server[2758583/2759587] 0.9% ; cpu15 llama-server[2758583/2759584] 0.9% ; cpu15 llama-server[2758583/2759581] 0.9% || asleep 4/244: S:futex_do_wait 4
+19:27:50 main run 97.7% rq-wait 0.0% vol 52 nonvol 1 | cpu15 llama-server[2758583/2759587] 0.9% ; cpu15 bash[8376/8376] 0.9% || asleep 6/245: S:futex_do_wait 6
+19:27:51 main run 97.7% rq-wait 0.0% vol 59 nonvol 3 |  || asleep 5/244: S:futex_do_wait 5
+19:27:52 main run 98.0% rq-wait 0.0% vol 58 nonvol 1 | cpu15 mi-scavenger[7639/7645] 0.9% ; cpu15 llama-server[2758583/2759586] 0.9% ; cpu15 llama-server[2758583/2759585] 0.9% ; cpu15 llama-server[2758583/2759584] 0.9% ; cpu15 llama-server[2758583/2759583] 0.9% || asleep 5/244: S:futex_do_wait 5
+19:27:53 main run 98.5% rq-wait 0.0% vol 51 nonvol 2 | cpu15 llama-server[2758583/2759587] 0.9% ; cpu15 llama-server[2758583/2759586] 0.9% ; cpu15 llama-server[2758583/2759582] 0.9% ; cpu15 bash[8376/8376] 0.9% || asleep 3/245: S:futex_do_wait 3
+19:27:55 main run 98.9% rq-wait 0.0% vol 51 nonvol 1 | cpu15 llama-server[2758583/2759585] 0.9% ; cpu15 llama-server[2758583/2759584] 0.9% ; cpu15 llama-server[2758583/2759582] 0.9% ; cpu15 llama-server[2758583/2759581] 0.9% || asleep 2/245: S:futex_do_wait 1, S:0 1
+19:27:56 main run 98.6% rq-wait 0.0% vol 56 nonvol 2 | cpu15 llama-server[2758583/2759583] 0.9% ; cpu15 llama-server[2758583/2759581] 0.9% || asleep 3/245: S:futex_do_wait 3
+19:27:57 main run 98.4% rq-wait 0.0% vol 58 nonvol 1 | cpu15 llama-server[2758583/2759583] 0.9% ; cpu15 Chrome_ChildIOT[1411361/1411365] 0.9% || asleep 3/245: S:futex_do_wait 2, S:0 1
+19:27:58 main run 99.0% rq-wait 0.0% vol 51 nonvol 1 | cpu15 llama-server[2758583/2759586] 0.9% || asleep 1/244: S:0 1
+19:27:59 main run 31.1% rq-wait 0.0% vol 74 nonvol 0 | cpu15 mi-scavenger[7639/7645] 0.9% || asleep 159/244: S:futex_do_wait 159
+19:28:00 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu15 kworker/u128:0-i915[2475858/2475858] 1.8% || asleep 243/243: S:futex_do_wait 243
+19:28:01 main run 0.0% rq-wait 0.0% vol 2 nonvol 0 | cpu14 kworker/u128:0-events_unbound[2475858/2475858] 1.8% ; cpu14 claude[1412774/1412774] 1.8% || asleep 243/243: S:futex_do_wait 243
+19:28:02 main run 96.9% rq-wait 0.0% vol 48 nonvol 5 | cpu15 bash[8376/8376] 1.8% ; cpu15 DOM Worker[252920/254493] 0.9% || asleep 7/244: S:futex_do_wait 7
+19:28:04 main run 89.1% rq-wait 0.0% vol 1047 nonvol 2 |  || asleep 19/245: D:folio_wait_bit_common 17, S:futex_do_wait 1, D:0 1
+19:28:05 main run 91.9% rq-wait 0.1% vol 820 nonvol 1 |  || asleep 22/244: D:folio_wait_bit_common 20, D:0 2
+19:28:06 main run 89.5% rq-wait 0.0% vol 936 nonvol 1 | cpu15 llama-server[2758583/2758613] 0.9% ; cpu15 llama-server[2758583/2758612] 0.9% ; cpu15 llama-server[2758583/2758611] 0.9% ; cpu15 llama-server[2758583/2758610] 0.9% || asleep 29/244: D:folio_wait_bit_common 28, D:0 1
+19:28:07 main run 89.9% rq-wait 0.0% vol 988 nonvol 2 | cpu15 ThreadPoolForeg[1411466/1411472] 1.8% ; cpu15 llama-server[2758583/2758612] 0.9% ; cpu15 llama-server[2758583/2758611] 0.9% ; cpu15 llama-server[2758583/2758610] 0.9% || asleep 29/244: D:folio_wait_bit_common 27, D:0 2
+19:28:08 main run 89.0% rq-wait 0.0% vol 1071 nonvol 1 | cpu15 llama-server[2758583/2758610] 1.8% ; cpu15 llama-server[2758583/2758613] 0.9% || asleep 27/245: D:folio_wait_bit_common 27
+19:28:09 main run 89.6% rq-wait 0.0% vol 1042 nonvol 2 | cpu15 llama-server[2758583/2758613] 0.9% ; cpu15 llama-server[2758583/2758612] 0.9% ; cpu15 llama-server[2758583/2758611] 0.9% || asleep 28/245: D:folio_wait_bit_common 25, D:0 3
+19:28:10 main run 92.9% rq-wait 0.0% vol 770 nonvol 1 | cpu15 llama-server[2758583/2758613] 0.9% ; cpu15 llama-server[2758583/2758612] 0.9% ; cpu15 llama-server[2758583/2758611] 0.9% ; cpu15 llama-server[2758583/2758610] 0.9% || asleep 17/245: D:folio_wait_bit_common 16, D:0 1
+19:28:11 main run 91.4% rq-wait 0.0% vol 811 nonvol 2 | cpu15 llama-server[2758583/2758612] 1.8% ; cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2758610] 1.8% ; cpu15 llama-server[2758583/2758613] 0.9% || asleep 20/245: D:folio_wait_bit_common 18, D:0 1, S:0 1
+19:28:12 main run 90.4% rq-wait 0.0% vol 783 nonvol 3 | cpu15 mi-scavenger[7639/7645] 1.8% ; cpu15 llama-server[2758583/2758610] 1.8% ; cpu15 llama-server[2758583/2758613] 0.9% ; cpu15 llama-server[2758583/2758612] 0.9% ; cpu15 llama-server[2758583/2758611] 0.9% ; cpu15 bash[8376/8376] 0.9% || asleep 18/244: D:folio_wait_bit_common 17, S:0 1
+19:28:14 main run 92.0% rq-wait 0.0% vol 871 nonvol 1 | cpu15 llama-server[2758583/2758613] 1.8% ; cpu15 llama-server[2758583/2758612] 1.8% ; cpu15 llama-server[2758583/2758610] 1.8% ; cpu15 llama-server[2758583/2758611] 0.9% || asleep 20/244: D:folio_wait_bit_common 17, D:0 3
+19:28:15 main run 93.2% rq-wait 0.0% vol 784 nonvol 1 | cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2758613] 0.9% ; cpu15 llama-server[2758583/2758612] 0.9% ; cpu15 llama-server[2758583/2758610] 0.9% || asleep 15/244: D:folio_wait_bit_common 15
+19:28:16 main run 90.3% rq-wait 0.0% vol 917 nonvol 3 | cpu15 llama-server[2758583/2758613] 2.7% ; cpu15 llama-server[2758583/2758612] 1.8% ; cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2758610] 1.8% || asleep 21/245: D:folio_wait_bit_common 20, D:0 1
+19:28:17 main run 92.2% rq-wait 0.0% vol 846 nonvol 2 | cpu15 llama-server[2758583/2758612] 1.8% ; cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2758610] 1.8% ; cpu15 llama-server[2758583/2758613] 0.9% || asleep 23/244: D:folio_wait_bit_common 22, D:0 1
+19:28:18 main run 92.8% rq-wait 0.0% vol 746 nonvol 1 | cpu15 llama-server[2758583/2758610] 2.7% ; cpu15 llama-server[2758583/2758613] 1.8% ; cpu15 llama-server[2758583/2758612] 1.8% ; cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2759354] 0.9% || asleep 15/245: D:folio_wait_bit_common 12, S:futex_do_wait 2, D:0 1
+19:28:19 main run 96.0% rq-wait 0.0% vol 487 nonvol 2 | cpu15 llama-server[2758583/2758613] 1.8% ; cpu15 llama-server[2758583/2758612] 1.8% ; cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2758610] 1.8% || asleep 7/244: D:folio_wait_bit_common 6, S:futex_do_wait 1
+19:28:20 main run 95.9% rq-wait 0.0% vol 568 nonvol 1 | cpu15 llama-server[2758583/2758613] 2.7% ; cpu15 llama-server[2758583/2758611] 1.8% ; cpu15 llama-server[2758583/2758612] 0.9% || asleep 7/245: D:folio_wait_bit_common 6, D:0 1
+19:28:21 main run 52.2% rq-wait 0.0% vol 412 nonvol 2 | cpu15 llama-server[2758583/2758613] 1.8% ; cpu15 llama-server[2758583/2759354] 0.9% ; cpu15 bash[8376/8376] 0.9% || asleep 98/244: S:futex_do_wait 91, D:folio_wait_bit_common 6, D:0 1
+19:28:23 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 Bun Pool 15[7639/7723] 0.9% || asleep 243/243: S:futex_do_wait 243
+19:28:24 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 |  || asleep 243/243: S:futex_do_wait 243
+19:28:25 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu15 bash[8376/8376] 0.9% || asleep 243/243: S:futex_do_wait 243
+19:28:26 main run 0.0% rq-wait 0.0% vol 1 nonvol 0 | cpu14 rcu_preempt[15/15] 0.9% || asleep 243/243: S:futex_do_wait 243
+server gone 19:28:27

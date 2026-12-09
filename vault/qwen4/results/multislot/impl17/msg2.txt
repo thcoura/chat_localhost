@@ -1,0 +1,19 @@
+CUDA: GGML_CUDA_GDN_PROLOGUE folds the q/k norms and the gate and beta ops into the gated_delta_net kernel
+
+Adapted from upstream PR 33868 (second of its two fusions, with its HIP/MUSA build fix). The RMS_NORM and SCALE of
+q and k, ADD(alpha, dt) -> SOFTPLUS -> MUL(a) of the gate and the SIGMOID of beta run inside gated_delta_net_cuda
+(template flag prologue). Each step keeps the order of the op it replaces: the norm sums a row of 128 values as
+rms_norm_f32<float, 32, 1, true> does. Only where the recurrent kernel runs anyway: with replay when the snapshot and
+input stores fuse into the kernel (decode), without replay when the chunked kernel is not used. The replay stores
+write the computed k, gate and beta. graph_optimize gathers the nodes next to the gdn and keeps the raw inputs alive
+until it. Besides the upstream checks the rms_norm outputs must be 16-byte aligned (the vector path of rms_norm).
+Counters at WARN and at exit: fused, refused with the reason, gathered. Off by default; with the switch off neither the
+gather nor the match runs.
+
+Measured together with GGML_CUDA_SSM_CONV_STATE (previous commit), bin_wip_t88_ur, against full_b16d_n4 (t85): four
+warm agents at ~977K in all, round 2: 618.9 -> 634.5 tok/s, step 12.07 -> 11.77 ms, GPU0 97 % 214 W -> 86 % 213 W, GPU1
+97 % 194 W -> 89 % 194 W, the same 8 md5s. The prologue fired 22854 times and was refused 66432 times (prompt
+ubatches, where the chunked kernel runs). Single request 977K: prefill 9056.0 -> 9070.8 tok/s, generation 267.3 ->
+274.4 tok/s, md5 cc7e71c4. The share of each fusion is not isolated.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

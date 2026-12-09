@@ -1,0 +1,83 @@
+diff --git a/ggml/src/ggml-cuda/lightning-indexer.cu b/ggml/src/ggml-cuda/lightning-indexer.cu
+index b6c7b3eb1..cc738e795 100644
+--- a/ggml/src/ggml-cuda/lightning-indexer.cu
++++ b/ggml/src/ggml-cuda/lightning-indexer.cu
+@@ -5,6 +5,8 @@
+ #include "mma.cuh"
+ #include "top-k-sample.cuh"
+ 
++#include <atomic>
++
+ // tokens scored per block by the tile kernel
+ #define LIGHTNING_INDEXER_TILE_TOKENS 8
+ 
+@@ -1210,6 +1212,45 @@ static int ggml_cuda_li_i8mma() {
+     return v;
+ }
+ 
++// GGML_CUDA_LI_RNG_SMALL=1 (off by default): range mask with 3-7 tokens (several decode sequences) uses
++// lightning_indexer_kernel_tile_rng like 8-15 tokens, so a sequence's keys are read once for its tokens, not once per
++// token by the vector kernel. The keys are staged in half precision, as in the 8-token path.
++// Counter of the launches per batch size (host side: graph captures and eager runs), at WARN and at exit.
++struct ggml_cuda_li_rng_small_stats {
++    std::atomic<int64_t> n[8] = {};
++    std::atomic<int64_t> events{0};
++
++    std::string str() const {
++        std::string out = "GGML_CUDA_LI_RNG_SMALL: tile_rng launches with 3-7 tokens";
++        for (int b = 3; b < 8; ++b) {
++            out += " nb" + std::to_string(b) + "=" + std::to_string(n[b].load());
++        }
++        return out;
++    }
++    void add(int b) {
++        ++n[b];
++        const int64_t c = ++events;
++        if (c <= 3 || c % 20000 == 0) {
++            GGML_LOG_WARN("%s\n", str().c_str());
++        }
++    }
++    ~ggml_cuda_li_rng_small_stats() {
++        if (events.load() > 0) {
++            fprintf(stderr, "W %s (at exit)\n", str().c_str());
++        }
++    }
++};
++
++static bool ggml_cuda_li_rng_small() {
++    static const bool v = [] { const char * e = getenv("GGML_CUDA_LI_RNG_SMALL"); return e && atoi(e) != 0; }();
++    return v;
++}
++
++static ggml_cuda_li_rng_small_stats & ggml_cuda_li_rng_small_counter() {
++    static ggml_cuda_li_rng_small_stats s;
++    return s;
++}
++
+ // request of ggml_cuda_lightning_indexer_top_k, taken by the i8 MMA path when it applies
+ struct li_top_k_fuse {
+     const ggml_cuda_top_k_sample_plan * plan;
+@@ -1408,6 +1449,9 @@ void ggml_cuda_lightning_indexer(ggml_backend_cuda_context & ctx, ggml_tensor *
+         (n_batch < 8 && k->type != GGML_TYPE_Q4_1 && k->type != GGML_TYPE_Q5_0 && k->type != GGML_TYPE_Q5_1) ||
+         (n_batch < 16 && (k->type == GGML_TYPE_Q4_0 || k->type == GGML_TYPE_Q8_0 || k->type == GGML_TYPE_F16 || k->type == GGML_TYPE_F32)))));
+     const int32_t * mr_d = range && n_batch > 2 && n_batch < 16 ? (const int32_t *) m->data : nullptr;
++    // GGML_CUDA_LI_RNG_SMALL: 3-7 tokens with a range mask take the tile_rng path below (its key types only)
++    const bool rng_small = mr_d != nullptr && n_batch < LIGHTNING_INDEXER_TILE_TOKENS && ggml_cuda_li_rng_small() &&
++        (k->type == GGML_TYPE_Q4_0 || k->type == GGML_TYPE_Q8_0 || k->type == GGML_TYPE_F16 || k->type == GGML_TYPE_F32);
+ 
+     if (n_embd == 128 && n_head == 64) {
+         if (!use_ki && (turing_mma_available(cc) || amd_mfma_available(cc) || amd_wmma_available(cc)) && k->type != GGML_TYPE_F32 && k->type != GGML_TYPE_BF16) {
+@@ -1541,8 +1585,11 @@ void ggml_cuda_lightning_indexer(ggml_backend_cuda_context & ctx, ggml_tensor *
+             case GGML_TYPE_F16:  run(std::integral_constant<ggml_type, GGML_TYPE_F16>{});  break;
+             default:             run(std::integral_constant<ggml_type, GGML_TYPE_F32>{});  break;
+         }
+-    } else if (n_embd == 128 && n_head == 4 && mr_d != nullptr && n_batch >= LIGHTNING_INDEXER_TILE_TOKENS) {
+-        // range mask, 8-15 tokens: the scores of lightning_indexer_kernel_tile for the tokens' own ranges only
++    } else if (n_embd == 128 && n_head == 4 && mr_d != nullptr && (n_batch >= LIGHTNING_INDEXER_TILE_TOKENS || rng_small)) {
++        // range mask, 8-15 tokens (3-7 with GGML_CUDA_LI_RNG_SMALL): the scores of lightning_indexer_kernel_tile for the tokens' own ranges only
++        if (rng_small) {
++            ggml_cuda_li_rng_small_counter().add(n_batch);
++        }
+         constexpr int TOK_PB = 2;
+         constexpr int WARPS_PER_BLOCK = 8;
+         constexpr int K_VECS_PER_BLOCK = 128;

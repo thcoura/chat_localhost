@@ -1,0 +1,42 @@
+[
+ {
+  "k": 0,
+  "ok": true,
+  "md5": "9c29f9b8a16f7d58c779da4179b13dd8",
+  "text": "The user wants a step-by-step explanation of write-back cache with dirty bit handling a read miss that evicts a dirty line, then compare with write-through cache with write buffer, and compute average memory latency for a workload with 30% stores and 5% miss rate, hit time 1 cycle, miss penalty 40 cycles, write buffer drain 2 cycles per store.\n\nLet me be careful and rigorous.\n\n**Part 1: Write-back cache, read miss, dirty eviction**\n\nSteps:\n1. CPU issues read request; tag lookup in parallel with data access (or index \u2192 tag compare).\n2. Tag mismatch \u2192 miss.\n3. Cache controller must select victim line (LRU/random/etc.).\n4. Check dirty bit of victim.\n5. If dirty: the victim's data is stale relative to memory. Must write it back to memory before overwriting. Issue a write to the memory address of the victim (write-back / eviction write). This is the extra cost.\n6. Fetch the requested block from memory into the cache line (allocate).\n7. Update tag, valid bit, dirty bit = 0 (clean, since memory now matches), refill data array.\n8. Evict the old tag, deliver data to CPU.\n9. Restart/complete the load.\n\nAlso mention: write-back buffer / MSHR can overlap; the writeback can be queued so the read fetch isn't\n<<C>>\n",
+  "n": 300,
+  "draft_n": 171,
+  "draft_acc": 127,
+  "wall": 4.597
+ },
+ {
+  "k": 1,
+  "ok": true,
+  "md5": "a235f23bfce8738866a068c9970dd789",
+  "text": "We need to solve: 120 m of fence, rectangular pen along a river, side along river needs no fence. Split into three equal parts with fences perpendicular to the river.\n\nLet me set up: Let the side parallel to the river have length L (the side along the river, no fence needed). The perpendicular sides: there are 2 outer sides plus internal dividers. Three equal parts requires 2 internal dividers perpendicular to the river. So total perpendicular fences = 2 (ends) + 2 (dividers) = 4, each of length W.\n\nFence used: L + 4W = 120.\n\nArea A = L\u00b7W = (120 - 4W)W = 120W - 4W\u00b2.\n\nA' = 120 - 8W = 0 \u2192 W = 15. L = 120 - 60 = 60. Area = 900 m\u00b2.\n\nA'' = -8 < 0, so maximum.\n\nSecond part: \"what changes if the river side costs half the price of the other fence\" \u2014 Hmm, but the river side needs no fence. So the cost interpretation: presumably the side along the river still needs fencing? Actually the question is a bit of a trick: if the river side needs no fence, then cost doesn't matter for that side \u2014 it's\n<<C>>\n",
+  "n": 300,
+  "draft_n": 159,
+  "draft_acc": 140,
+  "wall": 4.366
+ },
+ {
+  "k": 2,
+  "ok": true,
+  "md5": "c7cba5b36f9402ec41983f33e94e930c",
+  "text": "The user wants a C function reversing a singly linked list in place, plus explanation of loop invariant, complexity, what goes wrong if next saved after overwrite, and recursive version with stack overflow explanation. The preamble about llama.cpp is irrelevant context \u2014 just answer the coding question.\n\nLet me write clean code.\n\nIterative:\n\n```c\nstruct node {\n    int value;\n    struct node *next;\n};\n\nstruct node *reverse(struct node *head) {\n    struct node *prev = NULL;\n    struct node *curr = head;\n    while (curr != NULL) {\n        struct node *next = curr->next; /* save */\n        curr->next = prev;              /* reverse */\n        prev = curr;                    /* advance prev */\n        curr = next;                    /* advance curr */\n    }\n    return prev;\n}\n```\n\nLoop invariant: at the top of each iteration, the sublist [head ... prev] is fully reversed (prev->next chain leads back toward the original head, which is now the tail), and prev is the head of that reversed prefix; curr points to the first node of the unreversed suffix; the reversed prefix and the remaining suffix are disjoint and together contain all original nodes; no node in the suffix has been modified. Also: the reversed prefix's tail is NULL (since prev started as NULL). Termination: curr == NULL means suffix empty, so prev is head\n<<C>>\n",
+  "n": 300,
+  "draft_n": 163,
+  "draft_acc": 136,
+  "wall": 4.501
+ },
+ {
+  "k": 3,
+  "ok": true,
+  "md5": "a963f3ace00acdc92787dd5f871a829a",
+  "text": "We need to solve: trains 300 km apart, closing speed 150 km/h, meet at 10:00, at 200 km from A (since 80 km/h \u00d7 1 h = 200 km). Bird flies 120 km/h for 1 hour = 120 km.\n\nThen explain the infinite series way: bird's first leg: from A toward B at 120, train B approaching at 70, gap 300, closing 190, time = 300/190 = 30/19 h, distance = 120 \u00d7 30/19 = 3600/19 km. Then it turns around and flies back to train A... Let's set up the series properly.\n\nLet me define positions. At time t (hours after 9:00), train A at 80t, train B at 300 \u2212 70t. They meet when 150t = 300, t = 2, wait: 80t + 70t = 150t = 300 \u2192 t = 2? No: 150t = 300 \u2192 t = 2. Hmm, that's 2 hours, meeting at 11:0\n<<C>>\n",
+  "n": 300,
+  "draft_n": 161,
+  "draft_acc": 138,
+  "wall": 4.452
+ }
+]

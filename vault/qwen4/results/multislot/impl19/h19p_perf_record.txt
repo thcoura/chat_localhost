@@ -1,0 +1,2 @@
+[ perf record: Woken up 141 times to write data ]
+[ perf record: Captured and wrote 35.461 MB $MODELS_DIR/qwen4/results/multislot/impl19/h19p_perf.data (56569 samples) ]

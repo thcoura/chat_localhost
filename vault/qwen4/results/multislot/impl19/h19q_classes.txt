@@ -1,0 +1,40 @@
+main-thread samples 17932 over 6.01 s, 2986 Hz, 521 steps of 11523.0 us
+
+ us/step      %  class
+  8898.6  77.23  wait: all-reduce event
+   584.1   5.07  wait: sync in ggml_backend_cuda_synchronize
+   337.4   2.93  launch: cudaGraphLaunch
+   318.1   2.76  cpu: llama_memory_hybrid_idx::pslot_diag_ubatch
+   153.6   1.33  launch: kernel in ggml_cuda_ar_allreduce
+    84.8   0.74  wait: sync in ggml_backend_cuda_buffer_set_tensor
+    52.1   0.45  cpu: llama_memory_hybrid_idx_context::set_input_kpool
+    45.6   0.40  cpu: dequantize_row_iq4_nl
+    44.3   0.38  cuda events in ggml_backend_cuda_event_wait
+    44.3   0.38  copy: cudaMemcpy* in ggml_backend_cuda_buffer_get_tensor
+    42.4   0.37  copy: cudaMemcpy* in ggml_backend_cuda_buffer_set_tensor
+    41.8   0.36  cuda other in ggml_cuda_set_device
+    31.5   0.27  cpu: ggml_backend_meta_get_split_state
+    28.3   0.25  cpu: ggml_backend_meta_graph_compute_impl
+    25.1   0.22  cpu: ggml_backend_cuda_context::cuda_graph
+    24.4   0.21  cpu: llama_kv_cache::apply_ubatch
+    24.4   0.21  launch: kernel in lll_mutex_unlock_optimized
+    20.6   0.18  cuda events in ggml_backend_cuda_event_record
+    20.6   0.18  cpu: ggml_cuda_graph_get_key
+    19.3   0.17  cpu: void std::__introsort_loop<__gnu_cxx::__normal_iterator<std::pair<float, int>*, std::vector<std::pair<float, i
+    18.6   0.16  launch: kernel in ggml_backend_cuda_set_tensors_packed
+    18.0   0.16  copy: cudaMemcpy* in ggml_backend_cuda_set_tensor_async
+    16.7   0.14  copy: cudaMemcpy* in ggml_backend_cuda_get_tensor_async
+    16.1   0.14  cpu: llama_kv_cache::seq_rm
+    15.4   0.13  cpu: llama_context::get_logits_candidates_ith
+    13.5   0.12  cuda events in lll_mutex_lock_optimized
+    12.2   0.11  wait: sync in ggml_backend_cuda_device_event_synchronize
+    12.2   0.11  cpu: llama_kv_cache::prepare
+    12.2   0.11  cpu: ggml_backend_meta_buffer_simple_tensor
+    10.9   0.09  cpu: ggml_backend_sched_copy_input_impl
+incl  11309.7 us/step  98.15%  frame contains 'yield_to_queue'
+incl      9.0 us/step   0.08%  frame contains '__futex'
+incl    102.8 us/step   0.89%  frame contains 'post_decode'
+incl     18.6 us/step   0.16%  frame contains 'common_sampler_clone'
+incl      7.1 us/step   0.06%  frame contains 'process_token'
+incl    318.1 us/step   2.76%  frame contains 'pslot_diag'
+incl    436.3 us/step   3.79%  frame contains 'decode_prepare'

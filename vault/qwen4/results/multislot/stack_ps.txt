@@ -1,0 +1,4 @@
+samples 5568 states {'R': 4396, 'S': 1153, 'Z': 19}
+  1152  S futex_do_wait < __futex_wait < futex_wait < do_futex < __x64_sys_futex < x64_sys_call < do_syscall_64 < entry_SYSCALL_64_after_hwframe
+    19  Z 
+     1  S futex_unqueue < __futex_wait < futex_wait < do_futex < __x64_sys_futex

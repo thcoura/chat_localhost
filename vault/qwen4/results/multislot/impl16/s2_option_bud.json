@@ -1,0 +1,42 @@
+[
+ {
+  "k": 0,
+  "ok": true,
+  "md5": "3ee517bda159e5b4d8f200a930d2ed45",
+  "text": "The user wants a step-by-step explanation of write-back cache with dirty bit handling a read miss that evicts a dirty line, then compare with write-through cache with write buffer, and compute average memory latency for a workload with 30% stores and 5% miss rate, hit time 1 cycle, miss penalty 40 cycles, write buffer drain 2 cycles per store.\n\nLet me be careful and thorough.\n\n**Part 1: Write-back cache, read miss, evicting dirty line**\n\nSteps:\n1. CPU issues read request with address A.\n2. Cache controller does tag lookup (index \u2192 tag compare) in parallel with way selection; hit time 1 cycle.\n3. Tag mismatch \u2192 miss detected.\n4. Check the dirty (D) bit of the victim line (selected by replacement policy \u2014 LRU, etc.).\n5. If D=0 (clean): victim can be dropped silently; no bus traffic for eviction.\n6. If D=1 (dirty): must write back. Allocate a write buffer / eviction buffer, push the dirty line (data + address) to memory (or to next level). This is a \"dirty eviction\" \u2014 the memory copy is stale.\n7. Meanwhile, issue read request for the missing block to memory/next level.\n8. Important subtlety: ordering. If the write buffer is behind the read in the memory system, and the evicted\n<<C>>\n",
+  "n": 300,
+  "draft_n": 171,
+  "draft_acc": 127,
+  "wall": 3.226
+ },
+ {
+  "k": 1,
+  "ok": true,
+  "md5": "a90a6b98293aba0de35cb5e709a9191c",
+  "text": "We have a rectangular pen along a river; the side along the river needs no fence. He wants to split the pen into three equal parts with fences perpendicular to the river. So we need 3 internal dividers perpendicular to river? Let's think: to split into three equal parts with fences perpendicular to the river, you need 2 internal fences perpendicular to the river, plus the two outer sides perpendicular to the river = 4 perpendicular segments of length y. Plus the side parallel to the river of length x (no fence needed along river).\n\nWait \u2014 but the problem says \"120 meters of fence\". So total fence: x + 4y = 120? Hmm, but careful: some interpretations: the pen is split into three parts, so there are 2 internal dividers, total perpendicular fences = 4 (2 ends + 2 dividers). Yes.\n\nArea A = x\u00b7y, with x + 4y = 120 \u2192 x = 120 - 4y. A(y) = (120 - 4y)y = 120y - 4y\u00b2. A'(y) = 120 - 8y = 0 \u2192 y = 15, x = 120 - 60 = 60. A = 900 m\u00b2. A'' = -8 < 0, max.\n\nCheck: dimensions\n<<C>>\n",
+  "n": 300,
+  "draft_n": 163,
+  "draft_acc": 136,
+  "wall": 3.093
+ },
+ {
+  "k": 2,
+  "ok": true,
+  "md5": "8cd726416f6e6dfc2bb11b8395706fc9",
+  "text": "The user wants a C function to reverse a singly linked list in place, plus explanation of loop invariant, complexity, the bug if you don't save next, and a recursive version with stack overflow explanation for 10 million nodes.\n\nLet me write clean code.\n\nIterative:\n\n```c\nstruct node {\n    int value;\n    struct node *next;\n};\n\nstruct node *reverse(struct node *head) {\n    struct node *prev = NULL;\n    struct node *curr = head;\n    while (curr != NULL) {\n        struct node *next = curr->next;  /* save */\n        curr->next = prev;               /* reverse */\n        prev = curr;                     /* advance prev */\n        curr = next;                     /* advance curr */\n    }\n    return prev;\n}\n```\n\nLoop invariant: At the top of each iteration, the sublist [head ... prev] (i.e., the nodes visited so far) has been fully reversed and is detached from the rest of the list; prev points to the head of that reversed sublist; curr points to the first node of the remaining unreversed sublist; and the original suffix starting at curr is intact (curr->next chain unchanged). Also: the reversed prefix's tail points to NULL, and no node in the prefix points into the suffix.\n\nTermination: curr == NULL means the whole list is reversed, prev is the new head\n<<C>>\n",
+  "n": 300,
+  "draft_n": 161,
+  "draft_acc": 137,
+  "wall": 3.038
+ },
+ {
+  "k": 3,
+  "ok": true,
+  "md5": "9cc765997a2216f96967df961287c48e",
+  "text": "We have two trains 300 km apart, approaching each other at 80 + 70 = 150 km/h. Time to meet: 300/150 = 2 hours. So they meet at 11:00. Meeting point: train from A travels 80 \u00d7 2 = 160 km from A, so 160 km from A (140 km from B).\n\nBird flies at 120 km/h for 2 hours = 240 km.\n\nNow the infinite series way: The bird starts at A flying toward B at 120 km/h; train from B is at distance 300 - 80t... Let's compute the first leg.\n\nBird starts at A (position 0) moving toward B (position 300) at 120 km/h. Train B starts at 300 moving toward A at 70 km/h. Closing speed 190 km/h, gap 300 km, so first meeting at t\u2081 = 300/190 = 30/19 h. Position: 120 \u00d7 30/19 = 3600/19 \u2248 189.47 km from A. Distance flown first leg: 3600/19 \u2248 18\n<<C>>\n",
+  "n": 300,
+  "draft_n": 156,
+  "draft_acc": 142,
+  "wall": 2.864
+ }
+]

@@ -1,0 +1,76 @@
+[New LWP 1841538]
+[New LWP 1841539]
+[New LWP 1841540]
+[New LWP 1841541]
+[New LWP 1841542]
+[New LWP 1841543]
+[New LWP 1841544]
+[New LWP 1841556]
+[New LWP 1841557]
+[New LWP 1841558]
+[New LWP 1841559]
+[New LWP 1841560]
+[New LWP 1841561]
+[New LWP 1841562]
+[New LWP 1841563]
+[New LWP 1841564]
+[New LWP 1841565]
+[New LWP 1841566]
+[New LWP 1841567]
+[New LWP 1841568]
+[New LWP 1841569]
+[New LWP 1841570]
+[New LWP 1841571]
+[New LWP 1841572]
+[New LWP 1841573]
+[New LWP 1841574]
+[New LWP 1841575]
+[New LWP 1841576]
+[New LWP 1841577]
+[New LWP 1841578]
+[New LWP 1841579]
+[New LWP 1841580]
+[New LWP 1841581]
+[New LWP 1841582]
+[New LWP 1841583]
+[New LWP 1841584]
+[New LWP 1841585]
+[New LWP 1841586]
+[New LWP 1841587]
+[New LWP 1841588]
+[New LWP 1841598]
+[New LWP 1841599]
+[New LWP 1841600]
+[New LWP 1841601]
+[New LWP 1841602]
+[New LWP 1842379]
+[New LWP 1842777]
+[New LWP 1842778]
+[New LWP 1842779]
+[New LWP 1842780]
+[New LWP 1842781]
+[New LWP 1842782]
+[New LWP 1842783]
+BFD: /usr/lib/x86_64-linux-gnu/libc.so.6: unknown type [0x13] section `.relr.dyn'
+
+warning: `/usr/lib/x86_64-linux-gnu/libc.so.6': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+BFD: /usr/lib/x86_64-linux-gnu/libpthread.so.0: unknown type [0x13] section `.relr.dyn'
+
+warning: `/usr/lib/x86_64-linux-gnu/libpthread.so.0': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+BFD: /usr/lib/x86_64-linux-gnu/librt.so.1: unknown type [0x13] section `.relr.dyn'
+
+warning: `/usr/lib/x86_64-linux-gnu/librt.so.1': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+BFD: /usr/lib/x86_64-linux-gnu/libdl.so.2: unknown type [0x13] section `.relr.dyn'
+
+warning: `/usr/lib/x86_64-linux-gnu/libdl.so.2': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+BFD: /usr/lib/x86_64-linux-gnu/libutil.so.1: unknown type [0x13] section `.relr.dyn'
+
+warning: `/usr/lib/x86_64-linux-gnu/libutil.so.1': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+BFD: /usr/lib/x86_64-linux-gnu/libm.so.6: unknown type [0x13] section `.relr.dyn'
+
+warning: `/usr/lib/x86_64-linux-gnu/libm.so.6': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+BFD: /lib64/ld-linux-x86-64.so.2: unknown type [0x13] section `.relr.dyn'
+
+warning: `/lib64/ld-linux-x86-64.so.2': Shared library architecture unknown is not compatible with target architecture i386:x86-64.
+Cancelling download of separate debug info for /usr/lib/x86_64-linux-gnu/libstdc++.so.6...
+[Inferior 1 (process 1841521) detached]

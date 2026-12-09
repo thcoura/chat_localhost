@@ -1,0 +1,29 @@
+GPU0 region busy (union of launch kernels, raw records) per step: T 9535 us (162.0 launches), M 895 us (14.0 launches)
+GPU0: 45 complete steps, step span under trace 14309 us, graph launches 4005 with dropped records 0 (0.0%), no template 0, head graph 326594
+GPU1 region busy (union of launch kernels, raw records) per step: T 9190 us (162.0 launches), M 775 us (14.0 launches)
+GPU1: 45 complete steps, step span under trace 14309 us, graph launches 4005 with dropped records 0 (0.0%), no template 0, head graph 326597
+reg  family                               GPU0 us   GPU1 us
+T    mmq_few (+its quantize)               2039.3    2064.6
+T    MoE matvec + routing                  1976.0    1884.4
+T    indexer score                         1498.5    1494.0
+T    other (norm, elementwise, copies)     1138.0    1139.6
+T    all-reduce kernel                     1104.3     864.6
+T    mmvq dense (+quantize)                 742.7     726.9
+T    indexer top-k + fwht                   634.8     638.7
+T    other matmul                           542.4     492.3
+T    sparse attention (flash_attn)          371.9     361.0
+T    GDN core (gdn, conv)                   353.8     365.9
+T    head (output proj graph)               271.1     269.5
+M    mmq_few (+its quantize)                343.1     333.0
+M    all-reduce kernel                      147.3      36.8
+M    other (norm, elementwise, copies)      141.9     136.8
+M    MoE matvec + routing                    82.9      81.8
+M    head sampling (top-64)                  78.4      74.8
+M    sparse attention (flash_attn)           64.1      64.1
+M    other matmul                            46.2      46.1
+M    indexer top-k + fwht                    44.3      44.0
+M    mmvq dense (+quantize)                  31.7      31.8
+M    indexer score                           17.2      17.2
+T    SUM                                  10673.0   10301.5
+M    SUM                                    997.2     866.4
+all  SUM                                  11670.1   11167.9
